@@ -1,5 +1,5 @@
 <style>
-              img {
+    img {
   
   max-width: 100%;
   height: auto; 
@@ -8,10 +8,12 @@
   image-rendering: -webkit-optimize-contrast;
 }
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
-            background-color: #f4f7f6;
-            color: #333;
+            background-color: #f5f7fa;
+            color: #2c3e50;
+            max-width: 800px;
+            margin: 20px auto;
             padding: 20px;
         }
         .container {
@@ -80,20 +82,44 @@
         }
        
 
-    .define {
-        align-content: center;
-        width: 400px;
-    }
-    body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background-color: #f0f2f5;
-    /* Changed display to block to allow natural content flow */
-    display: block; 
-    padding: 40px 20px;
-    margin: 0;
-  }
 
 </style>
+<h1>Function overloading</h1>
+<li class="function">Function overloading allows us to define multiple functions with the same name but with different parameters.</li>
+<li class="function2">so that the same function name can perform different tasks depending on the values and types of arguments passed.</li>
+<h2>syntax</h2>
+<li>return_type function_name(parameter_list1) <br>
+{<br>
+    // function 1; <br>
+} <br>
+return_type function_name(parameter_list2)<br>
+{<br>
+    // function 2;<br>
+}<br>
+</li>
+<h2>example</h2>
+<ol type="">
+    <li>#include <code>&lt;iostream.h&gt;</code><br>
+        #include <code>&lt;conio.h&gt;</code><br>
+int add(int a, int b)<br>
+{<br>
+    return a + b;<br>
+}<br>
+int add(int a, int b, int c)<br>
+{<br>
+    return a + b + c;<br>
+}<br>
+int main() <br>
+{<br>
+    int a = 5, b =7, c = 11;<br>
+    cout << add(a, b) << endl;<br>
+    cout << add(a, b, c);<br>
+    getch();<br>
+}</li>
+</ol>
+
+<hr>
+<hr>
 <link rel="stylesheet" href="style.css">
 <h1>INLINE FUNCTION</h1>
 <li class="define">An inline function is a function in C++ whose code is expanded at the point of call at compile time. It reduces function-call overhead.</li>

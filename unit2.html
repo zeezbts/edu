@@ -1,18 +1,5 @@
 <style>
- * {
-align-content: center;
-width: 300px;
- }
-body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background-color: #f0f2f5;
-    /* Changed display to block to allow natural content flow */
-    display: block; 
-    padding: 40px 20px;
-    margin: 0;
-  }
-
-          img {
+    img {
   
   max-width: 100%;
   height: auto; 
@@ -21,10 +8,12 @@ body {
   image-rendering: -webkit-optimize-contrast;
 }
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
-            background-color: #f4f7f6;
-            color: #333;
+            background-color: #f5f7fa;
+            color: #2c3e50;
+            max-width: 800px;
+            margin: 20px auto;
             padding: 20px;
         }
         .container {
@@ -96,7 +85,87 @@ body {
 
 </style>
 
+<div class="width1">
+<h1>Core Sections of C++ Program</h1>
+<h2>Documentation Section:</h2> <li>Contains comments (using // or /* ... */) to describe the program's purpose.</li>
+<h2>Header Section:</h2> <li>Uses #include directives to load standard libraries like <code>&lt;iostream.h&gt;</code>.</li>
+<h2>Definition Section: </h2><li > Where global variables, constants, or classes are declared.</li>
+<h2>Main Function Section: </h2><li>The entry point (void main() or int main()) where execution begins.</li>
+<h2>Subprogram Section:</h2> <li>Contains user-defined functions called by the main program.</li> <hr><br>
+</div>
+<li>// 1. Documentation Section: Program to add two numbers <br> </li>
+<li>#include <code>&lt;iostream.h&gt;</code>  &ensp;&ensp; // 2. Linking Section (Standard I/O) <br></li>
+<li>#include <code>&lt;conio.h&gt;</code>    &ensp; &ensp; // Linking Section (Console I/O) <br></li>
+<li>void main()  &ensp; &ensp; &ensp; &ensp;// 3. Main Function Section <br></li>
+<li>{ </li><br>
+<li>int a, b, sum;   &ensp; &ensp;// Declaration Section <br></li>
+<li>clrscr();  &ensp; &ensp;// Clears the previous output screen <br></li>
+<li>cout << "Enter two numbers: ";  &ensp; &ensp;// Output Statement <br></li>
+<li>cin >> a >> b;   &ensp; &ensp; // Input Statement <br></li>
+<li>sum = a + b;   &ensp; &ensp;// Processing Logic <br></li>
+<li>cout << "Sum is: " << sum; &ensp; &ensp;// Display Result <br></li>
+<li>getch(); &ensp; &ensp;  // Holds the output screen until a key is pressed <br></li>
+<li>} </li>
 
+
+<h1>class</h1>
+<h2>Defining a class:</h2>
+<ol class="define">
+    <li>A class is a user-defined data type. <br></li>
+        <li> Which contains the entier set of similar data and the function that object posses.</li>
+</ol>
+
+<h2>Syntax:</h2>
+<ol>
+    <li> class class_name <br>
+    { <br>
+      private: <br>
+        variable; <br>
+         function;<br>
+      public: <br>
+        variable; <br>
+        function; <br>
+     }; </li>
+</ol>
+
+<h2>Example:</h2>
+<ol>
+    <li>
+        #include <code>&lt;iostream.h&gt;</code> <br>
+        #include <code>&lt;conio.h&gt;</code> <br>
+        class add <br>
+        { <br>
+            private: <br>
+              int a,b,c; <br>
+            public: <br>
+               void  get() <br>
+               { <br>
+                  cin>>a>>b; <br>
+                  c=a+b; <br>
+                  cout<<"sum: " << c << endl; <br>   
+               }   <br>
+        }; <br>
+        void main() <br>
+        { <br>
+            clrscr(); <br>
+            add obj; <br>
+            obj.get(); <br>
+            getch(); <br>
+        }
+    </li>
+</ol>
+
+<h1>Object</h1>
+<h2>creating a object:</h2>
+<ol class="object">
+    <li>Once a class  is defined, it can be used to create variable of it's type known as objects.</li>
+    <li>The relation between an object and a class is the same as that of a variable and it's data type.</li>
+    <li>An object is an instance of a class the process of declaring an object of a class is known as instantiation.</li>
+     
+    <h2>Syntax:</h2>
+    <ul>class_name object_list</ul>
+</ol>
+<hr><hr>
 
 <h1>Constructors in C++</h1>
 
@@ -240,3 +309,48 @@ void main() <br>
 }<br>
 
 </li>
+<hr>
+<hr>
+
+
+<h1>Destructor:</h1>   
+<ol>
+    <li>Like a constructor, a destructor is also special, as it has the same name as the class of which it is a member, but with a tilde (~) prefixed to its name.</li></ol>
+<h2>syntax:</h2>
+ <ol>
+    <li>class class_name <br>
+{ <br>
+  public:  <br>
+      ~class_name() <br>
+        { <br>
+           body; <br>
+        } <br>
+};</li>
+<h2>
+    Example
+</h2>
+<li>
+#include <code>&lt;iostream.h&gt;</code><br>
+#include <code>&lt;conio.h&gt;</code> <br>
+class Sample <br>
+{ <br>
+public: <br>
+    Sample() <br>
+    { <br>
+        cout << "Object Created" << endl; <br>
+    } <br>
+    ~Sample()  <br>
+    { <br>
+        cout << "Object Destroyed" << endl; <br>
+    } <br>
+}; <br>
+void main() <br>
+{ <br>
+    clrscr(); <br>
+    { <br>
+        Sample obj; <br>
+    }     <br>
+    getch(); <br>
+} <br>
+</li>
+ </ol>

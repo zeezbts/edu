@@ -1,5 +1,5 @@
 <style>
-            img {
+    img {
   
   max-width: 100%;
   height: auto; 
@@ -8,10 +8,12 @@
   image-rendering: -webkit-optimize-contrast;
 }
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
-            background-color: #f4f7f6;
-            color: #333;
+            background-color: #f5f7fa;
+            color: #2c3e50;
+            max-width: 800px;
+            margin: 20px auto;
             padding: 20px;
         }
         .container {
@@ -80,37 +82,6 @@
         }
        
 
-    .inheritance-button {
-    display: inline-block;
-    background-color: rgb(111, 5, 250);
-    color: black;
-    font: italic;
-    border: black;
-    border-color: black;
-    height: fit-content;
-    
-    cursor: pointer;
-  }
-  .inheritance-button:hover{
-    opacity: 0.6;
-  }
-  .inheritance-button:active{
-    opacity: 0.5;
-  }
-  </style>
-  <style>
-    *{
-        align-content: center;
-        width: 300px;
-    }
-    body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background-color: #f0f2f5;
-    /* Changed display to block to allow natural content flow */
-    display: block; 
-    padding: 40px 20px;
-    margin: 0;
-  }
 
 </style>
 
@@ -407,4 +378,69 @@ void main() <br>
     obj2.out(); <br>
     getch(); <br>
   } <br>
+</li>
+
+
+<hr>
+<hr>
+<h1>
+    OPERATOR OVERLOADING
+</h1>
+<div class="defined">
+<LI>
+    Operator overloading is a compile time polymorphism in which the operator overload to provoide the special meaning to the user defined data type
+</LI>
+</div>
+<div class="next">
+<li>
+    operator overloading is used to overload most of operators available in c++
+</li>
+<li>
+    it is used to perform the ooperation on the user defined data type
+</li>
+</div>
+<h2>
+    Operator that cannot be overload:
+</h2>
+<ol>
+<li>
+    scope operator(::)
+</li>
+<li>
+    size of
+</li>
+<li> member selector(.)</li>
+<li>member pointer selector(*)</li>
+<li>ternary operator(?:)</li>
+</ol>
+<h1>SYNTAX</h1>
+<li>return_type class_name operator symbol (parameter) <BR></BR>
+{ <BR></BR>
+    //body <br>
+}</li>
+<h1>EXAMPLE</h1>
+<li>
+#include<code>&lt;iostream.h&gt;</code> <br>
+#include<code>&lt;conio.h&gt;</code> <br>
+class A <br>
+{ <br>
+public: <br>
+   int x; <br>
+   A(int v=0)  <br>
+    { <br>
+        x = v; <br>
+    } <br>
+A operator+(A b) <br>
+{<br>
+   return A(x + b.x); <br>
+} <br>
+}; <br>
+void main() <br>
+{ <br>
+   clrscr(); <br>
+   A a(10), b(20), c; <br>
+   c = a + b; <br>
+   cout << c.x; <br>
+   getch(); <br>
+}
 </li>
