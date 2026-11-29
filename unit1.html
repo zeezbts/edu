@@ -1,146 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ Programming Tutorial: Unit I in Depth</title>
 <style>
-    img {
-  
-  max-width: 100%;
-  height: auto; 
-  object-fit: cover; 
-  display: block; 
-  image-rendering: -webkit-optimize-contrast;
-}
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            background-color: #f5f7fa;
-            color: #2c3e50;
-            max-width: 800px;
-            margin: 20px auto;
-            padding: 20px;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: #fff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        h1 {
-            color: #1a5276;
-            border-bottom: 2px solid #2980b9;
-            padding-bottom: 10px;
-        }
-        h2 {
-            color: #2980b9;
-            margin-top: 25px;
-        }
-        h3 {
-            color: #2e4053;
-        }
-        p {
-            margin-bottom: 15px;
-        }
-        .highlight {
-            background-color: #ebf5fb;
-            border-left: 4px solid #3498db;
-            padding: 15px;
-            margin: 15px 0;
-            font-style: italic;
-        }
-        ul {
-            margin-bottom: 20px;
-            padding-left: 20px;
-        }
-        li {
-            margin-bottom: 8px;
-        }
-        .bold-text {
-            font-weight: bold;
-            color: #111;
-        }
-         .container {
-            max-width: 850px;
-            margin: 0 auto;
-            background: #fff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-         table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-        }
-        th, td {
-            border: 1px solid #ddd;
-            padding: 10px;
-            text-align: center;
-        }
-        th {
-           
-            color:black;
-            font-weight: bold;
-        }
-       
-
-
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:290px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd)}
+aside a{display:block;padding:6px 18px;color:var(--ink);text-decoration:none;font-size:.9rem;border-left:3px solid transparent}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:860px;padding:24px 32px 60px}
+h1{font-size:1.9rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:30px 0 8px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.05rem;margin:20px 0 4px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-300px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}}
 </style>
-<h1>Function overloading</h1>
-<li class="function">Function overloading allows us to define multiple functions with the same name but with different parameters.</li>
-<li class="function2">so that the same function name can perform different tasks depending on the values and types of arguments passed.</li>
-<h2>syntax</h2>
-<li>return_type function_name(parameter_list1) <br>
-{<br>
-    // function 1; <br>
-} <br>
-return_type function_name(parameter_list2)<br>
-{<br>
-    // function 2;<br>
-}<br>
-</li>
-<h2>example</h2>
-<ol type="">
-    <li>#include <code>&lt;iostream.h&gt;</code><br>
-        #include <code>&lt;conio.h&gt;</code><br>
-int add(int a, int b)<br>
-{<br>
-    return a + b;<br>
-}<br>
-int add(int a, int b, int c)<br>
-{<br>
-    return a + b + c;<br>
-}<br>
-int main() <br>
-{<br>
-    int a = 5, b =7, c = 11;<br>
-    cout << add(a, b) << endl;<br>
-    cout << add(a, b, c);<br>
-    getch();<br>
-}</li>
-</ol>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>C++ Programming Tutorial</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const r=String.raw;
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out)=>'<div class="cb"><div class="ch">C++</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Output</b><pre>'+e(out)+'</pre></div>':'')+'</div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
 
-<hr>
-<hr>
-<link rel="stylesheet" href="style.css">
-<h1>INLINE FUNCTION</h1>
-<li class="define">An inline function is a function in C++ whose code is expanded at the point of call at compile time. It reduces function-call overhead.</li>
-<h2>syntax</h2>
-<li>inline return_type function_name(parameters) <br>
-{ <br>
-    // Function body; <br>
-}</li>
-<h2>example</h2>
-<ol>
-    <li>#include <code>&lt;iostream.h&gt;</code><br>
-#include <code>&lt;conio.h&gt;</code><br>
-inline int getSum(int a, int b)<br>
-{<br>
-    return a + b;<br>
-}<br>
-int main()<br>
-{<br>
-    int num1 = 5, num2 = 10;<br>
-    int result = getSum(num1, num2);<br>
-    cout << "Sum: " << result << endl;<br>
-    getch();<br>
-}</li>
-</ol>
+add('Unit I','1. Introduction to C++, OOP Concepts and Advantages',r`
+<h2>History of C++</h2>
+<p>C++ was created by <b>Bjarne Stroustrup</b> at Bell Labs. He began in 1979 with "C with Classes" and renamed it <b>C++</b> in 1983 (the <code>++</code> is C's increment operator: "one step beyond C"). It is a <b>superset of C</b>: nearly every C program is valid C++, plus classes, templates, exceptions and a large standard library.</p>
+<div class="tw"><table><tr><th>Standard</th><th>Year</th><th>Highlights</th></tr><tr><td>C++98 / C++03</td><td>1998 / 2003</td><td>First ISO standard, STL, templates, exceptions</td></tr><tr><td>C++11</td><td>2011</td><td><code>auto</code>, range-for, lambdas, move semantics, smart pointers</td></tr><tr><td>C++14 / C++17</td><td>2014 / 2017</td><td>Refinements, <code>if</code> with initializer, structured bindings</td></tr><tr><td>C++20 / C++23</td><td>2020 / 2023</td><td>Concepts, ranges, modules</td></tr></table></div>
+<h2>Structure of a C++ Program</h2>`+c(r`
+#include <iostream>            // header for input/output
+using namespace std;          // use names from the standard namespace
+
+int main() {
+    cout << "Hello, C++" << endl;    // output
+    return 0;
+}`,'Hello, C++')+r`
+<p>Save as <code>hello.cpp</code>; compile with <code>g++ hello.cpp -o hello</code>; run with <code>./hello</code>.</p>
+<h2>Procedural vs Object-Oriented Programming</h2>
+<div class="tw"><table><tr><th></th><th>Procedural (C)</th><th>Object-oriented (C++)</th></tr><tr><td>Focus</td><td>Functions (what to do)</td><td>Objects (data + functions together)</td></tr><tr><td>Data</td><td>Global, shared, can be changed anywhere</td><td>Hidden inside objects (data hiding)</td></tr><tr><td>Approach</td><td>Top-down</td><td>Bottom-up</td></tr><tr><td>Reuse</td><td>Copy / call functions</td><td>Inheritance, templates</td></tr></table></div>
+<h2>Key Concepts of Object-Oriented Programming</h2>
+<ul>
+<li><b>Object:</b> a real-world entity with <b>state</b> (data) and <b>behaviour</b> (functions), e.g. a particular student or bank account.</li>
+<li><b>Class:</b> a blueprint from which objects are created. Objects are variables of a class type.</li>
+<li><b>Data abstraction:</b> showing only essential features and hiding details (you drive a car without knowing the engine).</li>
+<li><b>Encapsulation:</b> wrapping data and the functions that use it in one unit (the class). Together with access control (<code>private</code>, <code>public</code>) this gives <b>data hiding</b>.</li>
+<li><b>Inheritance:</b> a new class (derived) acquires properties of an existing class (base), giving reuse.</li>
+<li><b>Polymorphism:</b> one name, many forms: function/operator overloading (compile time) and virtual functions (run time).</li>
+<li><b>Dynamic binding:</b> choosing which function to run at run time, based on the actual object.</li>
+<li><b>Message passing:</b> objects communicate by calling each other's functions.</li>
+</ul>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Rectangle {             // class: blueprint
+    int l, w;                 // data (private by default)
+public:
+    void set(int a, int b) { l = a; w = b; }
+    int area() { return l * w; }
+};
+
+int main() {
+    Rectangle r;              // object
+    r.set(3, 4);              // message to the object
+    cout << r.area();
+    return 0;
+}`,'12')+r`
+<h2>Advantages of OOP</h2>
+<ul><li><b>Reusability</b> through inheritance and templates.</li><li><b>Data security</b> through hiding and encapsulation.</li><li><b>Modularity and easy maintenance:</b> changes stay inside one class.</li><li><b>Models the real world</b>, so design is more natural.</li><li><b>Extensibility:</b> new features are added by new classes, not by rewriting old code.</li><li><b>Polymorphism</b> gives flexible, general code.</li><li>Suitable for <b>large, team-built</b> projects.</li></ul>
+<h2>Object-Oriented Languages</h2>
+<p>A language is <b>object-based</b> if it supports objects and classes only (early Ada, Visual Basic 6). It is <b>object-oriented</b> if it also supports inheritance and polymorphism.</p>
+<div class="tw"><table><tr><th>Language</th><th>Note</th></tr><tr><td>Simula</td><td>First OO language (1960s)</td></tr><tr><td>Smalltalk</td><td>Pure OO: everything is an object</td></tr><tr><td>C++</td><td>Hybrid: supports both procedural and OO styles</td></tr><tr><td>Java, C#</td><td>OO, with garbage collection</td></tr><tr><td>Python, Ruby</td><td>Dynamic OO languages</td></tr></table></div>`);
+
+add('Unit I','2. I/O in C++ and C++ Declarations',r`
+<h2>Streams and the iostream Header</h2>
+<p>C++ I/O uses <b>streams</b>, sequences of bytes flowing between the program and a device. Include <code>&lt;iostream&gt;</code>.</p>
+<div class="tw"><table><tr><th>Object</th><th>Connected to</th><th>Operator</th></tr><tr><td>cout</td><td>Screen (standard output)</td><td><code>&lt;&lt;</code> insertion</td></tr><tr><td>cin</td><td>Keyboard (standard input)</td><td><code>&gt;&gt;</code> extraction</td></tr><tr><td>cerr / clog</td><td>Screen (errors / logs)</td><td><code>&lt;&lt;</code></td></tr></table></div>
+<p>Unlike <code>printf</code>/<code>scanf</code>, no format specifiers and no <code>&amp;</code> are needed; the type is detected automatically. Operators can be <b>cascaded</b>: <code>cout &lt;&lt; a &lt;&lt; b;</code>. A new line is <code>'\n'</code> or <code>endl</code> (which also flushes the buffer).</p>`+c(r`
+#include <iostream>
+#include <string>
+using namespace std;
+int main() {
+    string name, line;
+    int age;
+    cout << "Enter name and age: ";
+    cin >> name >> age;              // reads words separated by spaces
+    cout << "Hello " << name << ", age " << age << "\n";
+    cin.ignore();                    // discard leftover newline
+    cout << "Enter a sentence: ";
+    getline(cin, line);              // reads the whole line
+    cout << line << endl;
+    return 0;
+}`,'Enter name and age: Asha 20\nHello Asha, age 20\nEnter a sentence: I like C++\nI like C++')+r`
+<h3 class="s">Formatting with iomanip</h3>`+c(r`
+#include <iomanip>
+cout << setw(6) << 42 << "|" << fixed << setprecision(2) << 3.14159;`,'    42|3.14')+r`
+<h2>Namespaces</h2>
+<p>A <b>namespace</b> groups names to avoid clashes. The standard library lives in <code>std</code>. Use <code>using namespace std;</code> or write <code>std::cout</code> each time. You can define your own: <code>namespace A { int x = 1; }</code> and use <code>A::x</code>.</p>
+<h2>C++ Declarations</h2>
+<ul>
+<li><b>Declare anywhere:</b> variables may be declared where first needed, not only at the top of a block; loop variables can live in the <code>for</code>.</li>
+<li><b>Comments:</b> <code>//</code> single line and <code>/* */</code>.</li>
+<li><b><code>bool</code> type:</b> holds <code>true</code> or <code>false</code> (prints as 1/0 unless <code>boolalpha</code> is used).</li>
+<li><b><code>string</code> type:</b> from <code>&lt;string&gt;</code>, a safe text type with <code>+</code>, <code>.length()</code> etc.</li>
+<li><b><code>auto</code> (C++11):</b> compiler deduces the type from the initial value.</li>
+<li><b><code>const</code>:</b> read-only variable, preferred to <code>#define</code>.</li>
+<li><b>Scope resolution operator <code>::</code>:</b> reaches a hidden global variable or a class/namespace member.</li>
+</ul>`+c(r`
+#include <iostream>
+using namespace std;
+int x = 10;                          // global
+int main() {
+    int x = 5;                       // local hides the global
+    cout << x << " " << ::x << "\n"; // :: selects the global
+    bool ok = true;
+    cout << ok << " " << boolalpha << ok << "\n";
+    auto n = 5; auto d = 2.5;
+    cout << n + d << "\n";
+    const double PI = 3.14159;
+    cout << PI;
+    return 0;
+}`,'5 10\n1 true\n7.5\n3.14159')+r`
+<h2>Reference Variables</h2>
+<p>A reference is an <b>alias</b> (another name) for an existing variable. It must be initialised when declared and cannot be re-bound. Changing the reference changes the original.</p>`+c(r`
+int a = 5;
+int &r = a;           // r is another name for a
+r = 9;
+cout << a << " " << &a << (&a == &r ? " same" : " diff");`,'9 0x7ffe... same')+r`
+<h2>Type Casting</h2>
+<p>C-style <code>(int) x</code> still works, and C++ adds <code>static_cast&lt;int&gt;(x)</code>, which is safer and easier to search for. Others: <code>const_cast</code>, <code>dynamic_cast</code>, <code>reinterpret_cast</code>.</p>
+<div class="bad"><b>Common mistakes:</b> writing <code>cin &lt;&lt; x</code> (direction is <code>&gt;&gt;</code> for input); forgetting <code>using namespace std;</code> (error: 'cout' was not declared); mixing <code>cin &gt;&gt;</code> and <code>getline</code> without <code>cin.ignore()</code>.</div>`);
+
+add('Unit I','3. Decision Making: if..else, switch, jump statements',r`
+<p>Control structures decide the order of execution. C++ has the same ones as C. A condition is true when it is non-zero or <code>true</code>.</p>
+<h2>if, if-else, nested if, else-if ladder</h2>`+c(r`
+#include <iostream>
+using namespace std;
+int main() {
+    int m = 82;
+    if (m >= 90)      cout << "A";
+    else if (m >= 75) cout << "B";        // else-if ladder
+    else if (m >= 50) cout << "C";
+    else              cout << "Fail";
+
+    int a = 4, b = 9, c = 7;              // nested if: largest of three
+    if (a > b) { if (a > c) cout << " " << a; else cout << " " << c; }
+    else       { if (b > c) cout << " " << b; else cout << " " << c; }
+    return 0;
+}`,'B 9')+r`
+<p>The conditional operator <code>cond ? x : y</code> is a short if-else. An <code>else</code> always pairs with the nearest <code>if</code>. Since C++17 a variable can be declared in the condition: <code>if (int n = f(); n &gt; 0) { ... }</code>.</p>
+<h2>switch-case Statement</h2>
+<p>Selects among constant values of an integer, character or enum expression. <code>break</code> prevents fall-through; <code>default</code> handles other values.</p>`+c(r`
+char op = '*'; int a = 6, b = 3;
+switch (op) {
+    case '+': cout << a + b; break;
+    case '-': cout << a - b; break;
+    case '*': cout << a * b; break;
+    case '/': cout << a / b; break;
+    default:  cout << "Invalid";
+}`,'18')+r`
+<p>Case labels must be unique constants; strings and floats are not allowed in <code>switch</code>. Several labels can share code: <code>case 'a': case 'e': ...</code></p>
+<h2>Jump Statements</h2>
+<div class="tw"><table><tr><th>Statement</th><th>Effect</th></tr><tr><td>break</td><td>Leaves the nearest loop or switch</td></tr><tr><td>continue</td><td>Skips to the next iteration of the nearest loop</td></tr><tr><td>goto label;</td><td>Jumps to <code>label:</code> in the same function</td></tr><tr><td>return</td><td>Leaves the function (optionally with a value)</td></tr></table></div>`+c(r`
+for (int i = 1; i <= 6; i++) {
+    if (i == 3) continue;       // skip 3
+    if (i == 5) break;          // stop at 5
+    cout << i << " ";
+}`,'1 2 4 ')+c(r`
+int tries = 0;
+retry:
+    tries++;
+    cout << "try " << tries << " ";
+    if (tries < 3) goto retry;      // backward jump acts like a loop`,'try 1 try 2 try 3 ')+'<div class="note"><code>goto</code> is legal but makes programs hard to follow; it cannot jump over the initialisation of a variable into its scope. Prefer loops, <code>break</code> and functions.</div>');
+
+add('Unit I','4. Loops in C++: for, while, do-while',r`
+<p>A loop repeats statements while a condition is true. Every loop needs initialisation, a condition and an update.</p>
+<h2>for Loop</h2>
+<p><code>for (init; condition; update) { body }</code>. Best when the number of repetitions is known. The variable can be declared in the loop header and then exists only inside it.</p>`+c(r`
+#include <iostream>
+using namespace std;
+int main() {
+    int sum = 0;
+    for (int i = 1; i <= 5; i++) sum += i;
+    cout << "Sum = " << sum;
+    return 0;
+}`,'Sum = 15')+r`
+<h2>while Loop (entry-controlled)</h2>
+<p>The condition is tested first, so the body may never run.</p>`+c(r`
+int n = 1234, rev = 0;
+while (n > 0) {
+    rev = rev * 10 + n % 10;
+    n /= 10;
+}
+cout << rev;`,'4321')+r`
+<h2>do-while Loop (exit-controlled)</h2>
+<p>The body runs <b>at least once</b>; the condition is tested after it. Note the semicolon at the end.</p>`+c(r`
+int choice;
+do {
+    cout << "Enter 1 to quit: ";
+    cin >> choice;
+} while (choice != 1);`,'Enter 1 to quit: 5\nEnter 1 to quit: 1')+r`
+<h2>Range-Based for Loop (C++11)</h2>
+<p>Visits every element of an array or container without an index. Use <code>auto</code> for the type and <code>&amp;</code> to modify the elements.</p>`+c(r`
+int a[] = {1, 2, 3};
+for (int x : a) cout << x << " ";        // copy of each element
+cout << "| ";
+for (int &x : a) x *= 2;                 // reference: changes the array
+for (auto x : a) cout << x << " ";`,'1 2 3 | 2 4 6 ')+r`
+<h2>Nested and Infinite Loops</h2>`+c(r`
+for (int i = 1; i <= 3; i++) {
+    for (int j = 1; j <= i; j++) cout << "* ";
+    cout << "\n";
+}
+/* infinite loops: while (true) {...}   for (;;) {...}   (leave with break) */`,'* \n* * \n* * * ')+r`
+<div class="tw"><table><tr><th>Loop</th><th>Tested</th><th>Min runs</th><th>Best for</th></tr><tr><td>for</td><td>before</td><td>0</td><td>Known count</td></tr><tr><td>while</td><td>before</td><td>0</td><td>Repeat until a condition changes</td></tr><tr><td>do-while</td><td>after</td><td>1</td><td>Menus, input validation</td></tr><tr><td>range-for</td><td>-</td><td>0</td><td>Every element of a collection</td></tr></table></div>`);
+
+add('Unit I','5. Functions in C++',r`
+<h2>Function Prototype</h2>
+<p>A function must be <b>declared before use</b>. In C++ the prototype is mandatory and checks argument count and types. An empty parameter list <code>f()</code> means <b>no arguments</b> (in C it meant "unspecified"). <code>main</code> returns <code>int</code>; <code>return 0;</code> is optional at its end.</p>
+<h2>Default Arguments</h2>
+<p>A parameter can have a default value used when the caller omits it. Defaults must be given from <b>right to left</b>: once a parameter has a default, all parameters after it must too.</p>`+c(r`
+#include <iostream>
+using namespace std;
+int power(int base, int exp = 2);          // default in the prototype only
+int main() {
+    cout << power(5) << " " << power(2, 3);
+    return 0;
+}
+int power(int base, int exp) {
+    int r = 1;
+    for (int i = 0; i < exp; i++) r *= base;
+    return r;
+}`,'25 8')+r`
+<h2>Ways of Passing Arguments</h2>
+<div class="tw"><table><tr><th></th><th>By value</th><th>By address (pointer)</th><th>By reference</th></tr><tr><td>Declaration</td><td>void f(int a)</td><td>void f(int *a)</td><td>void f(int &amp;a)</td></tr><tr><td>Call</td><td>f(x)</td><td>f(&amp;x)</td><td>f(x)</td></tr><tr><td>Changes caller's variable?</td><td>No</td><td>Yes</td><td>Yes</td></tr><tr><td>Inside the function</td><td>a</td><td>*a</td><td>a</td></tr></table></div>`+c(r`
+void swapRef(int &a, int &b) { int t = a; a = b; b = t; }   // no * needed
+int main() {
+    int x = 3, y = 8;
+    swapRef(x, y);              // call looks like pass by value
+    cout << x << " " << y;
+}`,'8 3')+r`
+<p>Use <code>const int &amp;a</code> to pass a large object without copying and without allowing changes.</p>
+<h2>Return by Reference</h2>
+<p>A function can return a reference, so the call itself can be assigned to. Never return a reference to a local variable.</p>`+c(r`
+int &larger(int &a, int &b) { return (a > b) ? a : b; }
+int main() {
+    int x = 3, y = 8;
+    larger(x, y) = 0;           // sets the larger variable (y) to 0
+    cout << x << " " << y;
+}`,'3 0')+'<div class="note">Recursion, local/global scope, <code>static</code> locals and returning values work exactly as in C.</div>');
+
+add('Unit I','6. Inline Functions',r`
+<h2>The Problem</h2>
+<p>Each normal function call has overhead: saving registers, jumping to the function, passing arguments, returning. For tiny, frequently called functions this cost can exceed the work done.</p>
+<h2>Inline Functions</h2>
+<p>Prefix the function with <code>inline</code>. The compiler is <b>requested</b> to replace each call with the function's body, avoiding the call overhead. The definition must appear before the call.</p>`+c(r`
+#include <iostream>
+using namespace std;
+inline int square(int x) { return x * x; }
+int main() {
+    cout << square(5);          // may become: 5 * 5
+    return 0;
+}`,'25')+r`
+<h2>Inline Functions vs Macros</h2>
+<p>A C macro is plain text replacement with no type checking, and can give wrong results. An inline function is a real function: arguments are evaluated once and types are checked.</p>`+c(r`
+#include <iostream>
+using namespace std;
+#define SQ(x) x * x                        // macro: expands to 2+3 * 2+3
+inline int sq(int x) { return x * x; }
+int main() {
+    cout << SQ(2 + 3) << " " << sq(2 + 3);
+    return 0;
+}`,'11 25')+r`
+<h2>Points to Remember</h2>
+<ul>
+<li><code>inline</code> is only a <b>request</b>; the compiler may ignore it, e.g. for functions with loops, <code>static</code> variables, recursion or switch/goto (rules vary by compiler).</li>
+<li>Member functions <b>defined inside a class</b> are inline automatically.</li>
+<li>Advantages: faster for small functions, type safe, debuggable. Disadvantages: bigger executable (code bloat) if used on large functions, and the whole body must be visible (so it goes in the header file).</li>
+<li>Good for one- or two-line functions such as getters, <code>max</code>, <code>square</code>.</li>
+</ul>`);
+
+add('Unit I','7. Function Overloading',r`
+<h2>Concept</h2>
+<p><b>Function overloading</b> means several functions with the <b>same name</b> but <b>different parameter lists</b> in the same scope. The compiler chooses the right one from the arguments in the call. It is <b>compile-time (static) polymorphism</b>. In C you would need <code>area_int</code>, <code>area_double</code>... in C++ you write <code>area</code> for all.</p>
+<h2>What Makes Overloads Different</h2>
+<ul><li>Different <b>number</b> of parameters: <code>f(int)</code> and <code>f(int, int)</code></li><li>Different <b>types</b>: <code>f(int)</code> and <code>f(double)</code></li><li>Different <b>order</b> of types: <code>f(int, double)</code> and <code>f(double, int)</code></li></ul>
+<div class="bad"><b>Not enough:</b> a different <b>return type only</b>. <code>int f(int)</code> and <code>double f(int)</code> cannot coexist, because the call does not say which result you want. Parameter names also do not count.</div>`+c(r`
+#include <iostream>
+using namespace std;
+int    area(int s)           { return s * s; }          // square
+int    area(int l, int w)    { return l * w; }          // rectangle
+double area(double r)        { return 3.14 * r * r; }   // circle
+int main() {
+    cout << area(5) << " " << area(3, 4) << " " << area(2.5);
+    return 0;
+}`,'25 12 19.625')+r`
+<h2>How the Compiler Chooses</h2>
+<ol><li><b>Exact match</b> of argument types.</li><li><b>Promotion</b> (char/short to int, float to double).</li><li><b>Standard conversion</b> (int to double, int to long).</li><li><b>User-defined conversion</b>.</li></ol>
+<p>If two overloads match equally well, the call is <b>ambiguous</b> and the program does not compile.</p>`+c(r`
+void f(long x)   { cout << "long"; }
+void f(double x) { cout << "double"; }
+f(5L);       // exact: long
+f(2.5);      // exact: double
+f(5);        // ERROR: ambiguous (int -> long and int -> double are both conversions)`)+r`
+<h2>Overloading with Default Arguments</h2>
+<p>Take care: <code>void p(int a, int b = 0);</code> and <code>void p(int a);</code> make <code>p(5)</code> ambiguous.</p>
+<h2>Behind the Scenes: Name Mangling</h2>
+<p>The compiler gives each overload a unique internal name that encodes its parameter types (e.g. <code>_Z4areai</code> for <code>area(int)</code>). That is how the linker tells them apart.</p>`+c(r`
+#include <iostream>
+#include <string>
+using namespace std;
+void print(int x)           { cout << "int " << x << "\n"; }
+void print(double x)        { cout << "double " << x << "\n"; }
+void print(const string &s) { cout << "string " << s << "\n"; }
+int main() {
+    print(7);
+    print(3.5);
+    print("hi");
+    return 0;
+}`,'int 7\ndouble 3.5\nstring hi')+'<div class="note"><b>Exam tip:</b> overloading = same name, different signature, resolved at <b>compile time</b>. Overriding (Unit III/IV) = same signature in a derived class, resolved at <b>run time</b> with virtual functions.</div>');
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit I</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+'</div>'+t.h+
+   '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - C++ Programming Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>

@@ -1,357 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ Programming Tutorial: Unit II in Depth</title>
 <style>
-    img {
-  
-  max-width: 100%;
-  height: auto; 
-  object-fit: cover; 
-  display: block; 
-  image-rendering: -webkit-optimize-contrast;
-}
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            background-color: #f5f7fa;
-            color: #2c3e50;
-            max-width: 800px;
-            margin: 20px auto;
-            padding: 20px;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: #fff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        h1 {
-            color: #1a5276;
-            border-bottom: 2px solid #2980b9;
-            padding-bottom: 10px;
-        }
-        h2 {
-            color: #2980b9;
-            margin-top: 25px;
-        }
-        h3 {
-            color: #2e4053;
-        }
-        p {
-            margin-bottom: 15px;
-        }
-        .highlight {
-            background-color: #ebf5fb;
-            border-left: 4px solid #3498db;
-            padding: 15px;
-            margin: 15px 0;
-            font-style: italic;
-        }
-        ul {
-            margin-bottom: 20px;
-            padding-left: 20px;
-        }
-        li {
-            margin-bottom: 8px;
-        }
-        .bold-text {
-            font-weight: bold;
-            color: #111;
-        }
-         .container {
-            max-width: 850px;
-            margin: 0 auto;
-            background: #fff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-         table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-        }
-        th, td {
-            border: 1px solid #ddd;
-            padding: 10px;
-            text-align: center;
-        }
-        th {
-           
-            color:black;
-            font-weight: bold;
-        }
-       
-
-
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:290px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd)}
+aside a{display:block;padding:6px 18px;color:var(--ink);text-decoration:none;font-size:.9rem;border-left:3px solid transparent}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:860px;padding:24px 32px 60px}
+h1{font-size:1.9rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:30px 0 8px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.05rem;margin:20px 0 4px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-300px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}}
 </style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>C++ Programming Tutorial</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const r=String.raw;
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out)=>'<div class="cb"><div class="ch">C++</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Output</b><pre>'+e(out)+'</pre></div>':'')+'</div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
 
-<div class="width1">
-<h1>Core Sections of C++ Program</h1>
-<h2>Documentation Section:</h2> <li>Contains comments (using // or /* ... */) to describe the program's purpose.</li>
-<h2>Header Section:</h2> <li>Uses #include directives to load standard libraries like <code>&lt;iostream.h&gt;</code>.</li>
-<h2>Definition Section: </h2><li > Where global variables, constants, or classes are declared.</li>
-<h2>Main Function Section: </h2><li>The entry point (void main() or int main()) where execution begins.</li>
-<h2>Subprogram Section:</h2> <li>Contains user-defined functions called by the main program.</li> <hr><br>
-</div>
-<h2>structure of c++</h2>
-<li>// 1. Documentation Section: Program to add two numbers <br> </li>
-<li>#include <code>&lt;iostream.h&gt;</code>  &ensp;&ensp; // 2. Linking Section (Standard I/O) <br></li>
-<li>#include <code>&lt;conio.h&gt;</code>    &ensp; &ensp; // Linking Section (Console I/O) <br></li>
-<li>void main()  &ensp; &ensp; &ensp; &ensp;// 3. Main Function Section <br></li>
-<li>{ </li><br>
-<li>int a, b, sum;   &ensp; &ensp;// Declaration Section <br></li>
-<li>clrscr();  &ensp; &ensp;// Clears the previous output screen <br></li>
-<li>cout << "Enter two numbers: ";  &ensp; &ensp;// Output Statement <br></li>
-<li>cin >> a >> b;   &ensp; &ensp; // Input Statement <br></li>
-<li>sum = a + b;   &ensp; &ensp;// Processing Logic <br></li>
-<li>cout << "Sum is: " << sum; &ensp; &ensp;// Display Result <br></li>
-<li>getch(); &ensp; &ensp;  // Holds the output screen until a key is pressed <br></li>
-<li>} </li>
+add('Unit II','1. Classes and Declaring Objects',r`
+<h2>What is a Class?</h2>
+<p>A <b>class</b> is a user-defined data type that bundles <b>data members</b> (variables) and <b>member functions</b> (methods) into one unit. It is a blueprint: it describes what every object will contain, but uses no memory by itself.</p>
+<h2>Class Syntax</h2>`+c(r`
+class ClassName {
+private:                 // accessible only inside the class
+    // data members
+protected:               // class and derived classes (Unit III)
+    // ...
+public:                  // accessible from anywhere
+    // member functions
+};                       // semicolon is required`)+r`
+<div class="tw"><table><tr><th>Specifier</th><th>Accessible from</th></tr><tr><td>private</td><td>Members and friends of the class only (default in a <code>class</code>)</td></tr><tr><td>protected</td><td>The class, friends and derived classes</td></tr><tr><td>public</td><td>Any code</td></tr></table></div>
+<p>In a <code>struct</code> the default is <code>public</code>; in a <code>class</code> it is <code>private</code>. That is the only difference. Typical practice: data private (<b>data hiding</b>), interface functions public.</p>
+<h2>Declaring Objects</h2>
+<p>An <b>object</b> is a variable of class type, created from the blueprint. Each object has its own copy of the data members.</p>`+c(r`
+#include <iostream>
+#include <string>
+using namespace std;
 
+class Student {
+    int roll;                       // private data
+    string name;
+public:
+    void input(int r, string n) { roll = r; name = n; }
+    void show() { cout << roll << " " << name << "\n"; }
+};
 
-<h1>class</h1>
-<h2>Defining a class:</h2>
-<ol class="define">
-    <li>A class is a user-defined data type. <br></li>
-        <li> Which contains the entier set of similar data and the function that object posses.</li>
-</ol>
+int main() {
+    Student s1, s2;                 // two objects
+    s1.input(101, "Asha");          // dot operator calls a member function
+    s2.input(102, "Ravi");
+    s1.show();
+    s2.show();
+    // s1.roll = 5;                 // ERROR: roll is private
+    return 0;
+}`,'101 Asha\n102 Ravi')+r`
+<p>Objects can also be declared right after the class: <code>class A { ... } a1, a2;</code>. One object can be assigned to another of the same class (<code>s2 = s1;</code>), which copies every data member.</p>
+<h2>Memory of Objects</h2>
+<p>Each object stores only its <b>data members</b>; the member functions exist once and are shared by all objects. So <code>sizeof</code> an object is the size of its data (plus padding). An empty class has size 1.</p>`+c(r`
+class Rect { int l, w; public: int area() { return l * w; } };
+class Empty { };
+cout << sizeof(Rect) << " " << sizeof(Empty);`,'8 1'));
 
-<h2>Syntax:</h2>
-<ol>
-    <li> class class_name <br>
-    { <br>
-      private: <br>
-        variable; <br>
-         function;<br>
-      public: <br>
-        variable; <br>
-        function; <br>
-     }; </li>
-</ol>
+add('Unit II','2. Defining Member Functions',r`
+<p>Member functions can be defined in two places.</p>
+<h2>1. Inside the Class</h2>
+<p>Written in full in the class body. Such functions are <b>implicitly inline</b>, so only short functions belong here.</p>
+<h2>2. Outside the Class</h2>
+<p>Declare (prototype) the function in the class, then define it later with the <b>scope resolution operator</b>: <code>return_type ClassName::function(parameters) { ... }</code>. This keeps the class declaration clean, and is the usual style in header (.h) and source (.cpp) files. Add <code>inline</code> before the return type if you want it inline.</p>`+c(r`
+#include <iostream>
+using namespace std;
 
-<h2>Example:</h2>
-<ol>
-    <li>
-        #include <code>&lt;iostream.h&gt;</code> <br>
-        #include <code>&lt;conio.h&gt;</code> <br>
-        class add <br>
-        { <br>
-            private: <br>
-              int a,b,c; <br>
-            public: <br>
-               void  get() <br>
-               { <br>
-                  cin>>a>>b; <br>
-                  c=a+b; <br>
-                  cout<<"sum: " << c << endl; <br>   
-               }   <br>
-        }; <br>
-        void main() <br>
-        { <br>
-            clrscr(); <br>
-            add obj; <br>
-            obj.get(); <br>
-            getch(); <br>
-        }
-    </li>
-</ol>
+class Account {
+    double balance;
+    bool valid(double amt);              // private helper
+public:
+    void setBalance(double b) { balance = b; }   // inside: inline
+    void deposit(double amt);                    // declared only
+    double getBalance() const;
+};
 
-<h1>Object</h1>
-<h2>creating a object:</h2>
-<ol class="object">
-    <li>Once a class  is defined, it can be used to create variable of it's type known as objects.</li>
-    <li>The relation between an object and a class is the same as that of a variable and it's data type.</li>
-    <li>An object is an instance of a class the process of declaring an object of a class is known as instantiation.</li>
-     
-    <h2>Syntax:</h2>
-    <ul>class_name object_list</ul>
-</ol>
-<hr><hr>
+bool Account::valid(double amt) { return amt > 0; }          // outside
 
-<h1>Constructors in C++</h1>
-
-<li>Constructors are special methods that are automatically called whenever an object of a class is created. <br>
-     A constructor is different from normal functions in following ways: </li> <br>
-
-<li>A constructor has same name as the class itself</li><br>
-<li>Don't have return typer <br></li>
-<li>Automatically called when an object is created. <br></li>
-<li>If we do not specify a constructor, C++ compiler generates a default constructor for  <br></li>
-
-
-<h1>Types of Constructors in C++</h1>
-<li>There are 3 types of constructors in C++: <br></li>
-<ol type="1">
-<li>Default Constructor</li>
-<li>Parameterized Constructor</li>
-<li>Copy Constructor</li>
-</ol>
-
-<h1>1. Default Constructor</h1>
-<li>A default constructor is automatically created by the compiler if no constructor is defined. It takes no arguments and initializes members with default values, and it is not generated if the programmer defines any constructor.</li>
-
-<h2>syntax:</h2>
-<ul>
-<li>class ClassName <br>
-{ <br>
-public: <br>
-    ClassName() <br>
-    { <br>
-        // body <br>
-    } <br>
-};</li>
-</ul>
-<h1>example</h1>
-<ul><li>
-#include <code>&lt;iostream.h&gt;</code><br>
-#include <code>&lt;conio.h&gt;</code> <br>
-class Demo <br>
-{ <br>
-    int num; <br>
-public: <br>
-    Demo() <br>
-    { <br>
-        num = 10;  <br>
-        cout << "Default Constructor Called!" << endl; <br>
-    } <br>
-    void display() <br>
-    {<br>
-        cout << "Value of num: " << num << endl;<br>
-        
-    }<br>
-};<br>
-void main()<br>
-{<br>
-    clrscr(); <br>
-    Demo d; <br>
-    d.display();<br>
-    getch(); <br>
-}</li>
-</ul>
-
-<h1>2. Parameterized Constructor</h1>
-<li>A parameterized constructor lets us pass arguments to initialize an object's members. </li>
-   <li>It is created by adding parameters to the constructor and using them to set the values of the data members.</li>
-
-
-<h2>syntax</h2>
-<li>class ClassName <br>
-{ <br>
-public: <br>
-    ClassName(type parameter1, type parameter2, ...) <br>
-    { <br>
-        //body <br>
-    }<br> 
-};<br>
-</li>
-
-<h2>example</h2>
-<li>
-#include <code>&lt;iostream.h&gt;</code><br>
-#include <code>&lt;conio.h&gt;</code><br>
-class point <br>
-{ <br>
-    int x, y;<br>
-public:<br>
-    Point(int x1, int y1)<br>
-    {<br>
-        x = x1;<br>
-        y = y1;<br>
-    }<br>
-    void display()<br>
-    {<br>
-        cout << "Point: (" << x << ", " << y << ")" << endl;<br>
-    }<br>
-};<br>
-void main() <br>
-{<br>
-    clrscr(); <br>
-    Point p1(10, 20); <br>
-    p1.display(); <br>
-    getch(); <br>
+void Account::deposit(double amt) {
+    if (valid(amt)) balance += amt;      // member calling another member
 }
-</li>
+double Account::getBalance() const { return balance; }
 
-<h1>3. Copy Constructor</h1>
-<li>A copy constructor is a member function that initializes an object using another object of the same class.</li>
-<li>Copy constructor takes a reference to an object of the same class as an argument</li>
+int main() {
+    Account a;
+    a.setBalance(1000);
+    a.deposit(250);
+    a.deposit(-50);                      // rejected by valid()
+    cout << a.getBalance();
+    return 0;
+}`,'1250')+r`
+<h2>Important Points</h2>
+<ul><li>A member function can use the class's data members directly, without an object name, because it runs on <b>one particular object</b>: <code>a.deposit()</code> works on <code>a</code>'s data.</li><li>One member function can call another directly (<b>nesting of member functions</b>), including <b>private</b> ones.</li><li>A <b>private member function</b> is a helper callable only from inside the class.</li><li>A <code>const</code> member function (<code>getBalance() const</code>) promises not to change the object, and can be called on constant objects.</li></ul>
+<h2>Passing and Returning Objects</h2>
+<p>Objects can be function arguments (by value, reference or pointer) and can be returned.</p>`+c(r`
+#include <iostream>
+using namespace std;
+class Complex {
+    int re, im;
+public:
+    void set(int r, int i) { re = r; im = i; }
+    Complex add(Complex c) {              // takes an object, returns an object
+        Complex t;
+        t.re = re + c.re;                 // same-class objects can see each other's private data
+        t.im = im + c.im;
+        return t;
+    }
+    void show() { cout << re << "+" << im << "i"; }
+};
+int main() {
+    Complex a, b, c;
+    a.set(1, 2); b.set(3, 4);
+    c = a.add(b);                         // a is the calling object, b the argument
+    c.show();
+    return 0;
+}`,'4+6i')+'<div class="note">Passing large objects by <code>const Complex &amp;</code> avoids copying: <code>Complex add(const Complex &amp;c)</code>.</div>');
 
-<h2>syntax</h2>
-<li>
-ClassName(const ClassName &obj) <br>
-{ <br>
-    // Body <br>
-} <br>
-</li>
+add('Unit II','3. Static Member Variables and Functions',r`
+<h2>Static Data Members</h2>
+<p>A normal data member has a separate copy in every object. A <b>static data member</b> is a <b>single copy shared by all objects</b> of the class. It exists even if no object has been created.</p>
+<ul><li>Declared inside the class with <code>static</code>.</li><li><b>Defined (and initialised) outside</b> the class, once: <code>int Item::count = 0;</code> (default value 0). Since C++17 you can write <code>inline static int count = 0;</code> inside.</li><li>Not counted in <code>sizeof(object)</code>.</li><li>Accessed as <code>ClassName::member</code> or through an object.</li><li>Uses: object counters, shared settings, unique ID generators.</li></ul>
+<h2>Static Member Functions</h2>
+<p>A function declared <code>static</code> belongs to the class, not to any object.</p>
+<ul><li>It can access <b>only static members</b> (it has no <code>this</code> pointer, so no object's data).</li><li>It can be called without an object: <code>ClassName::function()</code>.</li><li>It cannot be <code>const</code> or <code>virtual</code>.</li></ul>`+c(r`
+#include <iostream>
+using namespace std;
 
-<h2>example</h2>
-<li>
-#include<code>&lt;iostream.h&gt;</code><br>
-#include<code>&lt;conio.h&gt;</code><br>
-class Student <br>
-{<br>
-    int roll;<br>
-public:<br>
-    Student()<br>
-    {<br>
-        roll = 101; <br>
-        cout << "Default Constructor Called!" << endl;<br>
-    }<br>
-void show() {<br>
-        cout << "Roll Number: " << roll << endl;<br>
-    }<br>
-};<br>
-void main() <br>
-{ <br>
-    clrscr();<br>
-    Student s1; <br>
-    s1.show();<br>
-    getch();<br>
-}<br>
+class Item {
+    int id;
+    static int count;                   // declaration: shared by all
+public:
+    Item() { id = ++count; }
+    int getId() { return id; }
+    static int getCount() { return count; }   // static function
+};
+int Item::count = 0;                    // definition outside the class
 
-</li>
-<hr>
-<hr>
+int main() {
+    cout << "Before: " << Item::getCount() << "\n";    // no object needed
+    Item a, b, c;
+    cout << "Objects: " << Item::getCount() << "\n";
+    cout << "ids: " << a.getId() << b.getId() << c.getId();
+    return 0;
+}`,'Before: 0\nObjects: 3\nids: 123')+r`
+<div class="tw"><table><tr><th></th><th>Non-static member</th><th>Static member</th></tr><tr><td>Copies</td><td>One per object</td><td>One per class</td></tr><tr><td>Exists</td><td>While the object exists</td><td>Whole program</td></tr><tr><td>Function can use</td><td>All members, <code>this</code></td><td>Static members only</td></tr><tr><td>Called with</td><td><code>obj.f()</code></td><td><code>Class::f()</code></td></tr></table></div>
+<div class="bad"><b>Common mistake:</b> forgetting the out-of-class definition <code>int Item::count = 0;</code> gives a linker error "undefined reference to Item::count".</div>`);
 
+add('Unit II','4. Array of Objects',r`
+<h2>Concept</h2>
+<p>Just as you can have an array of <code>int</code>, you can have an array of objects of the same class: <code>Student s[3];</code> Each element is a full object, stored in consecutive memory. Access members with the index and dot: <code>s[i].show();</code></p>
+<p>When the array is created without initialisers, every element is built with the class's <b>default constructor</b> (a constructor with no arguments). If a class defines only constructors that need arguments, the array declaration fails unless you initialise each element.</p>`+c(r`
+#include <iostream>
+using namespace std;
 
-<h1>Destructor:</h1>   
-<ol>
-    <li>Like a constructor, a destructor is also special, as it has the same name as the class of which it is a member, but with a tilde (~) prefixed to its name.</li></ol>
-<h2>syntax:</h2>
- <ol>
-    <li>class class_name <br>
-{ <br>
-  public:  <br>
-      ~class_name() <br>
-        { <br>
-           body; <br>
-        } <br>
-};</li>
-<h2>
-    Example
-</h2>
-<li>
-#include <code>&lt;iostream.h&gt;</code><br>
-#include <code>&lt;conio.h&gt;</code> <br>
-class Sample <br>
-{ <br>
-public: <br>
-    Sample() <br>
-    { <br>
-        cout << "Object Created" << endl; <br>
-    } <br>
-    ~Sample()  <br>
-    { <br>
-        cout << "Object Destroyed" << endl; <br>
-    } <br>
-}; <br>
-void main() <br>
-{ <br>
-    clrscr(); <br>
-    { <br>
-        Sample obj; <br>
-    }     <br>
-    getch(); <br>
-} <br>
-</li>
- </ol>
+class Emp {
+    int id;
+    float sal;
+public:
+    void set(int i, float s) { id = i; sal = s; }
+    float getSal() { return sal; }
+    int getId() { return id; }
+    void show() { cout << "Emp " << id << ": " << sal << "\n"; }
+};
+
+int main() {
+    Emp e[3];                                   // 3 objects
+    int ids[3] = {1, 2, 3};
+    float sals[3] = {5000, 7500, 6200};
+    for (int i = 0; i < 3; i++) e[i].set(ids[i], sals[i]);
+
+    int top = 0;
+    for (int i = 1; i < 3; i++)
+        if (e[i].getSal() > e[top].getSal()) top = i;
+    for (int i = 0; i < 3; i++) e[i].show();
+    cout << "Highest: id " << e[top].getId() << " salary " << e[top].getSal();
+    return 0;
+}`,'Emp 1: 5000\nEmp 2: 7500\nEmp 3: 6200\nHighest: id 2 salary 7500')+r`
+<h2>Initialising with Constructors</h2>`+c(r`
+class Pt {
+    int x, y;
+public:
+    Pt(int a, int b) { x = a; y = b; }
+    void show() { cout << "(" << x << "," << y << ") "; }
+};
+int main() {
+    Pt p[3] = { Pt(1, 2), Pt(3, 4), Pt(5, 6) };   // each element built explicitly
+    for (auto &q : p) q.show();                    // range-for over the array
+    return 0;
+}`,'(1,2) (3,4) (5,6) ')+r`
+<p>Typical programs: a list of students, books or employees; searching, sorting by a member, finding the maximum. For a size that is not known in advance, use <code>new</code> (Unit IV) or <code>vector&lt;Emp&gt;</code>.</p>`);
+
+add('Unit II','5. Friend Functions',r`
+<h2>Why Friends?</h2>
+<p>Private members are hidden from everything outside the class. Sometimes a function outside the class (or one that works with two different classes) needs access. A <b>friend function</b> is a non-member function that the class explicitly allows to access its <code>private</code> and <code>protected</code> members.</p>
+<h2>Declaring a Friend</h2>
+<p>Put the prototype inside the class, prefixed by <code>friend</code>. The function itself is defined outside like an ordinary function, <b>without</b> <code>friend</code> and without <code>ClassName::</code>.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Box {
+    double width;                           // private
+public:
+    Box(double w) { width = w; }
+    friend void show(Box b);                // friend declaration
+};
+
+void show(Box b) {                          // ordinary function
+    cout << "Width = " << b.width;          // can read private data
+}
+
+int main() {
+    Box b(5);
+    show(b);                                // called like a normal function, not b.show()
+    return 0;
+}`,'Width = 5')+r`
+<h2>Properties</h2>
+<ul><li>It is <b>not a member</b>: no <code>this</code> pointer, not called with the dot operator.</li><li>It reaches members only <b>through an object</b> passed as an argument (or created inside).</li><li>It can be declared in the <code>private</code> or <code>public</code> part; it makes no difference.</li><li>It is not inherited, and friendship is not mutual or transitive ("my friend's friend is not my friend").</li></ul>
+<h2>One Function, Two Classes (the "bridge")</h2>
+<p>A friend of two classes can use private data of both. A <b>forward declaration</b> (<code>class B;</code>) is needed because <code>A</code> mentions <code>B</code> before it is defined.</p>`+c(r`
+#include <iostream>
+using namespace std;
+class B;                                    // forward declaration
+
+class A {
+    int x;
+public:
+    A(int v) { x = v; }
+    friend int sum(A, B);
+};
+class B {
+    int y;
+public:
+    B(int v) { y = v; }
+    friend int sum(A, B);
+};
+int sum(A a, B b) { return a.x + b.y; }
+
+int main() {
+    A a(10); B b(20);
+    cout << sum(a, b);
+    return 0;
+}`,'30')+r`
+<h2>Friend Classes</h2>
+<p>A whole class can be a friend: <code>friend class Engine;</code> inside <code>Car</code> lets every member function of <code>Engine</code> use <code>Car</code>'s private data. A single member function of another class can be made a friend with <code>friend void Other::f();</code>.</p>
+<div class="note"><b>Pros / cons:</b> friends are handy for operator overloading (Unit III) and functions that need two classes. But they weaken encapsulation, so use them sparingly.</div>`);
+
+add('Unit II','6. Overloading Member Functions',r`
+<h2>Concept</h2>
+<p>Inside a class, several member functions can share one <b>name</b> if their <b>parameter lists differ</b> (number, types or order). The compiler picks one from the arguments at compile time. The return type alone cannot distinguish them.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Calc {
+public:
+    int    add(int a, int b)           { return a + b; }
+    int    add(int a, int b, int c)    { return a + b + c; }
+    double add(double a, double b)     { return a + b; }
+};
+
+int main() {
+    Calc k;
+    cout << k.add(2, 3) << " " << k.add(1, 2, 3) << " " << k.add(1.5, 2.75);
+    return 0;
+}`,'5 6 4.25')+r`
+<h2>Overloading Constructors</h2>
+<p>The most common use: different ways to create an object.</p>`+c(r`
+class Time {
+    int h, m;
+public:
+    Time()              { h = 0; m = 0; }          // no arguments
+    Time(int hh)        { h = hh; m = 0; }         // one argument
+    Time(int hh, int mm){ h = hh; m = mm; }        // two arguments
+    void show() { cout << h << ":" << m << " "; }
+};
+int main() {
+    Time a, b(5), c(7, 30);
+    a.show(); b.show(); c.show();
+}`,'0:0 5:0 7:30 ')+r`
+<h2>Overloading on const</h2>
+<p>A <code>const</code> member function and a non-const one with the same parameters are different overloads: the const version is chosen for constant objects.</p>`+c(r`
+class V {
+    int d = 5;
+public:
+    int &get()             { cout << "non-const "; return d; }
+    const int &get() const { cout << "const ";     return d; }
+};
+int main() {
+    V a; const V b;
+    a.get(); b.get();
+}`,'non-const const ')+r`
+<h2>Overloading vs Default Arguments</h2>
+<p>A default argument can replace several overloads (<code>void p(int a, int b = 0)</code>), but combining both can make a call ambiguous: <code>p(int)</code> and <code>p(int, int = 0)</code> together make <code>p(5)</code> an error.</p>
+<div class="note">Overloaded member functions are <b>compile-time polymorphism</b>. Operator overloading (Unit III) is the same idea applied to operators.</div>`);
+
+add('Unit II','7. Bit Fields and Classes',r`
+<h2>Bit Fields</h2>
+<p>A <b>bit field</b> is a data member that uses a specified <b>number of bits</b> instead of a whole byte or word. It saves memory when several small values are stored together (flags, dates, hardware registers). Syntax in a class or struct: <code>type member : width;</code></p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Date {
+    unsigned int day   : 5;      // 0..31
+    unsigned int month : 4;      // 0..15
+    unsigned int year  : 7;      // 0..127 (years since 2000)
+public:
+    void set(int d, int m, int y) { day = d; month = m; year = y - 2000; }
+    void show() { cout << day << "/" << month << "/" << (year + 2000); }
+};
+
+int main() {
+    Date d;
+    d.set(15, 8, 2025);
+    d.show();
+    cout << "  size=" << sizeof(d);
+    return 0;
+}`,'15/8/2025  size=4')+r`
+<p>5 + 4 + 7 = 16 bits, so the three fields share one storage unit (typically 4 bytes) instead of three separate <code>int</code>s (12 bytes).</p>
+<h2>Overflow Wraps Around</h2>
+<p>A value larger than the width is truncated to the low bits (modulo 2<sup>width</sup>).</p>`+c(r`
+class F { public: unsigned int x : 3; };    // holds 0..7
+F f;
+f.x = 9;                                    // 9 = 1001 binary; low 3 bits = 001
+cout << f.x;`,'1')+r`
+<h2>Rules and Restrictions</h2>
+<ul><li>Use <code>unsigned int</code> (or <code>bool</code>) types; plain <code>int</code> may be signed or unsigned depending on the compiler.</li><li>You <b>cannot take the address</b> (<code>&amp;d.day</code>) or make a pointer or non-const reference to a bit field.</li><li>They cannot be <code>static</code> and cannot form arrays.</li><li>An unnamed field of width 0 (<code>unsigned : 0;</code>) forces the next field into a new storage unit.</li><li>The order and packing of bits is implementation defined, so do not rely on it for files or networks.</li></ul>
+<div class="tw"><table><tr><th></th><th>Normal members</th><th>Bit fields</th></tr><tr><td>Memory</td><td>Whole bytes</td><td>Exact bits (packed)</td></tr><tr><td>Address</td><td>Can take</td><td>Cannot</td></tr><tr><td>Speed</td><td>Faster access</td><td>Slightly slower (shift and mask)</td></tr></table></div>`);
+
+add('Unit II','8. Constructors and Destructors with Static Members',r`
+<h2>Constructors</h2>
+<p>A <b>constructor</b> is a special member function that is <b>called automatically when an object is created</b>, to initialise it.</p>
+<ul><li>Same name as the class; <b>no return type</b> (not even <code>void</code>).</li><li>Usually <code>public</code>; can be <b>overloaded</b>; can have default arguments.</li><li>If you write none, the compiler supplies a default one that does nothing for built-in types.</li></ul>
+<div class="tw"><table><tr><th>Type</th><th>Form</th><th>Used when</th></tr><tr><td>Default</td><td>Box()</td><td><code>Box b;</code></td></tr><tr><td>Parameterized</td><td>Box(int w)</td><td><code>Box b(5);</code></td></tr><tr><td>Copy</td><td>Box(const Box &amp;o)</td><td><code>Box c = b;</code> or passing/returning by value</td></tr></table></div>
+<p>The <b>member initializer list</b> initialises members before the body runs and is required for <code>const</code> and reference members: <code>Box(int w) : width(w) { }</code></p>
+<h2>Destructors</h2>
+<p>A <b>destructor</b> is called automatically when an object is destroyed (it goes out of scope, or is deleted). It releases resources such as memory and files.</p>
+<ul><li>Name is <code>~ClassName()</code>; <b>no arguments, no return type</b>, and only <b>one</b> per class (cannot be overloaded).</li><li>Objects are destroyed in the <b>reverse order</b> of creation.</li></ul>`+c(r`
+#include <iostream>
+using namespace std;
+class T {
+    int id;
+public:
+    T(int i) : id(i) { cout << "C" << id << " "; }
+    ~T()             { cout << "D" << id << " "; }
+};
+int main() {
+    T a(1), b(2);
+    return 0;
+}`,'C1 C2 D2 D1 ')+r`
+<h2>Using Static Members in Constructors and Destructors</h2>
+<p>Because a constructor runs for <b>every</b> new object and a destructor for every object that is destroyed, a <b>static counter</b> is the classic way to track how many objects are alive.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Stu {
+    static int count;                      // shared by all objects
+public:
+    Stu()  { count++; cout << "Created, count=" << count << "\n"; }
+    ~Stu() { count--; cout << "Destroyed, count=" << count << "\n"; }
+    static int alive() { return count; }
+};
+int Stu::count = 0;
+
+int main() {
+    Stu a;
+    {
+        Stu b;                             // b lives only inside this block
+    }                                      // b destroyed here
+    cout << "Alive: " << Stu::alive() << "\n";
+    return 0;
+}                                          // a destroyed here`,'Created, count=1\nCreated, count=2\nDestroyed, count=1\nAlive: 1\nDestroyed, count=0')+r`
+<h3 class="s">Auto-numbering with a static member</h3>`+c(r`
+class Order {
+    static int next;                       // next free number
+    int no;
+public:
+    Order() { no = ++next; }
+    int number() { return no; }
+};
+int Order::next = 0;
+/* Order x, y;  x.number() is 1, y.number() is 2 */`)+'<div class="bad"><b>Common mistake:</b> the compiler-made <b>copy constructor</b> copies data but does not touch the static counter, so copied objects are never counted, yet their destructors still decrement it. Write your own: <code>Stu(const Stu &amp;) { count++; }</code>.</div>');
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit II</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+'</div>'+t.h+
+   '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - C++ Programming Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>

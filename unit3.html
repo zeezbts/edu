@@ -1,446 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ Programming Tutorial: Unit III in Depth</title>
 <style>
-    img {
-  
-  max-width: 100%;
-  height: auto; 
-  object-fit: cover; 
-  display: block; 
-  image-rendering: -webkit-optimize-contrast;
-}
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            background-color: #f5f7fa;
-            color: #2c3e50;
-            max-width: 800px;
-            margin: 20px auto;
-            padding: 20px;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: #fff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        h1 {
-            color: #1a5276;
-            border-bottom: 2px solid #2980b9;
-            padding-bottom: 10px;
-        }
-        h2 {
-            color: #2980b9;
-            margin-top: 25px;
-        }
-        h3 {
-            color: #2e4053;
-        }
-        p {
-            margin-bottom: 15px;
-        }
-        .highlight {
-            background-color: #ebf5fb;
-            border-left: 4px solid #3498db;
-            padding: 15px;
-            margin: 15px 0;
-            font-style: italic;
-        }
-        ul {
-            margin-bottom: 20px;
-            padding-left: 20px;
-        }
-        li {
-            margin-bottom: 8px;
-        }
-        .bold-text {
-            font-weight: bold;
-            color: #111;
-        }
-         .container {
-            max-width: 850px;
-            margin: 0 auto;
-            background: #fff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-         table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-        }
-        th, td {
-            border: 1px solid #ddd;
-            padding: 10px;
-            text-align: center;
-        }
-        th {
-           
-            color:black;
-            font-weight: bold;
-        }
-       
-
-
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:290px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd)}
+aside a{display:block;padding:6px 18px;color:var(--ink);text-decoration:none;font-size:.9rem;border-left:3px solid transparent}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:860px;padding:24px 32px 60px}
+h1{font-size:1.9rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:30px 0 8px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.05rem;margin:20px 0 4px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-300px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}}
 </style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>C++ Programming Tutorial</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const r=String.raw;
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out)=>'<div class="cb"><div class="ch">C++</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Output</b><pre>'+e(out)+'</pre></div>':'')+'</div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
 
-  <h1>INHERITANCE</h1>
+add('Unit III','1. Operator Overloading and Unary Operators',r`
+<h2>What is Operator Overloading?</h2>
+<p><b>Operator overloading</b> gives an existing operator a new meaning for objects of a user-defined class, so <code>a + b</code> can add two <code>Complex</code> objects the way it adds two <code>int</code>s. It is <b>compile-time polymorphism</b> and is only syntactic sugar: <code>a + b</code> is really a call to a function named <code>operator+</code>.</p>
+<h3 class="s">Syntax</h3>
+<pre><code>return_type operator@ (parameters) { ... }     // @ is the operator symbol</code></pre>
+<h3 class="s">Rules</h3>
+<ul><li>Only <b>existing</b> operators can be overloaded; new symbols cannot be invented.</li><li>At least one operand must be of a <b>user-defined type</b>. Operators on built-in types cannot be changed.</li><li><b>Precedence, associativity and number of operands</b> cannot change.</li><li>These <b>cannot</b> be overloaded: <code>::</code> &nbsp; <code>.</code> &nbsp; <code>.*</code> &nbsp; <code>?:</code> &nbsp; <code>sizeof</code> &nbsp; <code>typeid</code>.</li><li><code>=</code>, <code>()</code>, <code>[]</code>, <code>-&gt;</code> must be <b>member</b> functions.</li><li>Keep the meaning natural: do not make <code>+</code> subtract.</li></ul>
+<h2>Overloading Unary Operators</h2>
+<p>A unary operator has one operand. As a <b>member function</b> it takes <b>no parameters</b>; the operand is the calling object (<code>this</code>). Common ones: <code>-</code>, <code>!</code>, <code>++</code>, <code>--</code>.</p>
+<h3 class="s">Prefix and postfix ++</h3>
+<p>Both are named <code>operator++</code>. The <b>postfix</b> version gets a dummy <code>int</code> parameter so the compiler can tell them apart. Prefix changes then returns the object (by reference); postfix saves the old value, changes the object, and returns the <b>old copy</b>.</p>`+c(r`
+#include <iostream>
+using namespace std;
 
- <li type="">In inheritance allows creating a logical relationship between two or more class <br></li>
-<li type="">Depending on the number of class involved and the way the class are inherited</li>
-<hr><h1>TYPES OF INHERITANCE</h1>
-     <a href="inheritype.png">  
-      <hr>
-      <button class="inheritance-button">inheritance</button></a><hr>
-       <img width="450pix" src="inheritype.png" alt="" srcset="">
-     <li > TYPES</li>
-        <ol type="1"><li>single inheritance </li>
-        <li>multiple inheritance </li>
-        <li>hybrid inheritance        </li>
-        <li>multilevel inheritance</li>
-        <li>hierarchical inheritance</li></ol>
-<h1>1.single inheritance</h1>
-  <li>when a drived class inherits from a single base class , it is known as single inheritance</li>
-  <li>The drived class  inherits all the members of it's base class and can directly access the public and protected members of the base class</li>
-  <img src="Screenshot (3).png" alt="" srcset="">
-  <h2>syntax</h2>
-   <h4>class derived_class:access specifier base_class</h4>
-   <h4>{</h4>
-    <h4>//body;</h4>
-    <h4>};</h4>
-  <h2>example</h2>
-  <ol type="1">
-    <li>#include <code>&lt;iostream.h&gt;</code></li>
-    <li>#include <code>&lt;conio.h&gt;</code></li>
-    <li>class base</li>
-    <li>{</li>
-     <li>public:</li> 
-     <li>void get()</li>
-     <li>{</li>
-    <li>cout<<"this is a base class";</li>
-    <li>}</li>
-    <li>};</li>
-    <li>class derived:public base</li> 
-    <li>{</li>
-      <li>public:</li>
-      <li>void put()</li>
-      <li>{</li>
-        <li>cout<<"this is drived class";</li>
-        <li>}</li>
-        <li>};</li>
-        <li>int main()</li>
-          <li>{</li>
-            <li>clrscr();</li>
-            <li>derived obj;</li>
-            <li>obj.get();</li>
-            <li>obj.put()</li>
-            <li>getch();</li>
-            <li>}</li>
-</ol>
-<h1>Multiple inheritance</h1>
-<li>when a derived class inherits from more than one class simultaneously, it is reffered to as multiple inheritance.</li>
-<img src="Screenshot (4).png" alt="" srcset="">
-<h2>syntax</h2>
-<h4>class derived_class:access_sepcifire 1 base_class 1,...access_sepcifire n base_class n</h4>
-<h4>{</h4>
-  <h4>\\body;</h4>
-  <h4>};</h4>
-  <h2><strong>OR</strong></h2>
-  <h4>class base1 </h4>
-  <h4>{</h4>
-    <h4>\\body;</h4>
-    <h4>}</h4>
-    <h4>class base2</h4>
-    <h4>{</h4>
-      <h4>\\body;</h4>
-      <h4>}</h4>
-      <h4>class derived: public base1,public base2</h4>
-      <h4>{</h4>
-        <h4>\\body</h4>
-        <h4>}</h4>
-    <h2>example</h2>
-    <ol type="1">
-    <li>#include <code>&lt;iostream.h&gt;</code></li>
-    <li>#include <code>&lt;conio.h&gt;</code></li>
-    <li>class base1</li>
-    <li>{</li>
-     <li>public:</li> 
-     <li>void get()</li>
-     <li>{</li>
-    <li>cout<<"this is a base class 1";</li>
-    <li>}</li>
-    <li>};</li>
-    <li>class base2</li>
-    <li>{</li>
-     <li>public:</li> 
-     <li>void getdata()</li>
-     <li>{</li>
-    <li>cout<<"this is a base class 2";</li>
-    <li>}</li>
-    <li>};</li>
-    <li>class derived:public base1,public base2</li> 
-    <li>{</li>
-      <li>public:</li>
-      <li>void put()</li>
-      <li>{</li>
-        <li>get();</li>
-        <li>getdata();</li>
-        <li>}</li>
-        <li>};</li>
-        <li>int main()</li>
-          <li>{</li>
-            <li>clrscr();</li>
-            <li>derived obj;</li>
-            <li>obj.put()</li>
-            <li>getch();</li>
-            <li>}</li>
-</ol>
-<h1>Hybrid inheritance</h1>
-<li>When two or more types of inheritance are combined in one program. </li>
-<img src="hybrid.png" alt="" srcset="">
-<h2>syntax</h2>
- <li>class A <br>
- { <br>
-    members  <br>
- }; <br>
-class B : public A <br>
- { <br>
-    members <br>
- }; <br>
-class C : public A  <br>
- { <br>
-    members <br>
- }; <br>
-class D : public B, public C  <br>
- {<br>
-    members <br>
- };<br>
-</li>
-<h4>example</h4>
-<li>
-#include <code>&lt;iostream.h&gt;</code> <br>
-#include <code>&lt;conio.h</code> <br>
-class Parent <br>
-{ <br>
-public: <br>
-    void parentMsg()  <br>
-    { <br>
-        cout <<"Function from Parent"; <br>
-    } <br>
-}; <br>
-class Base1 : public Parent  <br>
-{<br>
-public: <br>
-    void show1() <br>
-   { <br>
-        cout << "Inside Base1"; <br>
-    } <br>
-}; <br>
-class Base2  <br>
-{ <br>
-public: <br>
-    void show2()  <br>
-    { <br>
-        cout << "Inside Base2"; <br>
-    } <br>
-}; <br>
-class Derived : public Base1, public Base2 <br>
-{ <br>
-public: <br>
-   void display() <br>
-   { <br>
-        cout << "Inside Derived Class"; <br>
-   } <br>
-}; <br>
-void main() <br>
- {  <br>
-    clrscr();     <br>
-    Derived d; <br>
-    d.parentMsg(); <br>
-    d.show1();     <br>
-    d.show2();   <br>
-    d.display();     <br>
-    getch(); <br>
-}    <br>
-</li>
-
-<h1>Multilevel inheritance</h1>
-<li>Multilevel inheritance in C++ means a class is derived from another derived class, forming a chain of inheritance.</li>
-<img src="multilevel.png" alt="" srcset="">
-<h2>syntax</h2>
-<li>
-class BaseClass <br>
-{ <br>
-  // Base class members  <br>
-}; <br>
-class derived_class1: access_specifier BaseClass  <br>
-{ <br>
-  // Derived members <br>
-}; <br>
-class derived_class2: access_specifier baseclass2  <br>
-{ <br>
-  // Derived from IntermediateClass <br>
-}; <br>
-</li>
-<h4>example</h4>
-<li>
-#include <code>&lt;iostream.h&gt;</code> <br>
-#include <code>&lt;conio.h&gt;</code> <br>
-class baseclass <br>
-{ <br>
-public: <br>
-  void get() <br>
-   { <br>
-    cout << "baseclass" << endl; <br>
-   } <br>
-}; <br>
-class derived1: public baseclass <br>
-{ <br>
-public: <br>
-  void put()  <br>
-  { <br>
-    cout << "derived_class1" << endl; <br>
-  } <br>
-}; <br>
-class derived2: public derived1 <br>
-{ <br>
-public: <br>
- void out() <br>
- { <br>
-   cout << "derived_class2" << endl; <br>
-  } <br>
-}; <br>
-void main()  <br>
-{ <br>
-  clrscr(); <br>
-  derived2 obj;<br>
-  obj.get();  <br>
-  obj.put(); <br>
-  obj.out(); <br>
-  getch();  <br>
-} <br>
-</li>
-<h1>Hierarchical inheritance</h1>
-<li>In hierarchical inheritance, more than one subclass is inherited from a single base class.
-   i.e. more than one derived class is created from a single base class. </li>
-<img src="hecarical.png" alt="" srcset="">
-<h2>syntax</h2>
-<li>
-class Base <br>
-{ <br>
-  //body <br>
-}; <br>
-class Derived1 : public Base  <br>
-{ <br>
-  //body <br>
-}; <br>
-class Derived2 : public Base  <br>
-{ <br>
-  //body <br>
-}; <br>
-</li>
-<h4>example</h4>
-<li>
-#include <code>&lt;iostream.h&gt;</code> <br>
-#include <code>&lt;conio.h&gt;</code> <br>
-class base <br>
-{ <br>
-public: <br>
-  void get() <br>
-  {  <br>
-    cout << "base_class" << endl;  <br>
-  } <br>
-}; <br>
-class derived1: public base <br>
-{ <br>
-public: <br>
- void puut() <br>
- { <br>
-  cout << "derived_class1" << endl;  <br>
- } <br>
+class Num {
+    int v;
+public:
+    Num(int x = 0) : v(x) { }
+    Num  operator-()     { return Num(-v); }                   // unary minus
+    Num& operator++()    { ++v; return *this; }                // prefix  ++a
+    Num  operator++(int) { Num old = *this; ++v; return old; } // postfix a++
+    void show()          { cout << v << " "; }
 };
-class derived2: public base <br> 
-{ <br>
-public:   <br>
-    void out() <br>
- { <br>
-   cout << "derived_class2" << endl; <br>
-  } <br>
-}; <br>
-void main() <br>
-{ <br>
-    derived1 obj1; <br>
-    derived2 obj2; <br>
-    obj1.get(); <br>
-    obj1.put(); <br>
-    obj2.get(); <br>
-    obj2.out(); <br>
-    getch(); <br>
-  } <br>
-</li>
 
+int main() {
+    Num a(5);
+    Num b = -a;      b.show();      // -5
+    ++a;             a.show();      // 6
+    Num c = a++;     c.show();      // c gets the old value 6
+    a.show();                       // a is now 7
+    return 0;
+}`,'-5 6 6 7 ')+r`
+<div class="tw"><table><tr><th>Written</th><th>Compiler calls</th></tr><tr><td>-a</td><td>a.operator-()</td></tr><tr><td>++a</td><td>a.operator++()</td></tr><tr><td>a++</td><td>a.operator++(0)</td></tr></table></div>
+<div class="note">Postfix is slower than prefix for objects (it makes a copy), so prefer <code>++i</code> in loops over iterators and objects.</div>`);
 
-<hr>
-<hr>
-<h1>
-    OPERATOR OVERLOADING
-</h1>
-<div class="defined">
-<LI>
-    Operator overloading is a compile time polymorphism in which the operator overload to provoide the special meaning to the user defined data type
-</LI>
-</div>
-<div class="next">
-<li>
-    operator overloading is used to overload most of operators available in c++
-</li>
-<li>
-    it is used to perform the ooperation on the user defined data type
-</li>
-</div>
-<h2>
-    Operator that cannot be overload:
-</h2>
-<ol>
-<li>
-    scope operator(::)
-</li>
-<li>
-    size of
-</li>
-<li> member selector(.)</li>
-<li>member pointer selector(*)</li>
-<li>ternary operator(?:)</li>
-</ol>
-<h1>SYNTAX</h1>
-<li>return_type class_name operator symbol (parameter) <BR></BR>
-{ <BR></BR>
-    //body <br>
-}</li>
-<h1>EXAMPLE</h1>
-<li>
-#include<code>&lt;iostream.h&gt;</code> <br>
-#include<code>&lt;conio.h&gt;</code> <br>
-class A <br>
-{ <br>
-public: <br>
-   int x; <br>
-   A(int v=0)  <br>
-    { <br>
-        x = v; <br>
-    } <br>
-A operator+(A b) <br>
-{<br>
-   return A(x + b.x); <br>
-} <br>
-}; <br>
-void main() <br>
-{ <br>
-   clrscr(); <br>
-   A a(10), b(20), c; <br>
-   c = a + b; <br>
-   cout << c.x; <br>
-   getch(); <br>
+add('Unit III','2. Overloading Binary Operators',r`
+<h2>Binary Operators as Member Functions</h2>
+<p>A binary operator has two operands. As a member function it takes <b>one parameter</b>: the <b>right</b> operand. The <b>left</b> operand is the calling object. So <code>a + b</code> means <code>a.operator+(b)</code>.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Complex {
+    int re, im;
+public:
+    Complex(int r = 0, int i = 0) : re(r), im(i) { }
+
+    Complex operator+(const Complex &c) const {      // a + b
+        return Complex(re + c.re, im + c.im);
+    }
+    bool operator==(const Complex &c) const {        // a == b
+        return re == c.re && im == c.im;
+    }
+    Complex &operator+=(const Complex &c) {          // a += b
+        re += c.re; im += c.im;
+        return *this;
+    }
+    void show() const { cout << re << "+" << im << "i "; }
+};
+
+int main() {
+    Complex a(1, 2), b(3, 4);
+    Complex c = a + b;
+    c.show();
+    cout << (a == b) << " ";
+    a += b;
+    a.show();
+    (a + 5).show();                 // 5 converts to Complex(5, 0)
+    return 0;
+}`,'4+6i 0 4+6i 9+6i ')+r`
+<h2>Arithmetic, Relational and Compound Operators</h2>
+<div class="tw"><table><tr><th>Kind</th><th>Operators</th><th>Usual return type</th></tr><tr><td>Arithmetic</td><td>+ - * /</td><td>new object (by value)</td></tr><tr><td>Relational</td><td>== != &lt; &gt; &lt;= &gt;=</td><td>bool</td></tr><tr><td>Compound assignment</td><td>+= -= *=</td><td>reference to <code>*this</code></td></tr><tr><td>Assignment</td><td>=</td><td>reference to <code>*this</code></td></tr><tr><td>Subscript</td><td>[ ]</td><td>reference to an element</td></tr></table></div>
+<h2>Example: String-like Class</h2>
+<p>Overloading <code>+</code> to join two words, and <code>&lt;</code> to compare them:</p>`+c(r`
+#include <iostream>
+#include <string>
+using namespace std;
+class Word {
+    string s;
+public:
+    Word(string x = "") : s(x) { }
+    Word operator+(const Word &w) const { return Word(s + w.s); }
+    bool operator<(const Word &w) const { return s < w.s; }
+    void show() const { cout << s << " "; }
+};
+int main() {
+    Word a("Good"), b("Day");
+    (a + b).show();
+    cout << (b < a);
+}`,'GoodDay 1')+'<div class="bad"><b>Limit of the member form:</b> <code>a + 5</code> works (the left operand is an object), but <code>5 + a</code> does not, because the left operand <code>5</code> is an <code>int</code> and has no member functions. The next page fixes this with friend functions.</div>');
+
+add('Unit III','3. Overloading with Friend Functions',r`
+<h2>Why Use a Friend?</h2>
+<p>A member operator always has the <b>class object on the left</b>. A <b>friend function</b> is not a member, so it takes <b>all operands as parameters</b> and the left one can be any type. It is needed when:</p>
+<ul><li>the left operand is a built-in type: <code>5 + a</code>;</li><li>the left operand is a stream: <code>cout &lt;&lt; a</code> and <code>cin &gt;&gt; a</code> (the left operand is an <code>ostream</code> / <code>istream</code>, which you cannot modify).</li></ul>
+<div class="tw"><table><tr><th></th><th>Member function</th><th>Friend function</th></tr><tr><td>Unary operator</td><td>0 parameters</td><td>1 parameter</td></tr><tr><td>Binary operator</td><td>1 parameter (right)</td><td>2 parameters (left, right)</td></tr><tr><td>Left operand</td><td>Must be the class object</td><td>Any type</td></tr><tr><td>Access to private data</td><td>Direct</td><td>Through the object, allowed by <code>friend</code></td></tr></table></div>
+<h2>Friend operator+ with an int on the Left</h2>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Complex {
+    int re, im;
+public:
+    Complex(int r = 0, int i = 0) : re(r), im(i) { }
+    friend Complex operator+(int k, const Complex &c);     // 5 + a
+    friend ostream &operator<<(ostream &os, const Complex &c);
+    friend istream &operator>>(istream &is, Complex &c);
+};
+
+Complex operator+(int k, const Complex &c) {
+    return Complex(k + c.re, c.im);
 }
-</li>
+ostream &operator<<(ostream &os, const Complex &c) {       // cout << a
+    os << c.re << "+" << c.im << "i";
+    return os;                                             // return stream to allow chaining
+}
+istream &operator>>(istream &is, Complex &c) {             // cin >> a
+    is >> c.re >> c.im;
+    return is;
+}
+
+int main() {
+    Complex a(1, 2), b;
+    cout << a << " " << 5 + a << "\n";
+    cin >> b;
+    cout << "b = " << b;
+    return 0;
+}`,'1+2i 6+2i\n(input: 7 8)\nb = 7+8i')+r`
+<h2>Overloading << and >></h2>
+<ul><li>They must be non-member (usually friend) functions.</li><li>Both take and <b>return the stream by reference</b>, so calls chain: <code>cout &lt;&lt; a &lt;&lt; b;</code></li><li><code>operator&gt;&gt;</code> takes the object by non-const reference because it modifies it.</li></ul>
+<h2>Which Operators Must Be Members?</h2>
+<p><code>=</code>, <code>()</code>, <code>[]</code> and <code>-&gt;</code> can only be overloaded as member functions. All other operators may be either; choose a friend when symmetry (<code>a + 5</code> and <code>5 + a</code>) or streams are needed.</p>`);
+
+add('Unit III','4. Type Conversion',r`
+<p>Built-in types convert automatically (<code>int</code> to <code>double</code>). For your own classes you must tell the compiler how. There are three situations.</p>
+<div class="tw"><table><tr><th>Conversion</th><th>Done by</th><th>Defined in</th></tr><tr><td>Basic type &rarr; class</td><td>Constructor with one argument</td><td>The class</td></tr><tr><td>Class &rarr; basic type</td><td>Conversion (casting) operator function</td><td>The source class</td></tr><tr><td>Class &rarr; another class</td><td>Constructor of the destination, or conversion operator of the source</td><td>Either class</td></tr></table></div>
+<h2>1. Basic Type to Class: Constructor</h2>
+<p>A constructor that can be called with a single argument works as a conversion: <code>Celsius t = 100;</code> calls <code>Celsius(100)</code>.</p>
+<h2>2. Class to Basic Type: Conversion Operator</h2>
+<p>Syntax: <code>operator type() { ... }</code> inside the class. It has <b>no return type</b> written (the type is in the name) and <b>no parameters</b>. It must be a member.</p>
+<h2>3. Class to Class</h2>
+<p>Give the destination class a constructor taking the source object, or give the source class a conversion operator to the destination type.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Celsius {
+    double c;
+public:
+    Celsius(double x) : c(x) { }               // basic -> class
+    operator double() const { return c; }      // class -> basic
+};
+
+class Fahrenheit {
+    double f;
+public:
+    Fahrenheit(const Celsius &t)               // class -> class
+        : f(double(t) * 9 / 5 + 32) { }
+    double get() const { return f; }
+};
+
+int main() {
+    Celsius t = 100;              // int -> double -> Celsius (constructor)
+    double d = t;                 // Celsius -> double (conversion operator)
+    Fahrenheit f = t;             // Celsius -> Fahrenheit
+    cout << d << " " << f.get();
+    return 0;
+}`,'100 212')+r`
+<h2>The explicit Keyword</h2>
+<p>Implicit conversions can happen by accident. Marking a constructor or conversion operator <code>explicit</code> allows it only when you ask for it (<code>Celsius t(100)</code> or <code>static_cast&lt;double&gt;(t)</code>), and blocks <code>Celsius t = 100;</code>.</p>`+c(r`
+class Meter {
+    double m;
+public:
+    explicit Meter(double x) : m(x) { }
+};
+Meter a(5);          // OK
+// Meter b = 5;      // ERROR with explicit
+Meter c = Meter(5);  // OK (explicit construction)`)+'<div class="note">Only <b>one</b> user-defined conversion is applied automatically in a single step. Exam point: conversion functions have no return type, no arguments, and must be members.</div>');
+
+add('Unit III','5. Inheritance: Concept, Single and Multilevel',r`
+<h2>What is Inheritance?</h2>
+<p><b>Inheritance</b> lets a new class (the <b>derived</b> / child / sub class) acquire the data and functions of an existing class (the <b>base</b> / parent / super class), and add or change features. It models an <b>"is-a"</b> relationship (a Student <i>is a</i> Person) and gives <b>reusability</b>.</p>
+<p>Syntax: <code>class Derived : access_specifier Base { ... };</code></p>
+<h2>Visibility of Base Members in the Derived Class</h2>
+<div class="tw"><table><tr><th>Base member</th><th>public inheritance</th><th>protected inheritance</th><th>private inheritance</th></tr><tr><td>public</td><td>public</td><td>protected</td><td>private</td></tr><tr><td>protected</td><td>protected</td><td>protected</td><td>private</td></tr><tr><td>private</td><td>not accessible</td><td>not accessible</td><td>not accessible</td></tr></table></div>
+<p><b>private</b> members of the base are never directly accessible in the derived class; <b>protected</b> members are (and stay hidden from outside code). <code>public</code> inheritance is by far the most common.</p>
+<h2>Single Inheritance</h2>
+<p>One derived class from one base class.</p>`+c(r`
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Person {
+protected:
+    string name;
+public:
+    Person(string n) : name(n) { }
+    void showName() { cout << name; }
+};
+
+class Student : public Person {              // Student is-a Person
+    int roll;
+public:
+    Student(string n, int r) : Person(n), roll(r) { }   // call base constructor
+    void show() { showName(); cout << " " << roll; }
+};
+
+int main() {
+    Student s("Asha", 101);
+    s.show();
+    return 0;
+}`,'Asha 101')+r`
+<h2>Multilevel Inheritance</h2>
+<p>A chain: C derives from B, which derives from A (grandparent, parent, child).</p>
+<h2>Constructor and Destructor Order</h2>
+<p>Constructors run <b>from base to derived</b>; destructors run in the <b>reverse</b> order. Arguments for a base constructor are given in the derived constructor's <b>initializer list</b>.</p>`+c(r`
+#include <iostream>
+using namespace std;
+class A { public: A() { cout << "A "; } ~A() { cout << "~A "; } };
+class B : public A { public: B() { cout << "B "; } ~B() { cout << "~B "; } };
+class C : public B { public: C() { cout << "C "; } ~C() { cout << "~C "; } };
+int main() {
+    C obj;
+    return 0;
+}`,'A B C ~C ~B ~A ')+'<div class="note">If a derived class defines a member with the same name as a base member, it <b>hides</b> the base one; reach the base version with <code>Base::name</code>.</div>');
+
+add('Unit III','6. Multiple, Hierarchical and Hybrid Inheritance',r`
+<h2>Summary of the Types</h2>
+<div class="tw"><table><tr><th>Type</th><th>Shape</th><th>Meaning</th></tr><tr><td>Single</td><td>A &rarr; B</td><td>One base, one derived</td></tr><tr><td>Multilevel</td><td>A &rarr; B &rarr; C</td><td>Chain of derivations</td></tr><tr><td>Multiple</td><td>A, B &rarr; C</td><td>One derived, <b>two or more bases</b></td></tr><tr><td>Hierarchical</td><td>A &rarr; B, A &rarr; C</td><td>One base, <b>several derived</b> classes</td></tr><tr><td>Hybrid</td><td>mix of the above</td><td>Combination of two or more types</td></tr><tr><td>Multipath</td><td>A &rarr; B &rarr; D, A &rarr; C &rarr; D</td><td>A hybrid "diamond" where D reaches A by two paths (next page)</td></tr></table></div>
+<h2>Multiple Inheritance</h2>
+<p>Syntax: <code>class C : public A, public B { ... };</code> C gets members of both. Base constructors run in the <b>order they are listed</b> in the inheritance list, not the order in the initializer list.</p>`+c(r`
+#include <iostream>
+using namespace std;
+class A { public: A() { cout << "A "; } void hi() { cout << "hiA "; } };
+class B { public: B() { cout << "B "; } void hi() { cout << "hiB "; } };
+class C : public B, public A {               // list order: B then A
+public:
+    C() { cout << "C "; }
+};
+int main() {
+    C c;
+    c.A::hi();                               // scope resolution removes ambiguity
+    c.B::hi();
+    // c.hi();                               // ERROR: ambiguous
+    return 0;
+}`,'B A C hiA hiB ')+r`
+<p>When both bases have a member with the same name, calling it through the object is <b>ambiguous</b>; qualify it with <code>Base::</code>.</p>
+<h2>Hierarchical Inheritance</h2>
+<p>Several classes share one base, so common code is written once.</p>`+c(r`
+#include <iostream>
+using namespace std;
+class Shape  { public: void info() { cout << "shape "; } };
+class Circle : public Shape { public: void draw() { info(); cout << "circle "; } };
+class Square : public Shape { public: void draw() { info(); cout << "square "; } };
+int main() {
+    Circle c; Square s;
+    c.draw(); s.draw();
+    return 0;
+}`,'shape circle shape square ')+r`
+<h2>Hybrid Inheritance</h2>
+<p>A combination, e.g. hierarchical plus multiple: Student and Sports derive from Person; Result derives from both Student and Sports. This creates the <b>diamond problem</b>, handled with virtual base classes.</p>
+<div class="note"><b>Remember:</b> inheritance is for "is-a" relationships. Use a member object (composition, "has-a") when a class merely contains another.</div>`);
+
+add('Unit III','7. Multipath Inheritance and Virtual Base Classes',r`
+<h2>The Diamond Problem</h2>
+<p>In <b>multipath inheritance</b> a class inherits from the same ancestor along <b>two paths</b>:</p>
+<pre><code>        A
+       / \
+      B   C
+       \ /
+        D</code></pre>
+<p>B and C each inherit from A, and D inherits from B and C. Without special handling, D contains <b>two copies</b> of A's members (one via B, one via C). Accessing <code>d.x</code> is then <b>ambiguous</b>, and A's constructor runs twice.</p>`+c(r`
+class A { public: int x; A() : x(10) { cout << "A "; } };
+class B : public A { public: B() { cout << "B "; } };
+class C : public A { public: C() { cout << "C "; } };
+class D : public B, public C { public: D() { cout << "D "; } };
+D d;                     // prints: A B A C D   (two A subobjects)
+// cout << d.x;          // ERROR: ambiguous (B::x or C::x?)
+cout << d.B::x;          // workaround: choose a path`)+r`
+<h2>Virtual Base Class</h2>
+<p>Declare the inheritance of A as <code>virtual</code> in <b>both</b> B and C. The compiler then keeps <b>only one shared copy</b> of A inside D.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class A { public: int x; A() : x(10) { cout << "A "; } };
+class B : virtual public A { public: B() { cout << "B "; } };   // virtual
+class C : virtual public A { public: C() { cout << "C "; } };   // virtual
+class D : public B, public C { public: D() { cout << "D "; } };
+
+int main() {
+    D d;
+    cout << d.x;             // unambiguous: one copy of A
+    return 0;
+}`,'A B C D 10')+r`
+<h2>Rules for Virtual Base Classes</h2>
+<ul><li>The word <code>virtual</code> goes on the <b>intermediate</b> classes' inheritance (B and C), not on D.</li><li>The <b>most derived class</b> (D) is responsible for constructing the virtual base A, and it does so <b>first</b>, before any non-virtual bases. If A needs arguments, D's initializer list supplies them.</li><li>A is constructed exactly once, so no duplicate data and no ambiguity.</li></ul>
+<div class="tw"><table><tr><th></th><th>Normal inheritance</th><th>Virtual inheritance</th></tr><tr><td>Copies of A in D</td><td>2</td><td>1</td></tr><tr><td>A's constructor runs</td><td>Twice</td><td>Once</td></tr><tr><td><code>d.x</code></td><td>Ambiguous</td><td>Fine</td></tr><tr><td>Cost</td><td>-</td><td>Small extra indirection</td></tr></table></div>`);
+
+add('Unit III','8. Abstract Classes',r`
+<h2>Pure Virtual Functions</h2>
+<p>A <b>virtual function</b> can be overridden in derived classes. A <b>pure virtual function</b> has no body in the base class and is declared with <code>= 0</code>:</p>
+<pre><code>virtual double area() = 0;      // pure virtual</code></pre>
+<h2>Abstract Class</h2>
+<p>A class with <b>at least one pure virtual function</b> is an <b>abstract class</b>. It describes a general concept (a Shape) that is too vague to exist by itself; it serves only as a <b>base class / interface</b>.</p>
+<ul><li>You <b>cannot create objects</b> of an abstract class.</li><li>You <b>can</b> declare pointers and references to it, which hold objects of derived classes.</li><li>A derived class must <b>override every</b> pure virtual function, otherwise it is abstract too.</li><li>It may still have data members, constructors, and ordinary functions.</li><li>A pure virtual function may optionally have a body, which derived classes can call explicitly.</li></ul>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Shape {                              // abstract class
+public:
+    virtual double area() = 0;             // pure virtual: derived classes must supply
+    virtual ~Shape() { }                   // virtual destructor
+};
+
+class Circle : public Shape {
+    double r;
+public:
+    Circle(double x) : r(x) { }
+    double area() override { return 3.14 * r * r; }
+};
+
+class Rect : public Shape {
+    double w, h;
+public:
+    Rect(double a, double b) : w(a), h(b) { }
+    double area() override { return w * h; }
+};
+
+int main() {
+    // Shape s;                            // ERROR: cannot instantiate abstract class
+    Circle c(2);
+    Rect   r(3, 4);
+    Shape *p = &c;                         // base pointer to derived object
+    cout << p->area() << " ";
+    p = &r;
+    cout << p->area();
+    return 0;
+}`,'12.56 12')+r`
+<p>The call <code>p-&gt;area()</code> runs the version belonging to the <b>actual object</b> (Circle or Rect). This is <b>run-time polymorphism</b>, covered fully in Unit IV.</p>
+<h2>Abstract Class vs Concrete Class</h2>
+<div class="tw"><table><tr><th></th><th>Abstract class</th><th>Concrete class</th></tr><tr><td>Pure virtual function</td><td>At least one</td><td>None</td></tr><tr><td>Objects</td><td>Cannot be created</td><td>Can be created</td></tr><tr><td>Purpose</td><td>Common interface for derived classes</td><td>Complete, usable type</td></tr></table></div>
+<div class="note"><b>Why a virtual destructor?</b> If you delete a derived object through a base pointer, a non-virtual base destructor skips the derived destructor. Give polymorphic base classes a <code>virtual</code> destructor. A class with only pure virtual functions and no data is called an <b>interface</b>.</div>`);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit III</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+'</div>'+t.h+
+   '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - C++ Programming Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
