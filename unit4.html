@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ Programming Tutorial: Unit IV in Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:290px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd)}
+aside a{display:block;padding:6px 18px;color:var(--ink);text-decoration:none;font-size:.9rem;border-left:3px solid transparent}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:860px;padding:24px 32px 60px}
+h1{font-size:1.9rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:30px 0 8px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.05rem;margin:20px 0 4px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-300px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>C++ Programming Tutorial</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const r=String.raw;
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out)=>'<div class="cb"><div class="ch">C++</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Output</b><pre>'+e(out)+'</pre></div>':'')+'</div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+add('Unit IV','1. Pointers: Declaration and Basics',r`
+<h2>What is a Pointer?</h2>
+<p>A <b>pointer</b> is a variable that stores the <b>memory address</b> of another variable. It lets you work with memory directly, share data without copying, and create objects at run time.</p>
+<h2>Declaration and Use</h2>
+<p>Syntax: <code>type *name;</code>. The operator <code>&amp;</code> gives an address; the operator <code>*</code> (dereference) reaches the value at an address. Since C++11 use <code>nullptr</code> (not <code>NULL</code>) for "points to nothing".</p>`+c(r`
+#include <iostream>
+using namespace std;
+int main() {
+    int x = 10;
+    int *p = &x;              // p holds the address of x
+    *p = 20;                  // changes x
+    cout << x << "\n";
+
+    int a[] = {10, 20, 30};
+    int *q = a;               // array name = address of first element
+    cout << *(q + 1) << " " << q[2] << "\n";   // pointer arithmetic
+
+    int *n = nullptr;
+    if (n == nullptr) cout << "null pointer";
+    return 0;
+}`,'20\n20 30\nnull pointer')+r`
+<p>Adding 1 to a pointer moves it by <code>sizeof(type)</code> bytes (the scale factor). A <code>void *</code> can hold any address but must be cast before use.</p>
+<h2>const and Pointers</h2>
+<div class="tw"><table><tr><th>Declaration</th><th>Meaning</th><th>Can change value (*p)?</th><th>Can change address (p)?</th></tr><tr><td><code>const int *p</code></td><td>pointer to constant data</td><td>No</td><td>Yes</td></tr><tr><td><code>int *const p</code></td><td>constant pointer</td><td>Yes</td><td>No</td></tr><tr><td><code>const int *const p</code></td><td>both constant</td><td>No</td><td>No</td></tr></table></div>
+<p>Trick: read right to left. <code>int *const p</code> is "p is a constant pointer to int".</p>
+<h2>Pointer vs Reference</h2>
+<div class="tw"><table><tr><th></th><th>Pointer</th><th>Reference</th></tr><tr><td>Can be null</td><td>Yes</td><td>No</td></tr><tr><td>Must be initialised</td><td>No (but should)</td><td>Yes, at declaration</td></tr><tr><td>Can be re-pointed</td><td>Yes</td><td>No, it stays bound</td></tr><tr><td>Syntax to use</td><td><code>*p</code>, <code>p-&gt;m</code></td><td>like the original name</td></tr></table></div>
+<div class="bad"><b>Common mistakes:</b> using an uninitialised pointer; dereferencing <code>nullptr</code>; returning the address of a local variable; mixing up <code>*p</code> (the value) and <code>p</code> (the address).</div>`);
+
+add('Unit IV','2. Pointer to Class and Object',r`
+<h2>Pointer to an Object</h2>
+<p>A class is a type, so you can declare a pointer to it: <code>ClassName *ptr;</code> It can hold the address of an object. Members are then reached with the <b>arrow operator</b> <code>-&gt;</code>, which means "dereference, then dot": <code>ptr-&gt;member</code> is the same as <code>(*ptr).member</code>.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Rect {
+    int l, w;
+public:
+    void set(int a, int b) { l = a; w = b; }
+    int area() { return l * w; }
+};
+
+void grow(Rect *p) { p->set(10, 5); }          // pass the object by pointer
+
+int main() {
+    Rect r;
+    Rect *p = &r;                              // pointer to object
+    p->set(3, 4);                              // same as r.set(3, 4)
+    cout << p->area() << " " << (*p).area() << " ";
+    grow(&r);                                  // changes the original
+    cout << r.area();
+    return 0;
+}`,'12 12 50')+r`
+<h2>Pointer to an Array of Objects</h2>
+<p>A pointer can walk an array of objects; <code>p++</code> moves to the next object (by <code>sizeof(Rect)</code> bytes).</p>`+c(r`
+Rect a[2];
+a[0].set(1, 2); a[1].set(3, 4);
+Rect *p = a;
+for (int i = 0; i < 2; i++, p++) cout << p->area() << " ";`,'2 12 ')+r`
+<h2>Pointer to Class Members</h2>
+<p>A pointer to a <b>member</b> stores which member, not an address in a particular object. It is declared with <code>Class::*</code> and used with <code>.*</code> (object) or <code>-&gt;*</code> (pointer to object).</p>`+c(r`
+class A { public: int v; int twice() { return 2 * v; } };
+
+int A::*pm = &A::v;                // pointer to data member
+int (A::*pf)() = &A::twice;        // pointer to member function
+
+A a; A *ap = &a;
+a.*pm = 5;                         // sets a.v
+cout << ap->*pm << " " << (a.*pf)() << " " << (ap->*pf)();`,'5 10 10')+'<div class="note">Calling a function through an object pointer is how run-time polymorphism works (page 8): a <code>Base *</code> can point to a derived object.</div>');
+
+add('Unit IV','3. The this Pointer',r`
+<h2>What is this?</h2>
+<p>Every <b>non-static member function</b> receives a hidden pointer named <code>this</code>, which holds the <b>address of the object the function was called on</b>. When a function writes <code>w</code>, the compiler treats it as <code>this-&gt;w</code>. Its type is <code>ClassName *const</code> (it cannot be reassigned), or <code>const ClassName *const</code> in a <code>const</code> member function.</p>
+<h2>Uses of this</h2>
+<ol>
+<li><b>Resolve name clashes</b> when a parameter has the same name as a data member.</li>
+<li><b>Return the calling object</b> (<code>return *this;</code>) to allow <b>method chaining</b> (<code>obj.a().b().c()</code>).</li>
+<li><b>Compare or identify</b> objects (<code>this == &amp;other</code>).</li>
+<li><b>Pass the current object</b> to another function.</li>
+</ol>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Box {
+    int w;
+public:
+    Box &setW(int w) {                    // parameter hides the member
+        this->w = w;                      // this->w is the data member
+        return *this;                     // return the object itself
+    }
+    Box &inc()  { w++; return *this; }
+    bool isSame(const Box &o) const { return this == &o; }
+    void show() const { cout << w << " "; }
+};
+
+int main() {
+    Box b, c;
+    b.setW(5).inc().inc().show();         // chained calls on one object
+    cout << b.isSame(b) << " " << b.isSame(c);
+    return 0;
+}`,'7 1 0')+r`
+<h2>Where this Is Not Available</h2>
+<ul><li><b>static member functions</b> (they belong to the class, not an object);</li><li><b>friend functions</b> (not members);</li><li>global functions.</li></ul>
+<div class="note"><code>delete this;</code> is legal but dangerous: the object must have been created with <code>new</code> and must not be used afterwards. Avoid it unless you are sure.</div>`);
+
+add('Unit IV','4. Pointers to Base and Derived Classes',r`
+<h2>The Rule</h2>
+<p>A <b>base class pointer</b> can hold the address of a <b>derived class object</b> (because a derived object <i>is a</i> base object). This is called an <b>upcast</b> and is the foundation of polymorphism. The reverse is not allowed without a cast.</p>
+<div class="tw"><table><tr><th>Assignment</th><th>Allowed?</th></tr><tr><td><code>Base *bp = &amp;derivedObj;</code></td><td>Yes (upcast, implicit)</td></tr><tr><td><code>Derived *dp = &amp;baseObj;</code></td><td>No (error)</td></tr><tr><td><code>Derived *dp = static_cast&lt;Derived*&gt;(bp);</code></td><td>Yes, but you must be sure it really is a Derived (downcast)</td></tr></table></div>
+<p>Through a base pointer you can reach <b>only members declared in the base class</b>, even if the object is a derived one. Members added by the derived class are invisible.</p>
+<h2>Without virtual: the Base Version Runs</h2>
+<p>Which function runs is decided by the <b>pointer's type</b> at compile time (early binding).</p>`+c(r`
+#include <iostream>
+using namespace std;
+class B { public: void show() { cout << "Base "; } };
+class D : public B { public: void show() { cout << "Derived "; } };
+int main() {
+    D d;
+    B *bp = &d;           // base pointer to derived object
+    D *dp = &d;
+    bp->show();           // decided by pointer type B*
+    dp->show();           // decided by pointer type D*
+    return 0;
+}`,'Base Derived ')+r`
+<h2>With virtual: the Derived Version Runs</h2>
+<p>Declare the base function <code>virtual</code>, and the call is decided by the <b>actual object</b> at run time (late binding).</p>`+c(r`
+class B { public: virtual void show() { cout << "Base "; } };
+class D : public B { public: void show() override { cout << "Derived "; } };
+/* same main: bp->show() now prints "Derived", dp->show() prints "Derived" */`,'Derived Derived ')+r`
+<h2>Slicing</h2>
+<p>Assigning a derived object <b>by value</b> to a base variable copies only the base part: <code>B b = d;</code> loses the derived data and behaviour. Use pointers or references to keep the whole object.</p>
+<div class="note">To call a derived-only function through a base pointer, downcast: <code>static_cast&lt;D*&gt;(bp)-&gt;onlyInD();</code>, or use <code>dynamic_cast&lt;D*&gt;(bp)</code> (checked at run time; needs a virtual function in the base and returns <code>nullptr</code> if the object is not a D).</div>`);
+
+add('Unit IV','5. Arrays: Characteristics and Array of Classes',r`
+<h2>Characteristics of Arrays</h2>
+<ul>
+<li>Elements are all of the <b>same type</b>, stored in <b>contiguous memory</b>.</li>
+<li>The <b>size is fixed</b> at compile time (for built-in arrays); indexes start at <b>0</b>.</li>
+<li>The array name is a <b>constant pointer</b> to the first element: <code>a[i]</code> equals <code>*(a + i)</code>.</li>
+<li>There is <b>no bounds checking</b>; going past the end is undefined behaviour.</li>
+<li>Arrays are passed to functions as a pointer; the size must be passed separately. Arrays cannot be assigned to each other with <code>=</code>.</li>
+<li>Safer alternatives: <code>std::array</code> (fixed size) and <code>std::vector</code> (resizable).</li>
+</ul>
+<h2>Array of Class Objects</h2>
+<p>An array whose elements are objects. Each element is built by a <b>constructor</b>: a plain declaration <code>P arr[3];</code> needs a <b>default constructor</b> (callable with no arguments). To use a parameterized constructor, initialise each element explicitly.</p>`+c(r`
+#include <iostream>
+using namespace std;
+class P {
+    int x;
+public:
+    P(int a = 0) : x(a) { }           // works as default and parameterized
+    void show() { cout << x << " "; }
+};
+int main() {
+    P arr[3] = { P(1), P(2), P(3) };
+    for (P &o : arr) o.show();                         // range-for
+    for (P *q = arr; q < arr + 3; q++) q->show();      // pointer traversal
+    return 0;
+}`,'1 2 3 1 2 3 ')+r`
+<h3 class="s">Order of construction and destruction</h3>
+<p>Elements are constructed in order <b>0, 1, 2...</b> and destroyed in <b>reverse</b> order.</p>`+c(r`
+class Id {
+    int i;
+public:
+    Id()  { static int c = 0; i = ++c; cout << "C" << i << " "; }
+    ~Id() { cout << "D" << i << " "; }
+};
+int main() { Id a[3]; return 0; }`,'C1 C2 C3 D3 D2 D1 ')+r`
+<h3 class="s">Array of pointers to objects</h3>
+<p>Useful when objects have different sizes/types (polymorphism) or are created dynamically. Remember to <code>delete</code> each one.</p>`+c(r`
+P *list[2] = { new P(7), new P(8) };
+for (int i = 0; i < 2; i++) list[i]->show();
+for (int i = 0; i < 2; i++) delete list[i];`,'7 8 '));
+
+add('Unit IV','6. Memory Models and new / delete Operators',r`
+<h2>Memory Model of a C++ Program</h2>
+<div class="tw"><table><tr><th>Region</th><th>Holds</th><th>Lifetime</th></tr>
+<tr><td>Code (text)</td><td>Compiled instructions</td><td>Whole program</td></tr>
+<tr><td>Static / global data</td><td>Global and <code>static</code> variables</td><td>Whole program (zero-initialised)</td></tr>
+<tr><td>Stack</td><td>Local variables, function parameters, return addresses</td><td>Automatic: until the block or function ends</td></tr>
+<tr><td>Heap (free store)</td><td>Memory from <code>new</code></td><td>Dynamic: until you <code>delete</code> it</td></tr></table></div>
+<div class="tw"><table><tr><th></th><th>Stack</th><th>Heap</th></tr><tr><td>Allocation</td><td>Automatic, very fast</td><td>Manual with new/delete, slower</td></tr><tr><td>Size</td><td>Small, limited (overflow possible)</td><td>Large, limited by system memory</td></tr><tr><td>Management</td><td>Compiler</td><td>Programmer</td></tr></table></div>
+<h2>The new Operator</h2>
+<p><code>new</code> allocates memory on the heap, <b>calls the constructor</b> for objects, and returns a pointer of the right type (no cast and no <code>sizeof</code> needed). If memory runs out it throws <code>std::bad_alloc</code>; <code>new (nothrow)</code> returns <code>nullptr</code> instead.</p>
+<h2>The delete Operator</h2>
+<p><code>delete p;</code> releases one object (and calls its destructor). <code>delete[] p;</code> releases an array. The forms must match.</p>`+c(r`
+#include <iostream>
+using namespace std;
+int main() {
+    int *p = new int(5);              // one int, initialised to 5
+    *p += 1;
+    int *a = new int[3]{1, 2, 3};     // array of 3 ints
+    cout << *p << " " << a[0] + a[1] + a[2];
+    delete p;                         // single object
+    delete[] a;                       // array
+    p = nullptr; a = nullptr;         // avoid dangling pointers
+    return 0;
+}`,'6 6')+r`
+<h2>new / delete vs malloc / free</h2>
+<div class="tw"><table><tr><th></th><th>new / delete</th><th>malloc / free</th></tr><tr><td>Kind</td><td>Operators</td><td>Library functions (stdlib.h)</td></tr><tr><td>Size</td><td>Computed from the type</td><td>You give bytes</td></tr><tr><td>Return</td><td>Typed pointer</td><td><code>void *</code> (needs cast)</td></tr><tr><td>Constructors / destructors</td><td>Called</td><td>Not called</td></tr><tr><td>On failure</td><td>Throws bad_alloc</td><td>Returns NULL</td></tr></table></div>
+<div class="bad"><b>Memory errors:</b> <b>leak</b> (forgetting <code>delete</code>); <b>dangling pointer</b> (using memory after <code>delete</code>); <b>double delete</b> (deleting twice); mismatching <code>new[]</code> with <code>delete</code>. Modern C++ prefers smart pointers (<code>unique_ptr</code>, <code>shared_ptr</code>) that delete automatically.</div>`);
+
+add('Unit IV','7. Dynamic Objects',r`
+<h2>Creating Objects with new</h2>
+<p>An object created with <code>new</code> lives on the heap until you delete it, <b>not</b> until the end of the scope. This lets an object outlive the function that made it, and lets you choose how many objects to make at run time.</p>`+c(r`
+#include <iostream>
+using namespace std;
+class Res {
+public:
+    Res()  { cout << "acquire "; }
+    ~Res() { cout << "release "; }
+    void use() { cout << "using "; }
+};
+int main() {
+    Res *r = new Res;       // constructor runs
+    r->use();
+    delete r;               // destructor runs
+    return 0;
+}`,'acquire using release ')+r`
+<p>With arguments: <code>Student *s = new Student("Asha", 101);</code> Access members with <code>s-&gt;show();</code> A dynamic object is never destroyed automatically; forgetting <code>delete</code> loses its memory and skips its destructor.</p>
+<h2>Dynamic Array of Objects</h2>
+<p><code>Pt *arr = new Pt[3];</code> builds three objects with the <b>default constructor</b>; free them with <code>delete[] arr;</code> (which runs all three destructors).</p>
+<h2>Classes that Own Dynamic Memory</h2>
+<p>A class often allocates memory in its <b>constructor</b> and releases it in its <b>destructor</b>. This pairing is called RAII (resource acquisition is initialisation).</p>`+c(r`
+#include <iostream>
+using namespace std;
+class Buf {
+    int n;
+    int *d;
+public:
+    Buf(int k) : n(k), d(new int[k]) {
+        for (int i = 0; i < n; i++) d[i] = i * i;
+    }
+    ~Buf() { delete[] d; }                 // frees the array
+    void show() {
+        for (int i = 0; i < n; i++) cout << d[i] << " ";
+    }
+};
+int main() {
+    Buf b(4);                              // memory freed automatically at the end
+    b.show();
+    return 0;
+}`,'0 1 4 9 ')+r`
+<div class="bad"><b>Rule of three:</b> if a class needs its own destructor to free memory, it almost certainly also needs its own <b>copy constructor</b> and <b>copy assignment operator</b> that make a <b>deep copy</b>. The default copy only copies the pointer, so two objects would share (and both delete) the same memory, causing a double delete.</div>
+<p>Modern alternative: <code>unique_ptr&lt;Res&gt; p = make_unique&lt;Res&gt;();</code> from <code>&lt;memory&gt;</code> deletes the object automatically.</p>`);
+
+add('Unit IV','8. Binding, Polymorphism and Virtual Functions',r`
+<h2>Binding</h2>
+<p><b>Binding</b> means connecting a function call to the function's code.</p>
+<div class="tw"><table><tr><th></th><th>Early (static) binding</th><th>Late (dynamic) binding</th></tr><tr><td>When decided</td><td>Compile time</td><td>Run time</td></tr><tr><td>Based on</td><td>Declared type of the pointer / reference</td><td>Actual type of the object</td></tr><tr><td>Used for</td><td>Normal functions, overloaded functions and operators, non-virtual member functions</td><td>Virtual functions called through a base pointer or reference</td></tr><tr><td>Speed</td><td>Faster</td><td>Slightly slower (one extra lookup)</td></tr></table></div>
+<h2>Polymorphism</h2>
+<p><b>Polymorphism</b> means "many forms": one interface, different behaviour.</p>
+<ul><li><b>Compile-time:</b> function overloading, operator overloading, templates.</li><li><b>Run-time:</b> virtual functions and overriding.</li></ul>
+<h2>Virtual Functions</h2>
+<p>A function declared with <code>virtual</code> in the base class can be <b>overridden</b> in derived classes, and a call through a base pointer or reference runs the version of the <b>real object</b>.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Animal {
+public:
+    virtual void sound() { cout << "... "; }
+    virtual ~Animal() { }
+};
+class Dog : public Animal { public: void sound() override { cout << "Woof "; } };
+class Cat : public Animal { public: void sound() override { cout << "Meow "; } };
+
+void talk(Animal &a) { a.sound(); }         // works for any animal
+
+int main() {
+    Animal *zoo[3] = { new Animal, new Dog, new Cat };
+    for (int i = 0; i < 3; i++) zoo[i]->sound();    // late binding
+    Dog d;
+    talk(d);
+    for (int i = 0; i < 3; i++) delete zoo[i];
+    return 0;
+}`,'... Woof Meow Woof ')+r`
+<h3 class="s">Rules</h3>
+<ul><li>The overriding function must have the <b>same name, parameters and return type</b> (or a covariant one). Use <code>override</code> (C++11) so the compiler catches mistakes; <code>final</code> stops further overriding.</li><li>Works only through <b>pointers or references</b>, not through objects passed by value.</li><li><b>Constructors cannot</b> be virtual; <b>static</b> functions cannot be virtual; destructors <b>should</b> be.</li><li>Once virtual in the base, a function stays virtual in all derived classes.</li><li>A pure virtual function (<code>= 0</code>) makes the class abstract (Unit III).</li></ul>
+<h2>How It Works: vtable and vptr</h2>
+<p>A class with virtual functions gets a hidden table of function addresses, the <b>vtable</b> (one per class). Each object holds a hidden <b>vptr</b> pointing to its class's vtable. A virtual call follows the vptr to find the right function at run time. That is why such objects are slightly larger.</p>
+<h2>Virtual Destructor</h2>
+<p>Deleting a derived object through a base pointer must run the derived destructor too, which requires the base destructor to be <code>virtual</code>.</p>`+c(r`
+class B { public: virtual ~B() { cout << "~B "; } };
+class D : public B { public: ~D() { cout << "~D "; } };
+int main() {
+    B *p = new D;
+    delete p;               // ~D then ~B (without virtual, only ~B runs: leak)
+}`,'~D ~B ')+'<div class="note"><b>Overloading vs overriding:</b> overloading = same name, <i>different</i> parameters, same scope, compile-time. Overriding = same signature in a derived class, needs <code>virtual</code>, run-time. Redefining a non-virtual function in a derived class only <i>hides</i> it.</div>');
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit IV</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+'</div>'+t.h+
+   '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - C++ Programming Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
