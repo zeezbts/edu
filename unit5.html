@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ Programming Tutorial: Unit V in Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:290px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd)}
+aside a{display:block;padding:6px 18px;color:var(--ink);text-decoration:none;font-size:.9rem;border-left:3px solid transparent}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:860px;padding:24px 32px 60px}
+h1{font-size:1.9rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:30px 0 8px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.05rem;margin:20px 0 4px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-300px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>C++ Programming Tutorial</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const r=String.raw;
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out)=>'<div class="cb"><div class="ch">C++</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Output</b><pre>'+e(out)+'</pre></div>':'')+'</div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+add('Unit V','1. Files and File Stream Classes',r`
+<h2>Why Files?</h2>
+<p>Variables vanish when a program ends. A <b>file</b> stores data permanently on disk. C++ treats a file as a <b>stream</b> of bytes and uses the same <code>&lt;&lt;</code> and <code>&gt;&gt;</code> operators as <code>cout</code> and <code>cin</code>.</p>
+<h2>File Stream Classes</h2>
+<p>Declared in <code>&lt;fstream&gt;</code> (which includes <code>&lt;iostream&gt;</code>).</p>
+<pre><code>            ios
+             |
+     +-------+-------+
+   istream         ostream
+     |    \         /    |
+ ifstream   iostream   ofstream
+                |
+             fstream</code></pre>
+<div class="tw"><table><tr><th>Class</th><th>Purpose</th><th>Default mode</th></tr><tr><td><code>ofstream</code></td><td>Output: write to a file</td><td>ios::out (truncates)</td></tr><tr><td><code>ifstream</code></td><td>Input: read from a file</td><td>ios::in</td></tr><tr><td><code>fstream</code></td><td>Both reading and writing</td><td>ios::in | ios::out</td></tr><tr><td><code>filebuf</code></td><td>The buffer between the stream and the file</td><td>-</td></tr></table></div>
+<h2>Opening and Closing</h2>
+<p>Two ways to open: pass the name to the constructor, or call <code>open()</code>. <code>close()</code> flushes the buffer and releases the file (the destructor also closes it automatically).</p>`+c(r`
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+int main() {
+    ofstream fout("demo.txt");               // opens (creates) for writing
+    if (!fout) { cerr << "Cannot open file"; return 1; }
+    fout << "Hello file\n";                  // same syntax as cout
+    fout.close();
+
+    ifstream fin;
+    fin.open("demo.txt");                    // open() form
+    if (!fin.is_open()) { cerr << "Cannot read"; return 1; }
+    string line;
+    getline(fin, line);
+    cout << line;
+    fin.close();
+    return 0;
+}`,'Hello file')+r`
+<h2>Checking Stream State</h2>
+<div class="tw"><table><tr><th>Function</th><th>True when</th></tr><tr><td>is_open()</td><td>The file was opened successfully</td></tr><tr><td>good()</td><td>No error flags set</td></tr><tr><td>eof()</td><td>End of file was reached by a read</td></tr><tr><td>fail()</td><td>A read/write failed (also set at end of file after a failed read)</td></tr><tr><td>bad()</td><td>A serious error (hardware, disk)</td></tr><tr><td>clear()</td><td>Resets the error flags</td></tr></table></div>
+<p>A stream converts to <code>false</code> in a condition after a failure, so <code>if (!fout)</code> and <code>while (fin &gt;&gt; x)</code> work.</p>`);
+
+add('Unit V','2. File Modes',r`
+<p>A <b>file mode</b> tells how the file is to be used. It is the second argument of the constructor or of <code>open()</code>: <code>ofstream f("a.txt", ios::app);</code> Combine modes with the bitwise OR operator <code>|</code>.</p>
+<div class="tw"><table><tr><th>Mode</th><th>Meaning</th></tr>
+<tr><td><code>ios::in</code></td><td>Open for reading; the file must exist</td></tr>
+<tr><td><code>ios::out</code></td><td>Open for writing; an existing file is erased (truncated), a missing one is created</td></tr>
+<tr><td><code>ios::app</code></td><td>Append: every write goes to the end of the file</td></tr>
+<tr><td><code>ios::ate</code></td><td>"At end": move to the end when opened, but writing is allowed anywhere</td></tr>
+<tr><td><code>ios::trunc</code></td><td>Erase the existing contents (implied by <code>out</code>)</td></tr>
+<tr><td><code>ios::binary</code></td><td>Binary mode: no character translation</td></tr></table></div>
+<h2>Equivalent C Modes</h2>
+<div class="tw"><table><tr><th>C++ mode</th><th>C mode</th><th>Behaviour</th></tr><tr><td>in</td><td>"r"</td><td>read</td></tr><tr><td>out</td><td>"w"</td><td>write, erase</td></tr><tr><td>out | app</td><td>"a"</td><td>append</td></tr><tr><td>in | out</td><td>"r+"</td><td>read and write, file must exist</td></tr><tr><td>in | out | trunc</td><td>"w+"</td><td>read and write, erase</td></tr><tr><td>in | out | app</td><td>"a+"</td><td>read, append</td></tr></table></div>
+<h2>Example: Writing, then Appending</h2>`+c(r`
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+int main() {
+    ofstream f("a.txt");                    // creates; erases old content
+    f << "one\n";
+    f.close();
+
+    ofstream g("a.txt", ios::app);          // keeps "one", adds at the end
+    g << "two\n";
+    g.close();
+
+    ifstream h("a.txt");
+    string s;
+    while (getline(h, s)) cout << s << " ";
+    return 0;
+}`,'one two ')+'<div class="bad"><b>Common mistake:</b> opening an existing file with plain <code>ofstream</code> erases it. Use <code>ios::app</code> to keep the data. Also, <code>ifstream</code> on a missing file fails silently, so always check <code>is_open()</code>.</div>');
+
+add('Unit V','3. Sequential Read / Write Operations',r`
+<p>In <b>sequential access</b> data is written and read from the beginning to the end, one item after another, like a tape.</p>
+<h2>Formatted Text I/O: &lt;&lt; and &gt;&gt;</h2>
+<p><code>&gt;&gt;</code> skips white space and reads one value of the variable's type; it returns false at the end or on bad data. Test the <b>read itself</b> in the loop condition.</p>`+c(r`
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+int main() {
+    ofstream out("stu.txt");
+    out << 1 << " " << "Asha" << " " << 88.5 << "\n";
+    out << 2 << " " << "Ravi" << " " << 72.5 << "\n";
+    out.close();
+
+    ifstream in("stu.txt");
+    int roll; string name; double marks;
+    while (in >> roll >> name >> marks)              // stops at end of file
+        cout << roll << " " << name << " " << marks << "\n";
+    return 0;
+}`,'1 Asha 88.5\n2 Ravi 72.5')+r`
+<div class="bad"><b>Wrong pattern:</b> <code>while (!in.eof()) { in &gt;&gt; x; ... }</code> processes the last item twice, because <code>eof()</code> becomes true only after a read has failed. Put the read in the condition.</div>
+<h2>Reading Lines and Characters</h2>
+<div class="tw"><table><tr><th>Function</th><th>Use</th></tr><tr><td><code>getline(in, str)</code></td><td>Read a whole line into a <code>string</code> (spaces kept)</td></tr><tr><td><code>in.getline(buf, n)</code></td><td>Read a line into a char array</td></tr><tr><td><code>in.get(ch)</code> / <code>out.put(ch)</code></td><td>Read / write one character (white space included)</td></tr></table></div>`+c(r`
+// copy a file character by character
+ifstream in("stu.txt");
+ofstream out("copy.txt");
+char ch;
+while (in.get(ch)) out.put(ch);
+// count lines
+ifstream f("stu.txt"); string s; int n = 0;
+while (getline(f, s)) n++;
+cout << n << " lines";`,'2 lines')+r`
+<h2>Writing Objects as Text</h2>
+<p>Write each data member, separated by spaces or newlines, and read them back in the same order. A common design is a member function <code>void save(ostream &amp;os)</code> and <code>void load(istream &amp;is)</code>, or overloaded <code>&lt;&lt;</code> and <code>&gt;&gt;</code> (Unit III).</p>
+<div class="note">Using <code>ostream &amp;</code> as the parameter type lets the same function write to the screen (<code>cout</code>) or to a file.</div>`);
+
+add('Unit V','4. Binary and ASCII Files',r`
+<h2>ASCII (Text) Files</h2>
+<p>Everything is stored as <b>readable characters</b>: the number 12345 becomes five characters <code>'1' '2' '3' '4' '5'</code> (5 bytes). On some systems (Windows) the newline <code>'\n'</code> is converted to <code>"\r\n"</code> when writing and back when reading.</p>
+<h2>Binary Files</h2>
+<p>Data is stored exactly as in memory: an <code>int</code> always takes 4 bytes (12345 stored in 4 bytes), a whole object is copied byte for byte. Open with <code>ios::binary</code> and use <code>write()</code> and <code>read()</code>.</p>
+<div class="tw"><table><tr><th></th><th>Text (ASCII)</th><th>Binary</th></tr><tr><td>Readable in an editor</td><td>Yes</td><td>No</td></tr><tr><td>Size</td><td>Larger (digits as characters)</td><td>Compact, fixed per type</td></tr><tr><td>Speed</td><td>Slower (conversion)</td><td>Faster (no conversion)</td></tr><tr><td>Newline handling</td><td>Translated on some systems</td><td>None</td></tr><tr><td>Functions</td><td><code>&lt;&lt; &gt;&gt; get put getline</code></td><td><code>read write</code></td></tr><tr><td>Portable between machines</td><td>Yes</td><td>No (size, byte order, padding differ)</td></tr></table></div>
+<h2>write() and read()</h2>
+<p><code>out.write(const char *address, size_t bytes);</code> and <code>in.read(char *address, size_t bytes);</code> Convert the object address to <code>char *</code> with <code>reinterpret_cast</code>.</p>`+c(r`
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+struct Student {
+    int   roll;
+    char  name[20];          // fixed-size array, NOT std::string
+    float marks;
+};
+
+int main() {
+    Student s1 = {1, "Asha", 88.5f}, s2 = {2, "Ravi", 72.5f};
+
+    ofstream out("stu.dat", ios::binary);
+    out.write(reinterpret_cast<const char *>(&s1), sizeof(Student));
+    out.write(reinterpret_cast<const char *>(&s2), sizeof(Student));
+    out.close();
+
+    ifstream in("stu.dat", ios::binary);
+    Student t;
+    while (in.read(reinterpret_cast<char *>(&t), sizeof(Student)))
+        cout << t.roll << " " << t.name << " " << t.marks << "\n";
+    in.clear();                                // reset the failed-read flag
+    in.seekg(0, ios::end);
+    cout << in.tellg() / sizeof(Student) << " records";
+    return 0;
+}`,'1 Asha 88.5\n2 Ravi 72.5\n2 records')+'<div class="bad"><b>Warning:</b> never write objects that contain <b>pointers</b> or <code>std::string</code>/<code>vector</code> members this way. Only the pointer value would be saved, not the data it points to. Use plain arrays and basic types, or write each member separately.</div>');
+
+add('Unit V','5. Random Access Operations',r`
+<p><b>Random access</b> means jumping straight to any position without reading what comes before, like going to a track on a CD. Every file stream keeps two positions:</p>
+<ul><li>the <b>get pointer</b> (where the next read happens), moved by <code>seekg()</code>, reported by <code>tellg()</code>;</li><li>the <b>put pointer</b> (where the next write happens), moved by <code>seekp()</code>, reported by <code>tellp()</code>.</li></ul>
+<div class="tw"><table><tr><th>Function</th><th>Purpose</th></tr><tr><td><code>seekg(offset, from)</code></td><td>Move the get pointer</td></tr><tr><td><code>seekp(offset, from)</code></td><td>Move the put pointer</td></tr><tr><td><code>tellg() / tellp()</code></td><td>Current position in bytes from the start</td></tr></table></div>
+<p>The reference point <code>from</code> is <code>ios::beg</code> (start, default), <code>ios::cur</code> (current position) or <code>ios::end</code> (end). Offsets can be negative with <code>cur</code> and <code>end</code>.</p>`+c(r`
+#include <iostream>
+#include <fstream>
+using namespace std;
+int main() {
+    ofstream("data.txt") << "Hello World";     // file with 11 characters
+
+    ifstream f("data.txt");
+    f.seekg(6);                                // skip 6 bytes from the start
+    char buf[6];
+    f.read(buf, 5);
+    buf[5] = '\0';
+    cout << buf;
+    f.seekg(0, ios::end);                      // go to the end
+    cout << " size=" << f.tellg();             // position = file size
+    return 0;
+}`,'World size=11')+r`
+<h2>Updating a Record in a Binary File</h2>
+<p>With fixed-size records, record number n (counting from 0) starts at byte <code>n * sizeof(Record)</code>. Open with <code>ios::in | ios::out | ios::binary</code> so the file is not erased.</p>`+c(r`
+#include <iostream>
+#include <fstream>
+using namespace std;
+struct Student { int roll; char name[20]; float marks; };
+
+int main() {
+    Student a = {1, "Asha", 88.5f}, b = {2, "Ravi", 72.5f};
+    ofstream("s.dat", ios::binary).write((char *)&a, sizeof a);   // create file
+    ofstream("s.dat", ios::binary | ios::app).write((char *)&b, sizeof b);
+
+    fstream f("s.dat", ios::in | ios::out | ios::binary);
+    Student t;
+    f.seekg(1 * sizeof(Student));              // record #1 (the 2nd one)
+    f.read((char *)&t, sizeof t);
+    t.marks = 90;                              // modify in memory
+    f.seekp(1 * sizeof(Student));              // go back to the same spot
+    f.write((char *)&t, sizeof t);             // overwrite in place
+
+    f.seekg(1 * sizeof(Student));
+    f.read((char *)&t, sizeof t);
+    cout << t.name << " " << t.marks;
+    return 0;
+}`,'Ravi 90')+'<div class="note">When one <code>fstream</code> switches between reading and writing, call <code>seekg</code>/<code>seekp</code> in between (as above). Records can be deleted by copying the wanted ones to a new file, then renaming it.</div>');
+
+add('Unit V','6. Templates: Function and Class Templates',r`
+<h2>Generic Programming</h2>
+<p>Without templates, a function like "larger of two" must be rewritten for <code>int</code>, <code>double</code>, <code>char</code>. A <b>template</b> is a blueprint written once with a <b>type parameter</b>; the compiler generates real functions or classes for each type used (<b>instantiation</b>). It is compile-time polymorphism and the basis of the STL (<code>vector</code>, <code>map</code>...).</p>
+<h2>Function Templates</h2>
+<p>Syntax: <code>template &lt;typename T&gt;</code> (or <code>class T</code>, identical) before the function. The compiler <b>deduces</b> T from the arguments.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+template <typename T>
+T maxOf(T a, T b) { return (a > b) ? a : b; }
+
+template <class T>
+void mySwap(T &a, T &b) { T t = a; a = b; b = t; }
+
+template <class A, class B>                       // two type parameters
+void show(A x, B y) { cout << x << "," << y << " "; }
+
+int main() {
+    cout << maxOf(3, 7) << " " << maxOf(2.5, 1.5) << " " << maxOf<char>('a', 'z') << "\n";
+    string s1 = "x", s2 = "y";
+    mySwap(s1, s2);
+    cout << s1 << s2 << " ";
+    show(1, "one");
+    return 0;
+}`,'7 2.5 z\nyx 1,one ')+r`
+<ul><li><code>maxOf(3, 4.5)</code> is an <b>error</b> (T would be both int and double); write <code>maxOf&lt;double&gt;(3, 4.5)</code> or use two type parameters.</li><li>A plain (non-template) function with the same name is preferred over the template when it matches exactly (<b>template overloading</b>).</li><li>The type must support the operations used (<code>&gt;</code> here).</li></ul>
+<h2>Class Templates</h2>
+<p>A class whose data and functions use a type parameter. Objects are created by naming the type: <code>Stack&lt;int&gt; s;</code></p>`+c(r`
+#include <iostream>
+#include <string>
+using namespace std;
+
+template <class T, int N = 10>               // N: non-type parameter (a constant)
+class Stack {
+    T data[N];
+    int top = -1;
+public:
+    void push(T v) { if (top < N - 1) data[++top] = v; }
+    T pop()        { return data[top--]; }
+    bool empty() const { return top < 0; }
+};
+
+int main() {
+    Stack<int> s;                            // int stack, size 10
+    s.push(1); s.push(2); s.push(3);
+    cout << s.pop() << " " << s.pop() << " ";
+    Stack<string, 5> t;                      // string stack, size 5
+    t.push("hi");
+    cout << t.pop();
+    return 0;
+}`,'3 2 hi')+r`
+<p>Member functions defined <b>outside</b> the class repeat the template header: <code>template &lt;class T&gt; void Stack&lt;T&gt;::push(T v) { ... }</code></p>
+<h2>Specialization</h2>
+<p>You can give a different implementation for one particular type: <code>template &lt;&gt; const char *maxOf&lt;const char *&gt;(const char *a, const char *b) { ... }</code> (to compare strings instead of pointers).</p>
+<div class="tw"><table><tr><th></th><th>Function template</th><th>Class template</th></tr><tr><td>Creates</td><td>A family of functions</td><td>A family of classes</td></tr><tr><td>Type chosen</td><td>Deduced from arguments</td><td>Written in <code>&lt;&gt;</code>: <code>Stack&lt;int&gt;</code></td></tr></table></div>
+<div class="note">Template definitions are normally placed completely in the <b>header file</b>, because the compiler needs the full code to instantiate them.</div>`);
+
+add('Unit V','7. Exception Handling',r`
+<h2>What is an Exception?</h2>
+<p>An <b>exception</b> is a run-time problem (divide by zero, file not found, out of memory) that interrupts normal flow. C++ <b>exception handling</b> separates the code that detects an error from the code that deals with it, using three keywords:</p>
+<ul><li><b>try</b>: a block containing code that might fail;</li><li><b>throw</b>: signals the error by throwing a value or object;</li><li><b>catch</b>: handler that receives the thrown value, chosen by its <b>type</b>.</li></ul>`+c(r`
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+
+double divide(int a, int b) {
+    if (b == 0) throw runtime_error("divide by zero");   // raise the exception
+    return (double) a / b;
+}
+
+int main() {
+    try {
+        cout << divide(10, 4) << " ";
+        cout << divide(1, 0) << " ";            // throws: rest of try is skipped
+        cout << "never printed ";
+    }
+    catch (const exception &e) {
+        cout << "Error: " << e.what();
+    }
+    cout << " done";
+    return 0;
+}`,'2.5 Error: divide by zero done')+r`
+<h2>Multiple Catch Blocks and catch(...)</h2>
+<p>Several handlers can follow one <code>try</code>. The first whose type matches is used (no conversions except to base classes). <code>catch (...)</code> catches <b>anything</b>; put it last.</p>`+c(r`
+void test(int k) {
+    if (k == 1) throw 10;           // int
+    if (k == 2) throw 2.5;          // double
+    if (k == 3) throw 'c';          // char
+}
+int main() {
+    for (int k = 1; k <= 3; k++) {
+        try { test(k); }
+        catch (int i)    { cout << "int " << i << " "; }
+        catch (double d) { cout << "double " << d << " "; }
+        catch (...)      { cout << "other "; }
+    }
+}`,'int 10 double 2.5 other ')+r`
+<h2>Stack Unwinding</h2>
+<p>When an exception is thrown, C++ leaves each function until a matching handler is found, <b>destroying local objects</b> on the way (so their destructors run).</p>`+c(r`
+struct R { ~R() { cout << "cleanup "; } };
+void f() { R r; throw 1; }
+int main() {
+    try { f(); }
+    catch (int) { cout << "caught"; }
+}`,'cleanup caught')+r`
+<h2>Rethrowing and Custom Exceptions</h2>
+<p><code>throw;</code> inside a catch block passes the same exception to an outer handler. Define your own exception by deriving from <code>std::exception</code>:</p>`+c(r`
+class MyError : public exception {
+public:
+    const char *what() const noexcept override { return "my error"; }
+};
+try { throw MyError(); }
+catch (const exception &e) { cout << e.what(); }       // base reference catches derived`,'my error')+r`
+<h2>Standard Exceptions (stdexcept, new)</h2>
+<div class="tw"><table><tr><th>Class</th><th>Thrown when</th></tr><tr><td>bad_alloc</td><td><code>new</code> fails</td></tr><tr><td>out_of_range</td><td><code>string::at()</code>, <code>vector::at()</code> with a bad index</td></tr><tr><td>invalid_argument</td><td>e.g. <code>stoi("abc")</code></td></tr><tr><td>runtime_error / logic_error</td><td>General run-time / programming errors</td></tr><tr><td>bad_cast</td><td>Failed <code>dynamic_cast</code> to a reference</td></tr></table></div>
+<div class="bad"><b>Rules:</b> catch handlers for <b>derived</b> classes must come <b>before</b> those for their base class; catch objects by <b>const reference</b>; never throw from a destructor; an uncaught exception calls <code>terminate()</code> and ends the program. Mark functions that never throw with <code>noexcept</code>.</div>`);
+
+add('Unit V','8. Strings: Declaring and Initializing String Objects',r`
+<h2>The string Class</h2>
+<p>C stores text in <code>char</code> arrays ending with <code>'\0'</code>, with fixed size and library functions (<code>strcpy</code>, <code>strcat</code>). C++ provides the <b>string class</b> (<code>#include &lt;string&gt;</code>) which <b>manages memory automatically</b>, grows as needed, and supports ordinary operators.</p>
+<div class="tw"><table><tr><th></th><th>char array (C-string)</th><th>std::string</th></tr><tr><td>Size</td><td>Fixed</td><td>Grows and shrinks</td></tr><tr><td>Copy</td><td><code>strcpy(a, b)</code></td><td><code>a = b;</code></td></tr><tr><td>Join</td><td><code>strcat(a, b)</code></td><td><code>a + b</code>, <code>a += b</code></td></tr><tr><td>Compare</td><td><code>strcmp(a, b)</code></td><td><code>a == b</code>, <code>a &lt; b</code></td></tr><tr><td>Length</td><td><code>strlen(a)</code> (scans)</td><td><code>a.length()</code></td></tr><tr><td>Overflow risk</td><td>Yes</td><td>No</td></tr></table></div>
+<h2>Declaring and Initializing</h2>`+c(r`
+#include <iostream>
+#include <string>
+using namespace std;
+int main() {
+    string s1;                        // empty string ""
+    string s2 = "Hello";              // from a string literal
+    string s3("World");               // constructor form
+    string s4(5, 'x');                // 5 copies of 'x'  -> xxxxx
+    string s5 = s2;                   // copy of another string
+    string s6(s2, 1, 3);              // 3 chars of s2 from index 1 -> ell
+    string s7{"Brace"};               // C++11 brace initialization
+    char arr[] = "C-string";
+    string s8 = arr;                  // from a char array
+    cout << "[" << s1 << "] " << s4 << " " << s5 << " " << s6 << " " << s8;
+    return 0;
+}`,'[] xxxxx Hello ell C-string')+r`
+<h2>Input and Output</h2>
+<p><code>cout &lt;&lt; s</code> prints; <code>cin &gt;&gt; s</code> reads one <b>word</b>; <code>getline(cin, s)</code> reads a <b>whole line</b>, including spaces (call <code>cin.ignore()</code> first if a number was read just before).</p>
+<h2>Basic Operations</h2>`+c(r`
+string a = "Good", b = "Day";
+string c = a + " " + b;               // concatenation
+c += "!";                             // append
+cout << c << " " << c.length() << " " << (a < b) << " " << c[0] << " " << c.at(1);
+a = "Bye";                            // assignment copies
+cout << " " << (a == "Bye");`,'Good Day! 9 0 G o 1')+r`
+<ul><li>Comparison <code>&lt;</code>, <code>==</code> is <b>lexicographic</b> (dictionary order by character codes), so <code>"Good" &lt; "Day"</code> is false ('G' comes after 'D').</li><li><code>s[i]</code> does no checking; <code>s.at(i)</code> throws <code>out_of_range</code> for a bad index.</li><li>Loop with <code>for (char ch : s)</code> or with <code>s.begin()</code> and <code>s.end()</code> iterators.</li></ul>`);
+
+add('Unit V','9. String Attributes and Miscellaneous Functions',r`
+<h2>String Attributes</h2>
+<div class="tw"><table><tr><th>Function</th><th>Returns</th></tr><tr><td><code>size()</code> / <code>length()</code></td><td>Number of characters (the same)</td></tr><tr><td><code>capacity()</code></td><td>How many characters fit before reallocation is needed</td></tr><tr><td><code>max_size()</code></td><td>Largest possible string</td></tr><tr><td><code>empty()</code></td><td>true if length is 0</td></tr><tr><td><code>string::npos</code></td><td>"Not found" value returned by search functions</td></tr></table></div>`+c(r`
+string t = "abc";
+cout << t.size() << " " << (t.capacity() >= 3) << " ";
+t.reserve(100);                       // ask for room in advance
+cout << (t.capacity() >= 100) << " ";
+t.clear();                            // make it empty
+cout << t.empty();`,'3 1 1 1')+r`
+<h2>Searching and Extracting</h2>
+<div class="tw"><table><tr><th>Function</th><th>Purpose</th></tr><tr><td><code>find(x)</code> / <code>rfind(x)</code></td><td>First / last position of a character or substring, or <code>npos</code></td></tr><tr><td><code>find_first_of(set)</code></td><td>First character that is any of the given set</td></tr><tr><td><code>substr(pos, len)</code></td><td>Copy of part of the string</td></tr><tr><td><code>front()</code> / <code>back()</code></td><td>First / last character</td></tr><tr><td><code>compare(s)</code></td><td>0 if equal, negative or positive otherwise</td></tr></table></div>`+c(r`
+string s = "Hello World";
+cout << s.find("World") << " " << s.rfind('o') << " " << (s.find('z') == string::npos) << "\n";
+cout << s.substr(6, 5) << " " << s.substr(6) << " " << s.front() << s.back();`,'6 7 1\nWorld World Hd')+r`
+<h2>Modifying</h2>
+<div class="tw"><table><tr><th>Function</th><th>Purpose</th></tr><tr><td><code>append(x)</code>, <code>push_back(c)</code>, <code>+=</code></td><td>Add to the end</td></tr><tr><td><code>insert(pos, x)</code></td><td>Insert before position pos</td></tr><tr><td><code>erase(pos, len)</code></td><td>Remove len characters from pos</td></tr><tr><td><code>replace(pos, len, x)</code></td><td>Replace a part with x</td></tr><tr><td><code>resize(n)</code></td><td>Cut or pad to length n</td></tr><tr><td><code>swap(other)</code></td><td>Exchange contents</td></tr><tr><td><code>clear()</code></td><td>Remove everything</td></tr></table></div>`+c(r`
+string s = "Hello World";
+s.replace(6, 5, "C++");  cout << s << "\n";     // Hello C++
+s.insert(5, ",");        cout << s << "\n";     // Hello, C++
+s.erase(5, 1);           s += '!';              // Hello C++!
+cout << s << "\n";
+s.resize(5);             cout << s;             // Hello`,'Hello C++\nHello, C++\nHello C++!\nHello')+r`
+<h2>Conversions and Other Helpers</h2>
+<div class="tw"><table><tr><th>Function</th><th>Purpose</th></tr><tr><td><code>c_str()</code></td><td>Get a <code>const char *</code> to pass to C functions</td></tr><tr><td><code>to_string(n)</code></td><td>Number to string</td></tr><tr><td><code>stoi(s)</code>, <code>stod(s)</code></td><td>String to int / double (throws on bad input)</td></tr><tr><td><code>getline(in, s)</code></td><td>Read a line</td></tr><tr><td><code>reverse</code>, <code>sort</code>, <code>transform</code></td><td>From <code>&lt;algorithm&gt;</code>, work on <code>s.begin()</code>, <code>s.end()</code></td></tr></table></div>`+c(r`
+#include <algorithm>
+#include <cctype>
+string n = to_string(42) + "!";
+int k = stoi("123") + 1;
+double d = stod("3.5") * 2;
+string w = "stressed";
+reverse(w.begin(), w.end());
+transform(w.begin(), w.end(), w.begin(), ::toupper);
+cout << n << " " << k << " " << d << " " << w;`,'42! 124 7 DESSERTS')+'<div class="note"><b>Exam tip:</b> <code>size()</code> and <code>length()</code> are identical; <code>find</code> returns <code>string::npos</code> (not -1 or 0) when nothing is found, so always compare with <code>npos</code>.</div>');
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit V</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+'</div>'+t.h+
+   '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - C++ Programming Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
