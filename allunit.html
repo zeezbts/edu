@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ Programming Tutorial</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:290px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd)}
+aside a{display:block;padding:6px 18px;color:var(--ink);text-decoration:none;font-size:.9rem;border-left:3px solid transparent}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:860px;padding:24px 32px 60px}
+h1{font-size:1.9rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:30px 0 8px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.05rem;margin:20px 0 4px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-300px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>C++ Programming Tutorial</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const r=String.raw;
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out)=>'<div class="cb"><div class="ch">C++</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Output</b><pre>'+e(out)+'</pre></div>':'')+'</div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+add('Unit I','1. Introduction to C++, OOP Concepts and Advantages',r`
+<h2>History of C++</h2>
+<p>C++ was created by <b>Bjarne Stroustrup</b> at Bell Labs. He began in 1979 with "C with Classes" and renamed it <b>C++</b> in 1983 (the <code>++</code> is C's increment operator: "one step beyond C"). It is a <b>superset of C</b>: nearly every C program is valid C++, plus classes, templates, exceptions and a large standard library.</p>
+<div class="tw"><table><tr><th>Standard</th><th>Year</th><th>Highlights</th></tr><tr><td>C++98 / C++03</td><td>1998 / 2003</td><td>First ISO standard, STL, templates, exceptions</td></tr><tr><td>C++11</td><td>2011</td><td><code>auto</code>, range-for, lambdas, move semantics, smart pointers</td></tr><tr><td>C++14 / C++17</td><td>2014 / 2017</td><td>Refinements, <code>if</code> with initializer, structured bindings</td></tr><tr><td>C++20 / C++23</td><td>2020 / 2023</td><td>Concepts, ranges, modules</td></tr></table></div>
+<h2>Structure of a C++ Program</h2>`+c(r`
+#include <iostream>            // header for input/output
+using namespace std;          // use names from the standard namespace
+
+int main() {
+    cout << "Hello, C++" << endl;    // output
+    return 0;
+}`,'Hello, C++')+r`
+<p>Save as <code>hello.cpp</code>; compile with <code>g++ hello.cpp -o hello</code>; run with <code>./hello</code>.</p>
+<h2>Procedural vs Object-Oriented Programming</h2>
+<div class="tw"><table><tr><th></th><th>Procedural (C)</th><th>Object-oriented (C++)</th></tr><tr><td>Focus</td><td>Functions (what to do)</td><td>Objects (data + functions together)</td></tr><tr><td>Data</td><td>Global, shared, can be changed anywhere</td><td>Hidden inside objects (data hiding)</td></tr><tr><td>Approach</td><td>Top-down</td><td>Bottom-up</td></tr><tr><td>Reuse</td><td>Copy / call functions</td><td>Inheritance, templates</td></tr></table></div>
+<h2>Key Concepts of Object-Oriented Programming</h2>
+<ul>
+<li><b>Object:</b> a real-world entity with <b>state</b> (data) and <b>behaviour</b> (functions), e.g. a particular student or bank account.</li>
+<li><b>Class:</b> a blueprint from which objects are created. Objects are variables of a class type.</li>
+<li><b>Data abstraction:</b> showing only essential features and hiding details (you drive a car without knowing the engine).</li>
+<li><b>Encapsulation:</b> wrapping data and the functions that use it in one unit (the class). Together with access control (<code>private</code>, <code>public</code>) this gives <b>data hiding</b>.</li>
+<li><b>Inheritance:</b> a new class (derived) acquires properties of an existing class (base), giving reuse.</li>
+<li><b>Polymorphism:</b> one name, many forms: function/operator overloading (compile time) and virtual functions (run time).</li>
+<li><b>Dynamic binding:</b> choosing which function to run at run time, based on the actual object.</li>
+<li><b>Message passing:</b> objects communicate by calling each other's functions.</li>
+</ul>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Rectangle {             // class: blueprint
+    int l, w;                 // data (private by default)
+public:
+    void set(int a, int b) { l = a; w = b; }
+    int area() { return l * w; }
+};
+
+int main() {
+    Rectangle r;              // object
+    r.set(3, 4);              // message to the object
+    cout << r.area();
+    return 0;
+}`,'12')+r`
+<h2>Advantages of OOP</h2>
+<ul><li><b>Reusability</b> through inheritance and templates.</li><li><b>Data security</b> through hiding and encapsulation.</li><li><b>Modularity and easy maintenance:</b> changes stay inside one class.</li><li><b>Models the real world</b>, so design is more natural.</li><li><b>Extensibility:</b> new features are added by new classes, not by rewriting old code.</li><li><b>Polymorphism</b> gives flexible, general code.</li><li>Suitable for <b>large, team-built</b> projects.</li></ul>
+<h2>Object-Oriented Languages</h2>
+<p>A language is <b>object-based</b> if it supports objects and classes only (early Ada, Visual Basic 6). It is <b>object-oriented</b> if it also supports inheritance and polymorphism.</p>
+<div class="tw"><table><tr><th>Language</th><th>Note</th></tr><tr><td>Simula</td><td>First OO language (1960s)</td></tr><tr><td>Smalltalk</td><td>Pure OO: everything is an object</td></tr><tr><td>C++</td><td>Hybrid: supports both procedural and OO styles</td></tr><tr><td>Java, C#</td><td>OO, with garbage collection</td></tr><tr><td>Python, Ruby</td><td>Dynamic OO languages</td></tr></table></div>`);
+
+add('Unit I','2. I/O in C++ and C++ Declarations',r`
+<h2>Streams and the iostream Header</h2>
+<p>C++ I/O uses <b>streams</b>, sequences of bytes flowing between the program and a device. Include <code>&lt;iostream&gt;</code>.</p>
+<div class="tw"><table><tr><th>Object</th><th>Connected to</th><th>Operator</th></tr><tr><td>cout</td><td>Screen (standard output)</td><td><code>&lt;&lt;</code> insertion</td></tr><tr><td>cin</td><td>Keyboard (standard input)</td><td><code>&gt;&gt;</code> extraction</td></tr><tr><td>cerr / clog</td><td>Screen (errors / logs)</td><td><code>&lt;&lt;</code></td></tr></table></div>
+<p>Unlike <code>printf</code>/<code>scanf</code>, no format specifiers and no <code>&amp;</code> are needed; the type is detected automatically. Operators can be <b>cascaded</b>: <code>cout &lt;&lt; a &lt;&lt; b;</code>. A new line is <code>'\n'</code> or <code>endl</code> (which also flushes the buffer).</p>`+c(r`
+#include <iostream>
+#include <string>
+using namespace std;
+int main() {
+    string name, line;
+    int age;
+    cout << "Enter name and age: ";
+    cin >> name >> age;              // reads words separated by spaces
+    cout << "Hello " << name << ", age " << age << "\n";
+    cin.ignore();                    // discard leftover newline
+    cout << "Enter a sentence: ";
+    getline(cin, line);              // reads the whole line
+    cout << line << endl;
+    return 0;
+}`,'Enter name and age: Asha 20\nHello Asha, age 20\nEnter a sentence: I like C++\nI like C++')+r`
+<h3 class="s">Formatting with iomanip</h3>`+c(r`
+#include <iomanip>
+cout << setw(6) << 42 << "|" << fixed << setprecision(2) << 3.14159;`,'    42|3.14')+r`
+<h2>Namespaces</h2>
+<p>A <b>namespace</b> groups names to avoid clashes. The standard library lives in <code>std</code>. Use <code>using namespace std;</code> or write <code>std::cout</code> each time. You can define your own: <code>namespace A { int x = 1; }</code> and use <code>A::x</code>.</p>
+<h2>C++ Declarations</h2>
+<ul>
+<li><b>Declare anywhere:</b> variables may be declared where first needed, not only at the top of a block; loop variables can live in the <code>for</code>.</li>
+<li><b>Comments:</b> <code>//</code> single line and <code>/* */</code>.</li>
+<li><b><code>bool</code> type:</b> holds <code>true</code> or <code>false</code> (prints as 1/0 unless <code>boolalpha</code> is used).</li>
+<li><b><code>string</code> type:</b> from <code>&lt;string&gt;</code>, a safe text type with <code>+</code>, <code>.length()</code> etc.</li>
+<li><b><code>auto</code> (C++11):</b> compiler deduces the type from the initial value.</li>
+<li><b><code>const</code>:</b> read-only variable, preferred to <code>#define</code>.</li>
+<li><b>Scope resolution operator <code>::</code>:</b> reaches a hidden global variable or a class/namespace member.</li>
+</ul>`+c(r`
+#include <iostream>
+using namespace std;
+int x = 10;                          // global
+int main() {
+    int x = 5;                       // local hides the global
+    cout << x << " " << ::x << "\n"; // :: selects the global
+    bool ok = true;
+    cout << ok << " " << boolalpha << ok << "\n";
+    auto n = 5; auto d = 2.5;
+    cout << n + d << "\n";
+    const double PI = 3.14159;
+    cout << PI;
+    return 0;
+}`,'5 10\n1 true\n7.5\n3.14159')+r`
+<h2>Reference Variables</h2>
+<p>A reference is an <b>alias</b> (another name) for an existing variable. It must be initialised when declared and cannot be re-bound. Changing the reference changes the original.</p>`+c(r`
+int a = 5;
+int &r = a;           // r is another name for a
+r = 9;
+cout << a << " " << &a << (&a == &r ? " same" : " diff");`,'9 0x7ffe... same')+r`
+<h2>Type Casting</h2>
+<p>C-style <code>(int) x</code> still works, and C++ adds <code>static_cast&lt;int&gt;(x)</code>, which is safer and easier to search for. Others: <code>const_cast</code>, <code>dynamic_cast</code>, <code>reinterpret_cast</code>.</p>
+<div class="bad"><b>Common mistakes:</b> writing <code>cin &lt;&lt; x</code> (direction is <code>&gt;&gt;</code> for input); forgetting <code>using namespace std;</code> (error: 'cout' was not declared); mixing <code>cin &gt;&gt;</code> and <code>getline</code> without <code>cin.ignore()</code>.</div>`);
+
+add('Unit I','3. Decision Making: if..else, switch, jump statements',r`
+<p>Control structures decide the order of execution. C++ has the same ones as C. A condition is true when it is non-zero or <code>true</code>.</p>
+<h2>if, if-else, nested if, else-if ladder</h2>`+c(r`
+#include <iostream>
+using namespace std;
+int main() {
+    int m = 82;
+    if (m >= 90)      cout << "A";
+    else if (m >= 75) cout << "B";        // else-if ladder
+    else if (m >= 50) cout << "C";
+    else              cout << "Fail";
+
+    int a = 4, b = 9, c = 7;              // nested if: largest of three
+    if (a > b) { if (a > c) cout << " " << a; else cout << " " << c; }
+    else       { if (b > c) cout << " " << b; else cout << " " << c; }
+    return 0;
+}`,'B 9')+r`
+<p>The conditional operator <code>cond ? x : y</code> is a short if-else. An <code>else</code> always pairs with the nearest <code>if</code>. Since C++17 a variable can be declared in the condition: <code>if (int n = f(); n &gt; 0) { ... }</code>.</p>
+<h2>switch-case Statement</h2>
+<p>Selects among constant values of an integer, character or enum expression. <code>break</code> prevents fall-through; <code>default</code> handles other values.</p>`+c(r`
+char op = '*'; int a = 6, b = 3;
+switch (op) {
+    case '+': cout << a + b; break;
+    case '-': cout << a - b; break;
+    case '*': cout << a * b; break;
+    case '/': cout << a / b; break;
+    default:  cout << "Invalid";
+}`,'18')+r`
+<p>Case labels must be unique constants; strings and floats are not allowed in <code>switch</code>. Several labels can share code: <code>case 'a': case 'e': ...</code></p>
+<h2>Jump Statements</h2>
+<div class="tw"><table><tr><th>Statement</th><th>Effect</th></tr><tr><td>break</td><td>Leaves the nearest loop or switch</td></tr><tr><td>continue</td><td>Skips to the next iteration of the nearest loop</td></tr><tr><td>goto label;</td><td>Jumps to <code>label:</code> in the same function</td></tr><tr><td>return</td><td>Leaves the function (optionally with a value)</td></tr></table></div>`+c(r`
+for (int i = 1; i <= 6; i++) {
+    if (i == 3) continue;       // skip 3
+    if (i == 5) break;          // stop at 5
+    cout << i << " ";
+}`,'1 2 4 ')+c(r`
+int tries = 0;
+retry:
+    tries++;
+    cout << "try " << tries << " ";
+    if (tries < 3) goto retry;      // backward jump acts like a loop`,'try 1 try 2 try 3 ')+'<div class="note"><code>goto</code> is legal but makes programs hard to follow; it cannot jump over the initialisation of a variable into its scope. Prefer loops, <code>break</code> and functions.</div>');
+
+add('Unit I','4. Loops in C++: for, while, do-while',r`
+<p>A loop repeats statements while a condition is true. Every loop needs initialisation, a condition and an update.</p>
+<h2>for Loop</h2>
+<p><code>for (init; condition; update) { body }</code>. Best when the number of repetitions is known. The variable can be declared in the loop header and then exists only inside it.</p>`+c(r`
+#include <iostream>
+using namespace std;
+int main() {
+    int sum = 0;
+    for (int i = 1; i <= 5; i++) sum += i;
+    cout << "Sum = " << sum;
+    return 0;
+}`,'Sum = 15')+r`
+<h2>while Loop (entry-controlled)</h2>
+<p>The condition is tested first, so the body may never run.</p>`+c(r`
+int n = 1234, rev = 0;
+while (n > 0) {
+    rev = rev * 10 + n % 10;
+    n /= 10;
+}
+cout << rev;`,'4321')+r`
+<h2>do-while Loop (exit-controlled)</h2>
+<p>The body runs <b>at least once</b>; the condition is tested after it. Note the semicolon at the end.</p>`+c(r`
+int choice;
+do {
+    cout << "Enter 1 to quit: ";
+    cin >> choice;
+} while (choice != 1);`,'Enter 1 to quit: 5\nEnter 1 to quit: 1')+r`
+<h2>Range-Based for Loop (C++11)</h2>
+<p>Visits every element of an array or container without an index. Use <code>auto</code> for the type and <code>&amp;</code> to modify the elements.</p>`+c(r`
+int a[] = {1, 2, 3};
+for (int x : a) cout << x << " ";        // copy of each element
+cout << "| ";
+for (int &x : a) x *= 2;                 // reference: changes the array
+for (auto x : a) cout << x << " ";`,'1 2 3 | 2 4 6 ')+r`
+<h2>Nested and Infinite Loops</h2>`+c(r`
+for (int i = 1; i <= 3; i++) {
+    for (int j = 1; j <= i; j++) cout << "* ";
+    cout << "\n";
+}
+/* infinite loops: while (true) {...}   for (;;) {...}   (leave with break) */`,'* \n* * \n* * * ')+r`
+<div class="tw"><table><tr><th>Loop</th><th>Tested</th><th>Min runs</th><th>Best for</th></tr><tr><td>for</td><td>before</td><td>0</td><td>Known count</td></tr><tr><td>while</td><td>before</td><td>0</td><td>Repeat until a condition changes</td></tr><tr><td>do-while</td><td>after</td><td>1</td><td>Menus, input validation</td></tr><tr><td>range-for</td><td>-</td><td>0</td><td>Every element of a collection</td></tr></table></div>`);
+
+add('Unit I','5. Functions in C++',r`
+<h2>Function Prototype</h2>
+<p>A function must be <b>declared before use</b>. In C++ the prototype is mandatory and checks argument count and types. An empty parameter list <code>f()</code> means <b>no arguments</b> (in C it meant "unspecified"). <code>main</code> returns <code>int</code>; <code>return 0;</code> is optional at its end.</p>
+<h2>Default Arguments</h2>
+<p>A parameter can have a default value used when the caller omits it. Defaults must be given from <b>right to left</b>: once a parameter has a default, all parameters after it must too.</p>`+c(r`
+#include <iostream>
+using namespace std;
+int power(int base, int exp = 2);          // default in the prototype only
+int main() {
+    cout << power(5) << " " << power(2, 3);
+    return 0;
+}
+int power(int base, int exp) {
+    int r = 1;
+    for (int i = 0; i < exp; i++) r *= base;
+    return r;
+}`,'25 8')+r`
+<h2>Ways of Passing Arguments</h2>
+<div class="tw"><table><tr><th></th><th>By value</th><th>By address (pointer)</th><th>By reference</th></tr><tr><td>Declaration</td><td>void f(int a)</td><td>void f(int *a)</td><td>void f(int &amp;a)</td></tr><tr><td>Call</td><td>f(x)</td><td>f(&amp;x)</td><td>f(x)</td></tr><tr><td>Changes caller's variable?</td><td>No</td><td>Yes</td><td>Yes</td></tr><tr><td>Inside the function</td><td>a</td><td>*a</td><td>a</td></tr></table></div>`+c(r`
+void swapRef(int &a, int &b) { int t = a; a = b; b = t; }   // no * needed
+int main() {
+    int x = 3, y = 8;
+    swapRef(x, y);              // call looks like pass by value
+    cout << x << " " << y;
+}`,'8 3')+r`
+<p>Use <code>const int &amp;a</code> to pass a large object without copying and without allowing changes.</p>
+<h2>Return by Reference</h2>
+<p>A function can return a reference, so the call itself can be assigned to. Never return a reference to a local variable.</p>`+c(r`
+int &larger(int &a, int &b) { return (a > b) ? a : b; }
+int main() {
+    int x = 3, y = 8;
+    larger(x, y) = 0;           // sets the larger variable (y) to 0
+    cout << x << " " << y;
+}`,'3 0')+'<div class="note">Recursion, local/global scope, <code>static</code> locals and returning values work exactly as in C.</div>');
+
+add('Unit I','6. Inline Functions',r`
+<h2>The Problem</h2>
+<p>Each normal function call has overhead: saving registers, jumping to the function, passing arguments, returning. For tiny, frequently called functions this cost can exceed the work done.</p>
+<h2>Inline Functions</h2>
+<p>Prefix the function with <code>inline</code>. The compiler is <b>requested</b> to replace each call with the function's body, avoiding the call overhead. The definition must appear before the call.</p>`+c(r`
+#include <iostream>
+using namespace std;
+inline int square(int x) { return x * x; }
+int main() {
+    cout << square(5);          // may become: 5 * 5
+    return 0;
+}`,'25')+r`
+<h2>Inline Functions vs Macros</h2>
+<p>A C macro is plain text replacement with no type checking, and can give wrong results. An inline function is a real function: arguments are evaluated once and types are checked.</p>`+c(r`
+#include <iostream>
+using namespace std;
+#define SQ(x) x * x                        // macro: expands to 2+3 * 2+3
+inline int sq(int x) { return x * x; }
+int main() {
+    cout << SQ(2 + 3) << " " << sq(2 + 3);
+    return 0;
+}`,'11 25')+r`
+<h2>Points to Remember</h2>
+<ul>
+<li><code>inline</code> is only a <b>request</b>; the compiler may ignore it, e.g. for functions with loops, <code>static</code> variables, recursion or switch/goto (rules vary by compiler).</li>
+<li>Member functions <b>defined inside a class</b> are inline automatically.</li>
+<li>Advantages: faster for small functions, type safe, debuggable. Disadvantages: bigger executable (code bloat) if used on large functions, and the whole body must be visible (so it goes in the header file).</li>
+<li>Good for one- or two-line functions such as getters, <code>max</code>, <code>square</code>.</li>
+</ul>`);
+
+add('Unit I','7. Function Overloading',r`
+<h2>Concept</h2>
+<p><b>Function overloading</b> means several functions with the <b>same name</b> but <b>different parameter lists</b> in the same scope. The compiler chooses the right one from the arguments in the call. It is <b>compile-time (static) polymorphism</b>. In C you would need <code>area_int</code>, <code>area_double</code>... in C++ you write <code>area</code> for all.</p>
+<h2>What Makes Overloads Different</h2>
+<ul><li>Different <b>number</b> of parameters: <code>f(int)</code> and <code>f(int, int)</code></li><li>Different <b>types</b>: <code>f(int)</code> and <code>f(double)</code></li><li>Different <b>order</b> of types: <code>f(int, double)</code> and <code>f(double, int)</code></li></ul>
+<div class="bad"><b>Not enough:</b> a different <b>return type only</b>. <code>int f(int)</code> and <code>double f(int)</code> cannot coexist, because the call does not say which result you want. Parameter names also do not count.</div>`+c(r`
+#include <iostream>
+using namespace std;
+int    area(int s)           { return s * s; }          // square
+int    area(int l, int w)    { return l * w; }          // rectangle
+double area(double r)        { return 3.14 * r * r; }   // circle
+int main() {
+    cout << area(5) << " " << area(3, 4) << " " << area(2.5);
+    return 0;
+}`,'25 12 19.625')+r`
+<h2>How the Compiler Chooses</h2>
+<ol><li><b>Exact match</b> of argument types.</li><li><b>Promotion</b> (char/short to int, float to double).</li><li><b>Standard conversion</b> (int to double, int to long).</li><li><b>User-defined conversion</b>.</li></ol>
+<p>If two overloads match equally well, the call is <b>ambiguous</b> and the program does not compile.</p>`+c(r`
+void f(long x)   { cout << "long"; }
+void f(double x) { cout << "double"; }
+f(5L);       // exact: long
+f(2.5);      // exact: double
+f(5);        // ERROR: ambiguous (int -> long and int -> double are both conversions)`)+r`
+<h2>Overloading with Default Arguments</h2>
+<p>Take care: <code>void p(int a, int b = 0);</code> and <code>void p(int a);</code> make <code>p(5)</code> ambiguous.</p>
+<h2>Behind the Scenes: Name Mangling</h2>
+<p>The compiler gives each overload a unique internal name that encodes its parameter types (e.g. <code>_Z4areai</code> for <code>area(int)</code>). That is how the linker tells them apart.</p>`+c(r`
+#include <iostream>
+#include <string>
+using namespace std;
+void print(int x)           { cout << "int " << x << "\n"; }
+void print(double x)        { cout << "double " << x << "\n"; }
+void print(const string &s) { cout << "string " << s << "\n"; }
+int main() {
+    print(7);
+    print(3.5);
+    print("hi");
+    return 0;
+}`,'int 7\ndouble 3.5\nstring hi')+'<div class="note"><b>Exam tip:</b> overloading = same name, different signature, resolved at <b>compile time</b>. Overriding (Unit III/IV) = same signature in a derived class, resolved at <b>run time</b> with virtual functions.</div>');
+
+
+
+add('Unit II','1. Classes and Declaring Objects',r`
+<h2>What is a Class?</h2>
+<p>A <b>class</b> is a user-defined data type that bundles <b>data members</b> (variables) and <b>member functions</b> (methods) into one unit. It is a blueprint: it describes what every object will contain, but uses no memory by itself.</p>
+<h2>Class Syntax</h2>`+c(r`
+class ClassName {
+private:                 // accessible only inside the class
+    // data members
+protected:               // class and derived classes (Unit III)
+    // ...
+public:                  // accessible from anywhere
+    // member functions
+};                       // semicolon is required`)+r`
+<div class="tw"><table><tr><th>Specifier</th><th>Accessible from</th></tr><tr><td>private</td><td>Members and friends of the class only (default in a <code>class</code>)</td></tr><tr><td>protected</td><td>The class, friends and derived classes</td></tr><tr><td>public</td><td>Any code</td></tr></table></div>
+<p>In a <code>struct</code> the default is <code>public</code>; in a <code>class</code> it is <code>private</code>. That is the only difference. Typical practice: data private (<b>data hiding</b>), interface functions public.</p>
+<h2>Declaring Objects</h2>
+<p>An <b>object</b> is a variable of class type, created from the blueprint. Each object has its own copy of the data members.</p>`+c(r`
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Student {
+    int roll;                       // private data
+    string name;
+public:
+    void input(int r, string n) { roll = r; name = n; }
+    void show() { cout << roll << " " << name << "\n"; }
+};
+
+int main() {
+    Student s1, s2;                 // two objects
+    s1.input(101, "Asha");          // dot operator calls a member function
+    s2.input(102, "Ravi");
+    s1.show();
+    s2.show();
+    // s1.roll = 5;                 // ERROR: roll is private
+    return 0;
+}`,'101 Asha\n102 Ravi')+r`
+<p>Objects can also be declared right after the class: <code>class A { ... } a1, a2;</code>. One object can be assigned to another of the same class (<code>s2 = s1;</code>), which copies every data member.</p>
+<h2>Memory of Objects</h2>
+<p>Each object stores only its <b>data members</b>; the member functions exist once and are shared by all objects. So <code>sizeof</code> an object is the size of its data (plus padding). An empty class has size 1.</p>`+c(r`
+class Rect { int l, w; public: int area() { return l * w; } };
+class Empty { };
+cout << sizeof(Rect) << " " << sizeof(Empty);`,'8 1'));
+
+add('Unit II','2. Defining Member Functions',r`
+<p>Member functions can be defined in two places.</p>
+<h2>1. Inside the Class</h2>
+<p>Written in full in the class body. Such functions are <b>implicitly inline</b>, so only short functions belong here.</p>
+<h2>2. Outside the Class</h2>
+<p>Declare (prototype) the function in the class, then define it later with the <b>scope resolution operator</b>: <code>return_type ClassName::function(parameters) { ... }</code>. This keeps the class declaration clean, and is the usual style in header (.h) and source (.cpp) files. Add <code>inline</code> before the return type if you want it inline.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Account {
+    double balance;
+    bool valid(double amt);              // private helper
+public:
+    void setBalance(double b) { balance = b; }   // inside: inline
+    void deposit(double amt);                    // declared only
+    double getBalance() const;
+};
+
+bool Account::valid(double amt) { return amt > 0; }          // outside
+
+void Account::deposit(double amt) {
+    if (valid(amt)) balance += amt;      // member calling another member
+}
+double Account::getBalance() const { return balance; }
+
+int main() {
+    Account a;
+    a.setBalance(1000);
+    a.deposit(250);
+    a.deposit(-50);                      // rejected by valid()
+    cout << a.getBalance();
+    return 0;
+}`,'1250')+r`
+<h2>Important Points</h2>
+<ul><li>A member function can use the class's data members directly, without an object name, because it runs on <b>one particular object</b>: <code>a.deposit()</code> works on <code>a</code>'s data.</li><li>One member function can call another directly (<b>nesting of member functions</b>), including <b>private</b> ones.</li><li>A <b>private member function</b> is a helper callable only from inside the class.</li><li>A <code>const</code> member function (<code>getBalance() const</code>) promises not to change the object, and can be called on constant objects.</li></ul>
+<h2>Passing and Returning Objects</h2>
+<p>Objects can be function arguments (by value, reference or pointer) and can be returned.</p>`+c(r`
+#include <iostream>
+using namespace std;
+class Complex {
+    int re, im;
+public:
+    void set(int r, int i) { re = r; im = i; }
+    Complex add(Complex c) {              // takes an object, returns an object
+        Complex t;
+        t.re = re + c.re;                 // same-class objects can see each other's private data
+        t.im = im + c.im;
+        return t;
+    }
+    void show() { cout << re << "+" << im << "i"; }
+};
+int main() {
+    Complex a, b, c;
+    a.set(1, 2); b.set(3, 4);
+    c = a.add(b);                         // a is the calling object, b the argument
+    c.show();
+    return 0;
+}`,'4+6i')+'<div class="note">Passing large objects by <code>const Complex &amp;</code> avoids copying: <code>Complex add(const Complex &amp;c)</code>.</div>');
+
+add('Unit II','3. Static Member Variables and Functions',r`
+<h2>Static Data Members</h2>
+<p>A normal data member has a separate copy in every object. A <b>static data member</b> is a <b>single copy shared by all objects</b> of the class. It exists even if no object has been created.</p>
+<ul><li>Declared inside the class with <code>static</code>.</li><li><b>Defined (and initialised) outside</b> the class, once: <code>int Item::count = 0;</code> (default value 0). Since C++17 you can write <code>inline static int count = 0;</code> inside.</li><li>Not counted in <code>sizeof(object)</code>.</li><li>Accessed as <code>ClassName::member</code> or through an object.</li><li>Uses: object counters, shared settings, unique ID generators.</li></ul>
+<h2>Static Member Functions</h2>
+<p>A function declared <code>static</code> belongs to the class, not to any object.</p>
+<ul><li>It can access <b>only static members</b> (it has no <code>this</code> pointer, so no object's data).</li><li>It can be called without an object: <code>ClassName::function()</code>.</li><li>It cannot be <code>const</code> or <code>virtual</code>.</li></ul>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Item {
+    int id;
+    static int count;                   // declaration: shared by all
+public:
+    Item() { id = ++count; }
+    int getId() { return id; }
+    static int getCount() { return count; }   // static function
+};
+int Item::count = 0;                    // definition outside the class
+
+int main() {
+    cout << "Before: " << Item::getCount() << "\n";    // no object needed
+    Item a, b, c;
+    cout << "Objects: " << Item::getCount() << "\n";
+    cout << "ids: " << a.getId() << b.getId() << c.getId();
+    return 0;
+}`,'Before: 0\nObjects: 3\nids: 123')+r`
+<div class="tw"><table><tr><th></th><th>Non-static member</th><th>Static member</th></tr><tr><td>Copies</td><td>One per object</td><td>One per class</td></tr><tr><td>Exists</td><td>While the object exists</td><td>Whole program</td></tr><tr><td>Function can use</td><td>All members, <code>this</code></td><td>Static members only</td></tr><tr><td>Called with</td><td><code>obj.f()</code></td><td><code>Class::f()</code></td></tr></table></div>
+<div class="bad"><b>Common mistake:</b> forgetting the out-of-class definition <code>int Item::count = 0;</code> gives a linker error "undefined reference to Item::count".</div>`);
+
+add('Unit II','4. Array of Objects',r`
+<h2>Concept</h2>
+<p>Just as you can have an array of <code>int</code>, you can have an array of objects of the same class: <code>Student s[3];</code> Each element is a full object, stored in consecutive memory. Access members with the index and dot: <code>s[i].show();</code></p>
+<p>When the array is created without initialisers, every element is built with the class's <b>default constructor</b> (a constructor with no arguments). If a class defines only constructors that need arguments, the array declaration fails unless you initialise each element.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Emp {
+    int id;
+    float sal;
+public:
+    void set(int i, float s) { id = i; sal = s; }
+    float getSal() { return sal; }
+    int getId() { return id; }
+    void show() { cout << "Emp " << id << ": " << sal << "\n"; }
+};
+
+int main() {
+    Emp e[3];                                   // 3 objects
+    int ids[3] = {1, 2, 3};
+    float sals[3] = {5000, 7500, 6200};
+    for (int i = 0; i < 3; i++) e[i].set(ids[i], sals[i]);
+
+    int top = 0;
+    for (int i = 1; i < 3; i++)
+        if (e[i].getSal() > e[top].getSal()) top = i;
+    for (int i = 0; i < 3; i++) e[i].show();
+    cout << "Highest: id " << e[top].getId() << " salary " << e[top].getSal();
+    return 0;
+}`,'Emp 1: 5000\nEmp 2: 7500\nEmp 3: 6200\nHighest: id 2 salary 7500')+r`
+<h2>Initialising with Constructors</h2>`+c(r`
+class Pt {
+    int x, y;
+public:
+    Pt(int a, int b) { x = a; y = b; }
+    void show() { cout << "(" << x << "," << y << ") "; }
+};
+int main() {
+    Pt p[3] = { Pt(1, 2), Pt(3, 4), Pt(5, 6) };   // each element built explicitly
+    for (auto &q : p) q.show();                    // range-for over the array
+    return 0;
+}`,'(1,2) (3,4) (5,6) ')+r`
+<p>Typical programs: a list of students, books or employees; searching, sorting by a member, finding the maximum. For a size that is not known in advance, use <code>new</code> (Unit IV) or <code>vector&lt;Emp&gt;</code>.</p>`);
+
+add('Unit II','5. Friend Functions',r`
+<h2>Why Friends?</h2>
+<p>Private members are hidden from everything outside the class. Sometimes a function outside the class (or one that works with two different classes) needs access. A <b>friend function</b> is a non-member function that the class explicitly allows to access its <code>private</code> and <code>protected</code> members.</p>
+<h2>Declaring a Friend</h2>
+<p>Put the prototype inside the class, prefixed by <code>friend</code>. The function itself is defined outside like an ordinary function, <b>without</b> <code>friend</code> and without <code>ClassName::</code>.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Box {
+    double width;                           // private
+public:
+    Box(double w) { width = w; }
+    friend void show(Box b);                // friend declaration
+};
+
+void show(Box b) {                          // ordinary function
+    cout << "Width = " << b.width;          // can read private data
+}
+
+int main() {
+    Box b(5);
+    show(b);                                // called like a normal function, not b.show()
+    return 0;
+}`,'Width = 5')+r`
+<h2>Properties</h2>
+<ul><li>It is <b>not a member</b>: no <code>this</code> pointer, not called with the dot operator.</li><li>It reaches members only <b>through an object</b> passed as an argument (or created inside).</li><li>It can be declared in the <code>private</code> or <code>public</code> part; it makes no difference.</li><li>It is not inherited, and friendship is not mutual or transitive ("my friend's friend is not my friend").</li></ul>
+<h2>One Function, Two Classes (the "bridge")</h2>
+<p>A friend of two classes can use private data of both. A <b>forward declaration</b> (<code>class B;</code>) is needed because <code>A</code> mentions <code>B</code> before it is defined.</p>`+c(r`
+#include <iostream>
+using namespace std;
+class B;                                    // forward declaration
+
+class A {
+    int x;
+public:
+    A(int v) { x = v; }
+    friend int sum(A, B);
+};
+class B {
+    int y;
+public:
+    B(int v) { y = v; }
+    friend int sum(A, B);
+};
+int sum(A a, B b) { return a.x + b.y; }
+
+int main() {
+    A a(10); B b(20);
+    cout << sum(a, b);
+    return 0;
+}`,'30')+r`
+<h2>Friend Classes</h2>
+<p>A whole class can be a friend: <code>friend class Engine;</code> inside <code>Car</code> lets every member function of <code>Engine</code> use <code>Car</code>'s private data. A single member function of another class can be made a friend with <code>friend void Other::f();</code>.</p>
+<div class="note"><b>Pros / cons:</b> friends are handy for operator overloading (Unit III) and functions that need two classes. But they weaken encapsulation, so use them sparingly.</div>`);
+
+add('Unit II','6. Overloading Member Functions',r`
+<h2>Concept</h2>
+<p>Inside a class, several member functions can share one <b>name</b> if their <b>parameter lists differ</b> (number, types or order). The compiler picks one from the arguments at compile time. The return type alone cannot distinguish them.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Calc {
+public:
+    int    add(int a, int b)           { return a + b; }
+    int    add(int a, int b, int c)    { return a + b + c; }
+    double add(double a, double b)     { return a + b; }
+};
+
+int main() {
+    Calc k;
+    cout << k.add(2, 3) << " " << k.add(1, 2, 3) << " " << k.add(1.5, 2.75);
+    return 0;
+}`,'5 6 4.25')+r`
+<h2>Overloading Constructors</h2>
+<p>The most common use: different ways to create an object.</p>`+c(r`
+class Time {
+    int h, m;
+public:
+    Time()              { h = 0; m = 0; }          // no arguments
+    Time(int hh)        { h = hh; m = 0; }         // one argument
+    Time(int hh, int mm){ h = hh; m = mm; }        // two arguments
+    void show() { cout << h << ":" << m << " "; }
+};
+int main() {
+    Time a, b(5), c(7, 30);
+    a.show(); b.show(); c.show();
+}`,'0:0 5:0 7:30 ')+r`
+<h2>Overloading on const</h2>
+<p>A <code>const</code> member function and a non-const one with the same parameters are different overloads: the const version is chosen for constant objects.</p>`+c(r`
+class V {
+    int d = 5;
+public:
+    int &get()             { cout << "non-const "; return d; }
+    const int &get() const { cout << "const ";     return d; }
+};
+int main() {
+    V a; const V b;
+    a.get(); b.get();
+}`,'non-const const ')+r`
+<h2>Overloading vs Default Arguments</h2>
+<p>A default argument can replace several overloads (<code>void p(int a, int b = 0)</code>), but combining both can make a call ambiguous: <code>p(int)</code> and <code>p(int, int = 0)</code> together make <code>p(5)</code> an error.</p>
+<div class="note">Overloaded member functions are <b>compile-time polymorphism</b>. Operator overloading (Unit III) is the same idea applied to operators.</div>`);
+
+add('Unit II','7. Bit Fields and Classes',r`
+<h2>Bit Fields</h2>
+<p>A <b>bit field</b> is a data member that uses a specified <b>number of bits</b> instead of a whole byte or word. It saves memory when several small values are stored together (flags, dates, hardware registers). Syntax in a class or struct: <code>type member : width;</code></p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Date {
+    unsigned int day   : 5;      // 0..31
+    unsigned int month : 4;      // 0..15
+    unsigned int year  : 7;      // 0..127 (years since 2000)
+public:
+    void set(int d, int m, int y) { day = d; month = m; year = y - 2000; }
+    void show() { cout << day << "/" << month << "/" << (year + 2000); }
+};
+
+int main() {
+    Date d;
+    d.set(15, 8, 2025);
+    d.show();
+    cout << "  size=" << sizeof(d);
+    return 0;
+}`,'15/8/2025  size=4')+r`
+<p>5 + 4 + 7 = 16 bits, so the three fields share one storage unit (typically 4 bytes) instead of three separate <code>int</code>s (12 bytes).</p>
+<h2>Overflow Wraps Around</h2>
+<p>A value larger than the width is truncated to the low bits (modulo 2<sup>width</sup>).</p>`+c(r`
+class F { public: unsigned int x : 3; };    // holds 0..7
+F f;
+f.x = 9;                                    // 9 = 1001 binary; low 3 bits = 001
+cout << f.x;`,'1')+r`
+<h2>Rules and Restrictions</h2>
+<ul><li>Use <code>unsigned int</code> (or <code>bool</code>) types; plain <code>int</code> may be signed or unsigned depending on the compiler.</li><li>You <b>cannot take the address</b> (<code>&amp;d.day</code>) or make a pointer or non-const reference to a bit field.</li><li>They cannot be <code>static</code> and cannot form arrays.</li><li>An unnamed field of width 0 (<code>unsigned : 0;</code>) forces the next field into a new storage unit.</li><li>The order and packing of bits is implementation defined, so do not rely on it for files or networks.</li></ul>
+<div class="tw"><table><tr><th></th><th>Normal members</th><th>Bit fields</th></tr><tr><td>Memory</td><td>Whole bytes</td><td>Exact bits (packed)</td></tr><tr><td>Address</td><td>Can take</td><td>Cannot</td></tr><tr><td>Speed</td><td>Faster access</td><td>Slightly slower (shift and mask)</td></tr></table></div>`);
+
+add('Unit II','8. Constructors and Destructors with Static Members',r`
+<h2>Constructors</h2>
+<p>A <b>constructor</b> is a special member function that is <b>called automatically when an object is created</b>, to initialise it.</p>
+<ul><li>Same name as the class; <b>no return type</b> (not even <code>void</code>).</li><li>Usually <code>public</code>; can be <b>overloaded</b>; can have default arguments.</li><li>If you write none, the compiler supplies a default one that does nothing for built-in types.</li></ul>
+<div class="tw"><table><tr><th>Type</th><th>Form</th><th>Used when</th></tr><tr><td>Default</td><td>Box()</td><td><code>Box b;</code></td></tr><tr><td>Parameterized</td><td>Box(int w)</td><td><code>Box b(5);</code></td></tr><tr><td>Copy</td><td>Box(const Box &amp;o)</td><td><code>Box c = b;</code> or passing/returning by value</td></tr></table></div>
+<p>The <b>member initializer list</b> initialises members before the body runs and is required for <code>const</code> and reference members: <code>Box(int w) : width(w) { }</code></p>
+<h2>Destructors</h2>
+<p>A <b>destructor</b> is called automatically when an object is destroyed (it goes out of scope, or is deleted). It releases resources such as memory and files.</p>
+<ul><li>Name is <code>~ClassName()</code>; <b>no arguments, no return type</b>, and only <b>one</b> per class (cannot be overloaded).</li><li>Objects are destroyed in the <b>reverse order</b> of creation.</li></ul>`+c(r`
+#include <iostream>
+using namespace std;
+class T {
+    int id;
+public:
+    T(int i) : id(i) { cout << "C" << id << " "; }
+    ~T()             { cout << "D" << id << " "; }
+};
+int main() {
+    T a(1), b(2);
+    return 0;
+}`,'C1 C2 D2 D1 ')+r`
+<h2>Using Static Members in Constructors and Destructors</h2>
+<p>Because a constructor runs for <b>every</b> new object and a destructor for every object that is destroyed, a <b>static counter</b> is the classic way to track how many objects are alive.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Stu {
+    static int count;                      // shared by all objects
+public:
+    Stu()  { count++; cout << "Created, count=" << count << "\n"; }
+    ~Stu() { count--; cout << "Destroyed, count=" << count << "\n"; }
+    static int alive() { return count; }
+};
+int Stu::count = 0;
+
+int main() {
+    Stu a;
+    {
+        Stu b;                             // b lives only inside this block
+    }                                      // b destroyed here
+    cout << "Alive: " << Stu::alive() << "\n";
+    return 0;
+}                                          // a destroyed here`,'Created, count=1\nCreated, count=2\nDestroyed, count=1\nAlive: 1\nDestroyed, count=0')+r`
+<h3 class="s">Auto-numbering with a static member</h3>`+c(r`
+class Order {
+    static int next;                       // next free number
+    int no;
+public:
+    Order() { no = ++next; }
+    int number() { return no; }
+};
+int Order::next = 0;
+/* Order x, y;  x.number() is 1, y.number() is 2 */`)+'<div class="bad"><b>Common mistake:</b> the compiler-made <b>copy constructor</b> copies data but does not touch the static counter, so copied objects are never counted, yet their destructors still decrement it. Write your own: <code>Stu(const Stu &amp;) { count++; }</code>.</div>');
+
+
+
+add('Unit III','1. Operator Overloading and Unary Operators',r`
+<h2>What is Operator Overloading?</h2>
+<p><b>Operator overloading</b> gives an existing operator a new meaning for objects of a user-defined class, so <code>a + b</code> can add two <code>Complex</code> objects the way it adds two <code>int</code>s. It is <b>compile-time polymorphism</b> and is only syntactic sugar: <code>a + b</code> is really a call to a function named <code>operator+</code>.</p>
+<h3 class="s">Syntax</h3>
+<pre><code>return_type operator@ (parameters) { ... }     // @ is the operator symbol</code></pre>
+<h3 class="s">Rules</h3>
+<ul><li>Only <b>existing</b> operators can be overloaded; new symbols cannot be invented.</li><li>At least one operand must be of a <b>user-defined type</b>. Operators on built-in types cannot be changed.</li><li><b>Precedence, associativity and number of operands</b> cannot change.</li><li>These <b>cannot</b> be overloaded: <code>::</code> &nbsp; <code>.</code> &nbsp; <code>.*</code> &nbsp; <code>?:</code> &nbsp; <code>sizeof</code> &nbsp; <code>typeid</code>.</li><li><code>=</code>, <code>()</code>, <code>[]</code>, <code>-&gt;</code> must be <b>member</b> functions.</li><li>Keep the meaning natural: do not make <code>+</code> subtract.</li></ul>
+<h2>Overloading Unary Operators</h2>
+<p>A unary operator has one operand. As a <b>member function</b> it takes <b>no parameters</b>; the operand is the calling object (<code>this</code>). Common ones: <code>-</code>, <code>!</code>, <code>++</code>, <code>--</code>.</p>
+<h3 class="s">Prefix and postfix ++</h3>
+<p>Both are named <code>operator++</code>. The <b>postfix</b> version gets a dummy <code>int</code> parameter so the compiler can tell them apart. Prefix changes then returns the object (by reference); postfix saves the old value, changes the object, and returns the <b>old copy</b>.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Num {
+    int v;
+public:
+    Num(int x = 0) : v(x) { }
+    Num  operator-()     { return Num(-v); }                   // unary minus
+    Num& operator++()    { ++v; return *this; }                // prefix  ++a
+    Num  operator++(int) { Num old = *this; ++v; return old; } // postfix a++
+    void show()          { cout << v << " "; }
+};
+
+int main() {
+    Num a(5);
+    Num b = -a;      b.show();      // -5
+    ++a;             a.show();      // 6
+    Num c = a++;     c.show();      // c gets the old value 6
+    a.show();                       // a is now 7
+    return 0;
+}`,'-5 6 6 7 ')+r`
+<div class="tw"><table><tr><th>Written</th><th>Compiler calls</th></tr><tr><td>-a</td><td>a.operator-()</td></tr><tr><td>++a</td><td>a.operator++()</td></tr><tr><td>a++</td><td>a.operator++(0)</td></tr></table></div>
+<div class="note">Postfix is slower than prefix for objects (it makes a copy), so prefer <code>++i</code> in loops over iterators and objects.</div>`);
+
+add('Unit III','2. Overloading Binary Operators',r`
+<h2>Binary Operators as Member Functions</h2>
+<p>A binary operator has two operands. As a member function it takes <b>one parameter</b>: the <b>right</b> operand. The <b>left</b> operand is the calling object. So <code>a + b</code> means <code>a.operator+(b)</code>.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Complex {
+    int re, im;
+public:
+    Complex(int r = 0, int i = 0) : re(r), im(i) { }
+
+    Complex operator+(const Complex &c) const {      // a + b
+        return Complex(re + c.re, im + c.im);
+    }
+    bool operator==(const Complex &c) const {        // a == b
+        return re == c.re && im == c.im;
+    }
+    Complex &operator+=(const Complex &c) {          // a += b
+        re += c.re; im += c.im;
+        return *this;
+    }
+    void show() const { cout << re << "+" << im << "i "; }
+};
+
+int main() {
+    Complex a(1, 2), b(3, 4);
+    Complex c = a + b;
+    c.show();
+    cout << (a == b) << " ";
+    a += b;
+    a.show();
+    (a + 5).show();                 // 5 converts to Complex(5, 0)
+    return 0;
+}`,'4+6i 0 4+6i 9+6i ')+r`
+<h2>Arithmetic, Relational and Compound Operators</h2>
+<div class="tw"><table><tr><th>Kind</th><th>Operators</th><th>Usual return type</th></tr><tr><td>Arithmetic</td><td>+ - * /</td><td>new object (by value)</td></tr><tr><td>Relational</td><td>== != &lt; &gt; &lt;= &gt;=</td><td>bool</td></tr><tr><td>Compound assignment</td><td>+= -= *=</td><td>reference to <code>*this</code></td></tr><tr><td>Assignment</td><td>=</td><td>reference to <code>*this</code></td></tr><tr><td>Subscript</td><td>[ ]</td><td>reference to an element</td></tr></table></div>
+<h2>Example: String-like Class</h2>
+<p>Overloading <code>+</code> to join two words, and <code>&lt;</code> to compare them:</p>`+c(r`
+#include <iostream>
+#include <string>
+using namespace std;
+class Word {
+    string s;
+public:
+    Word(string x = "") : s(x) { }
+    Word operator+(const Word &w) const { return Word(s + w.s); }
+    bool operator<(const Word &w) const { return s < w.s; }
+    void show() const { cout << s << " "; }
+};
+int main() {
+    Word a("Good"), b("Day");
+    (a + b).show();
+    cout << (b < a);
+}`,'GoodDay 1')+'<div class="bad"><b>Limit of the member form:</b> <code>a + 5</code> works (the left operand is an object), but <code>5 + a</code> does not, because the left operand <code>5</code> is an <code>int</code> and has no member functions. The next page fixes this with friend functions.</div>');
+
+add('Unit III','3. Overloading with Friend Functions',r`
+<h2>Why Use a Friend?</h2>
+<p>A member operator always has the <b>class object on the left</b>. A <b>friend function</b> is not a member, so it takes <b>all operands as parameters</b> and the left one can be any type. It is needed when:</p>
+<ul><li>the left operand is a built-in type: <code>5 + a</code>;</li><li>the left operand is a stream: <code>cout &lt;&lt; a</code> and <code>cin &gt;&gt; a</code> (the left operand is an <code>ostream</code> / <code>istream</code>, which you cannot modify).</li></ul>
+<div class="tw"><table><tr><th></th><th>Member function</th><th>Friend function</th></tr><tr><td>Unary operator</td><td>0 parameters</td><td>1 parameter</td></tr><tr><td>Binary operator</td><td>1 parameter (right)</td><td>2 parameters (left, right)</td></tr><tr><td>Left operand</td><td>Must be the class object</td><td>Any type</td></tr><tr><td>Access to private data</td><td>Direct</td><td>Through the object, allowed by <code>friend</code></td></tr></table></div>
+<h2>Friend operator+ with an int on the Left</h2>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Complex {
+    int re, im;
+public:
+    Complex(int r = 0, int i = 0) : re(r), im(i) { }
+    friend Complex operator+(int k, const Complex &c);     // 5 + a
+    friend ostream &operator<<(ostream &os, const Complex &c);
+    friend istream &operator>>(istream &is, Complex &c);
+};
+
+Complex operator+(int k, const Complex &c) {
+    return Complex(k + c.re, c.im);
+}
+ostream &operator<<(ostream &os, const Complex &c) {       // cout << a
+    os << c.re << "+" << c.im << "i";
+    return os;                                             // return stream to allow chaining
+}
+istream &operator>>(istream &is, Complex &c) {             // cin >> a
+    is >> c.re >> c.im;
+    return is;
+}
+
+int main() {
+    Complex a(1, 2), b;
+    cout << a << " " << 5 + a << "\n";
+    cin >> b;
+    cout << "b = " << b;
+    return 0;
+}`,'1+2i 6+2i\n(input: 7 8)\nb = 7+8i')+r`
+<h2>Overloading << and >></h2>
+<ul><li>They must be non-member (usually friend) functions.</li><li>Both take and <b>return the stream by reference</b>, so calls chain: <code>cout &lt;&lt; a &lt;&lt; b;</code></li><li><code>operator&gt;&gt;</code> takes the object by non-const reference because it modifies it.</li></ul>
+<h2>Which Operators Must Be Members?</h2>
+<p><code>=</code>, <code>()</code>, <code>[]</code> and <code>-&gt;</code> can only be overloaded as member functions. All other operators may be either; choose a friend when symmetry (<code>a + 5</code> and <code>5 + a</code>) or streams are needed.</p>`);
+
+add('Unit III','4. Type Conversion',r`
+<p>Built-in types convert automatically (<code>int</code> to <code>double</code>). For your own classes you must tell the compiler how. There are three situations.</p>
+<div class="tw"><table><tr><th>Conversion</th><th>Done by</th><th>Defined in</th></tr><tr><td>Basic type &rarr; class</td><td>Constructor with one argument</td><td>The class</td></tr><tr><td>Class &rarr; basic type</td><td>Conversion (casting) operator function</td><td>The source class</td></tr><tr><td>Class &rarr; another class</td><td>Constructor of the destination, or conversion operator of the source</td><td>Either class</td></tr></table></div>
+<h2>1. Basic Type to Class: Constructor</h2>
+<p>A constructor that can be called with a single argument works as a conversion: <code>Celsius t = 100;</code> calls <code>Celsius(100)</code>.</p>
+<h2>2. Class to Basic Type: Conversion Operator</h2>
+<p>Syntax: <code>operator type() { ... }</code> inside the class. It has <b>no return type</b> written (the type is in the name) and <b>no parameters</b>. It must be a member.</p>
+<h2>3. Class to Class</h2>
+<p>Give the destination class a constructor taking the source object, or give the source class a conversion operator to the destination type.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Celsius {
+    double c;
+public:
+    Celsius(double x) : c(x) { }               // basic -> class
+    operator double() const { return c; }      // class -> basic
+};
+
+class Fahrenheit {
+    double f;
+public:
+    Fahrenheit(const Celsius &t)               // class -> class
+        : f(double(t) * 9 / 5 + 32) { }
+    double get() const { return f; }
+};
+
+int main() {
+    Celsius t = 100;              // int -> double -> Celsius (constructor)
+    double d = t;                 // Celsius -> double (conversion operator)
+    Fahrenheit f = t;             // Celsius -> Fahrenheit
+    cout << d << " " << f.get();
+    return 0;
+}`,'100 212')+r`
+<h2>The explicit Keyword</h2>
+<p>Implicit conversions can happen by accident. Marking a constructor or conversion operator <code>explicit</code> allows it only when you ask for it (<code>Celsius t(100)</code> or <code>static_cast&lt;double&gt;(t)</code>), and blocks <code>Celsius t = 100;</code>.</p>`+c(r`
+class Meter {
+    double m;
+public:
+    explicit Meter(double x) : m(x) { }
+};
+Meter a(5);          // OK
+// Meter b = 5;      // ERROR with explicit
+Meter c = Meter(5);  // OK (explicit construction)`)+'<div class="note">Only <b>one</b> user-defined conversion is applied automatically in a single step. Exam point: conversion functions have no return type, no arguments, and must be members.</div>');
+
+add('Unit III','5. Inheritance: Concept, Single and Multilevel',r`
+<h2>What is Inheritance?</h2>
+<p><b>Inheritance</b> lets a new class (the <b>derived</b> / child / sub class) acquire the data and functions of an existing class (the <b>base</b> / parent / super class), and add or change features. It models an <b>"is-a"</b> relationship (a Student <i>is a</i> Person) and gives <b>reusability</b>.</p>
+<p>Syntax: <code>class Derived : access_specifier Base { ... };</code></p>
+<h2>Visibility of Base Members in the Derived Class</h2>
+<div class="tw"><table><tr><th>Base member</th><th>public inheritance</th><th>protected inheritance</th><th>private inheritance</th></tr><tr><td>public</td><td>public</td><td>protected</td><td>private</td></tr><tr><td>protected</td><td>protected</td><td>protected</td><td>private</td></tr><tr><td>private</td><td>not accessible</td><td>not accessible</td><td>not accessible</td></tr></table></div>
+<p><b>private</b> members of the base are never directly accessible in the derived class; <b>protected</b> members are (and stay hidden from outside code). <code>public</code> inheritance is by far the most common.</p>
+<h2>Single Inheritance</h2>
+<p>One derived class from one base class.</p>`+c(r`
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Person {
+protected:
+    string name;
+public:
+    Person(string n) : name(n) { }
+    void showName() { cout << name; }
+};
+
+class Student : public Person {              // Student is-a Person
+    int roll;
+public:
+    Student(string n, int r) : Person(n), roll(r) { }   // call base constructor
+    void show() { showName(); cout << " " << roll; }
+};
+
+int main() {
+    Student s("Asha", 101);
+    s.show();
+    return 0;
+}`,'Asha 101')+r`
+<h2>Multilevel Inheritance</h2>
+<p>A chain: C derives from B, which derives from A (grandparent, parent, child).</p>
+<h2>Constructor and Destructor Order</h2>
+<p>Constructors run <b>from base to derived</b>; destructors run in the <b>reverse</b> order. Arguments for a base constructor are given in the derived constructor's <b>initializer list</b>.</p>`+c(r`
+#include <iostream>
+using namespace std;
+class A { public: A() { cout << "A "; } ~A() { cout << "~A "; } };
+class B : public A { public: B() { cout << "B "; } ~B() { cout << "~B "; } };
+class C : public B { public: C() { cout << "C "; } ~C() { cout << "~C "; } };
+int main() {
+    C obj;
+    return 0;
+}`,'A B C ~C ~B ~A ')+'<div class="note">If a derived class defines a member with the same name as a base member, it <b>hides</b> the base one; reach the base version with <code>Base::name</code>.</div>');
+
+add('Unit III','6. Multiple, Hierarchical and Hybrid Inheritance',r`
+<h2>Summary of the Types</h2>
+<div class="tw"><table><tr><th>Type</th><th>Shape</th><th>Meaning</th></tr><tr><td>Single</td><td>A &rarr; B</td><td>One base, one derived</td></tr><tr><td>Multilevel</td><td>A &rarr; B &rarr; C</td><td>Chain of derivations</td></tr><tr><td>Multiple</td><td>A, B &rarr; C</td><td>One derived, <b>two or more bases</b></td></tr><tr><td>Hierarchical</td><td>A &rarr; B, A &rarr; C</td><td>One base, <b>several derived</b> classes</td></tr><tr><td>Hybrid</td><td>mix of the above</td><td>Combination of two or more types</td></tr><tr><td>Multipath</td><td>A &rarr; B &rarr; D, A &rarr; C &rarr; D</td><td>A hybrid "diamond" where D reaches A by two paths (next page)</td></tr></table></div>
+<h2>Multiple Inheritance</h2>
+<p>Syntax: <code>class C : public A, public B { ... };</code> C gets members of both. Base constructors run in the <b>order they are listed</b> in the inheritance list, not the order in the initializer list.</p>`+c(r`
+#include <iostream>
+using namespace std;
+class A { public: A() { cout << "A "; } void hi() { cout << "hiA "; } };
+class B { public: B() { cout << "B "; } void hi() { cout << "hiB "; } };
+class C : public B, public A {               // list order: B then A
+public:
+    C() { cout << "C "; }
+};
+int main() {
+    C c;
+    c.A::hi();                               // scope resolution removes ambiguity
+    c.B::hi();
+    // c.hi();                               // ERROR: ambiguous
+    return 0;
+}`,'B A C hiA hiB ')+r`
+<p>When both bases have a member with the same name, calling it through the object is <b>ambiguous</b>; qualify it with <code>Base::</code>.</p>
+<h2>Hierarchical Inheritance</h2>
+<p>Several classes share one base, so common code is written once.</p>`+c(r`
+#include <iostream>
+using namespace std;
+class Shape  { public: void info() { cout << "shape "; } };
+class Circle : public Shape { public: void draw() { info(); cout << "circle "; } };
+class Square : public Shape { public: void draw() { info(); cout << "square "; } };
+int main() {
+    Circle c; Square s;
+    c.draw(); s.draw();
+    return 0;
+}`,'shape circle shape square ')+r`
+<h2>Hybrid Inheritance</h2>
+<p>A combination, e.g. hierarchical plus multiple: Student and Sports derive from Person; Result derives from both Student and Sports. This creates the <b>diamond problem</b>, handled with virtual base classes.</p>
+<div class="note"><b>Remember:</b> inheritance is for "is-a" relationships. Use a member object (composition, "has-a") when a class merely contains another.</div>`);
+
+add('Unit III','7. Multipath Inheritance and Virtual Base Classes',r`
+<h2>The Diamond Problem</h2>
+<p>In <b>multipath inheritance</b> a class inherits from the same ancestor along <b>two paths</b>:</p>
+<pre><code>        A
+       / \
+      B   C
+       \ /
+        D</code></pre>
+<p>B and C each inherit from A, and D inherits from B and C. Without special handling, D contains <b>two copies</b> of A's members (one via B, one via C). Accessing <code>d.x</code> is then <b>ambiguous</b>, and A's constructor runs twice.</p>`+c(r`
+class A { public: int x; A() : x(10) { cout << "A "; } };
+class B : public A { public: B() { cout << "B "; } };
+class C : public A { public: C() { cout << "C "; } };
+class D : public B, public C { public: D() { cout << "D "; } };
+D d;                     // prints: A B A C D   (two A subobjects)
+// cout << d.x;          // ERROR: ambiguous (B::x or C::x?)
+cout << d.B::x;          // workaround: choose a path`)+r`
+<h2>Virtual Base Class</h2>
+<p>Declare the inheritance of A as <code>virtual</code> in <b>both</b> B and C. The compiler then keeps <b>only one shared copy</b> of A inside D.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class A { public: int x; A() : x(10) { cout << "A "; } };
+class B : virtual public A { public: B() { cout << "B "; } };   // virtual
+class C : virtual public A { public: C() { cout << "C "; } };   // virtual
+class D : public B, public C { public: D() { cout << "D "; } };
+
+int main() {
+    D d;
+    cout << d.x;             // unambiguous: one copy of A
+    return 0;
+}`,'A B C D 10')+r`
+<h2>Rules for Virtual Base Classes</h2>
+<ul><li>The word <code>virtual</code> goes on the <b>intermediate</b> classes' inheritance (B and C), not on D.</li><li>The <b>most derived class</b> (D) is responsible for constructing the virtual base A, and it does so <b>first</b>, before any non-virtual bases. If A needs arguments, D's initializer list supplies them.</li><li>A is constructed exactly once, so no duplicate data and no ambiguity.</li></ul>
+<div class="tw"><table><tr><th></th><th>Normal inheritance</th><th>Virtual inheritance</th></tr><tr><td>Copies of A in D</td><td>2</td><td>1</td></tr><tr><td>A's constructor runs</td><td>Twice</td><td>Once</td></tr><tr><td><code>d.x</code></td><td>Ambiguous</td><td>Fine</td></tr><tr><td>Cost</td><td>-</td><td>Small extra indirection</td></tr></table></div>`);
+
+add('Unit III','8. Abstract Classes',r`
+<h2>Pure Virtual Functions</h2>
+<p>A <b>virtual function</b> can be overridden in derived classes. A <b>pure virtual function</b> has no body in the base class and is declared with <code>= 0</code>:</p>
+<pre><code>virtual double area() = 0;      // pure virtual</code></pre>
+<h2>Abstract Class</h2>
+<p>A class with <b>at least one pure virtual function</b> is an <b>abstract class</b>. It describes a general concept (a Shape) that is too vague to exist by itself; it serves only as a <b>base class / interface</b>.</p>
+<ul><li>You <b>cannot create objects</b> of an abstract class.</li><li>You <b>can</b> declare pointers and references to it, which hold objects of derived classes.</li><li>A derived class must <b>override every</b> pure virtual function, otherwise it is abstract too.</li><li>It may still have data members, constructors, and ordinary functions.</li><li>A pure virtual function may optionally have a body, which derived classes can call explicitly.</li></ul>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Shape {                              // abstract class
+public:
+    virtual double area() = 0;             // pure virtual: derived classes must supply
+    virtual ~Shape() { }                   // virtual destructor
+};
+
+class Circle : public Shape {
+    double r;
+public:
+    Circle(double x) : r(x) { }
+    double area() override { return 3.14 * r * r; }
+};
+
+class Rect : public Shape {
+    double w, h;
+public:
+    Rect(double a, double b) : w(a), h(b) { }
+    double area() override { return w * h; }
+};
+
+int main() {
+    // Shape s;                            // ERROR: cannot instantiate abstract class
+    Circle c(2);
+    Rect   r(3, 4);
+    Shape *p = &c;                         // base pointer to derived object
+    cout << p->area() << " ";
+    p = &r;
+    cout << p->area();
+    return 0;
+}`,'12.56 12')+r`
+<p>The call <code>p-&gt;area()</code> runs the version belonging to the <b>actual object</b> (Circle or Rect). This is <b>run-time polymorphism</b>, covered fully in Unit IV.</p>
+<h2>Abstract Class vs Concrete Class</h2>
+<div class="tw"><table><tr><th></th><th>Abstract class</th><th>Concrete class</th></tr><tr><td>Pure virtual function</td><td>At least one</td><td>None</td></tr><tr><td>Objects</td><td>Cannot be created</td><td>Can be created</td></tr><tr><td>Purpose</td><td>Common interface for derived classes</td><td>Complete, usable type</td></tr></table></div>
+<div class="note"><b>Why a virtual destructor?</b> If you delete a derived object through a base pointer, a non-virtual base destructor skips the derived destructor. Give polymorphic base classes a <code>virtual</code> destructor. A class with only pure virtual functions and no data is called an <b>interface</b>.</div>`);
+
+
+
+add('Unit IV','1. Pointers: Declaration and Basics',r`
+<h2>What is a Pointer?</h2>
+<p>A <b>pointer</b> is a variable that stores the <b>memory address</b> of another variable. It lets you work with memory directly, share data without copying, and create objects at run time.</p>
+<h2>Declaration and Use</h2>
+<p>Syntax: <code>type *name;</code>. The operator <code>&amp;</code> gives an address; the operator <code>*</code> (dereference) reaches the value at an address. Since C++11 use <code>nullptr</code> (not <code>NULL</code>) for "points to nothing".</p>`+c(r`
+#include <iostream>
+using namespace std;
+int main() {
+    int x = 10;
+    int *p = &x;              // p holds the address of x
+    *p = 20;                  // changes x
+    cout << x << "\n";
+
+    int a[] = {10, 20, 30};
+    int *q = a;               // array name = address of first element
+    cout << *(q + 1) << " " << q[2] << "\n";   // pointer arithmetic
+
+    int *n = nullptr;
+    if (n == nullptr) cout << "null pointer";
+    return 0;
+}`,'20\n20 30\nnull pointer')+r`
+<p>Adding 1 to a pointer moves it by <code>sizeof(type)</code> bytes (the scale factor). A <code>void *</code> can hold any address but must be cast before use.</p>
+<h2>const and Pointers</h2>
+<div class="tw"><table><tr><th>Declaration</th><th>Meaning</th><th>Can change value (*p)?</th><th>Can change address (p)?</th></tr><tr><td><code>const int *p</code></td><td>pointer to constant data</td><td>No</td><td>Yes</td></tr><tr><td><code>int *const p</code></td><td>constant pointer</td><td>Yes</td><td>No</td></tr><tr><td><code>const int *const p</code></td><td>both constant</td><td>No</td><td>No</td></tr></table></div>
+<p>Trick: read right to left. <code>int *const p</code> is "p is a constant pointer to int".</p>
+<h2>Pointer vs Reference</h2>
+<div class="tw"><table><tr><th></th><th>Pointer</th><th>Reference</th></tr><tr><td>Can be null</td><td>Yes</td><td>No</td></tr><tr><td>Must be initialised</td><td>No (but should)</td><td>Yes, at declaration</td></tr><tr><td>Can be re-pointed</td><td>Yes</td><td>No, it stays bound</td></tr><tr><td>Syntax to use</td><td><code>*p</code>, <code>p-&gt;m</code></td><td>like the original name</td></tr></table></div>
+<div class="bad"><b>Common mistakes:</b> using an uninitialised pointer; dereferencing <code>nullptr</code>; returning the address of a local variable; mixing up <code>*p</code> (the value) and <code>p</code> (the address).</div>`);
+
+add('Unit IV','2. Pointer to Class and Object',r`
+<h2>Pointer to an Object</h2>
+<p>A class is a type, so you can declare a pointer to it: <code>ClassName *ptr;</code> It can hold the address of an object. Members are then reached with the <b>arrow operator</b> <code>-&gt;</code>, which means "dereference, then dot": <code>ptr-&gt;member</code> is the same as <code>(*ptr).member</code>.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Rect {
+    int l, w;
+public:
+    void set(int a, int b) { l = a; w = b; }
+    int area() { return l * w; }
+};
+
+void grow(Rect *p) { p->set(10, 5); }          // pass the object by pointer
+
+int main() {
+    Rect r;
+    Rect *p = &r;                              // pointer to object
+    p->set(3, 4);                              // same as r.set(3, 4)
+    cout << p->area() << " " << (*p).area() << " ";
+    grow(&r);                                  // changes the original
+    cout << r.area();
+    return 0;
+}`,'12 12 50')+r`
+<h2>Pointer to an Array of Objects</h2>
+<p>A pointer can walk an array of objects; <code>p++</code> moves to the next object (by <code>sizeof(Rect)</code> bytes).</p>`+c(r`
+Rect a[2];
+a[0].set(1, 2); a[1].set(3, 4);
+Rect *p = a;
+for (int i = 0; i < 2; i++, p++) cout << p->area() << " ";`,'2 12 ')+r`
+<h2>Pointer to Class Members</h2>
+<p>A pointer to a <b>member</b> stores which member, not an address in a particular object. It is declared with <code>Class::*</code> and used with <code>.*</code> (object) or <code>-&gt;*</code> (pointer to object).</p>`+c(r`
+class A { public: int v; int twice() { return 2 * v; } };
+
+int A::*pm = &A::v;                // pointer to data member
+int (A::*pf)() = &A::twice;        // pointer to member function
+
+A a; A *ap = &a;
+a.*pm = 5;                         // sets a.v
+cout << ap->*pm << " " << (a.*pf)() << " " << (ap->*pf)();`,'5 10 10')+'<div class="note">Calling a function through an object pointer is how run-time polymorphism works (page 8): a <code>Base *</code> can point to a derived object.</div>');
+
+add('Unit IV','3. The this Pointer',r`
+<h2>What is this?</h2>
+<p>Every <b>non-static member function</b> receives a hidden pointer named <code>this</code>, which holds the <b>address of the object the function was called on</b>. When a function writes <code>w</code>, the compiler treats it as <code>this-&gt;w</code>. Its type is <code>ClassName *const</code> (it cannot be reassigned), or <code>const ClassName *const</code> in a <code>const</code> member function.</p>
+<h2>Uses of this</h2>
+<ol>
+<li><b>Resolve name clashes</b> when a parameter has the same name as a data member.</li>
+<li><b>Return the calling object</b> (<code>return *this;</code>) to allow <b>method chaining</b> (<code>obj.a().b().c()</code>).</li>
+<li><b>Compare or identify</b> objects (<code>this == &amp;other</code>).</li>
+<li><b>Pass the current object</b> to another function.</li>
+</ol>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Box {
+    int w;
+public:
+    Box &setW(int w) {                    // parameter hides the member
+        this->w = w;                      // this->w is the data member
+        return *this;                     // return the object itself
+    }
+    Box &inc()  { w++; return *this; }
+    bool isSame(const Box &o) const { return this == &o; }
+    void show() const { cout << w << " "; }
+};
+
+int main() {
+    Box b, c;
+    b.setW(5).inc().inc().show();         // chained calls on one object
+    cout << b.isSame(b) << " " << b.isSame(c);
+    return 0;
+}`,'7 1 0')+r`
+<h2>Where this Is Not Available</h2>
+<ul><li><b>static member functions</b> (they belong to the class, not an object);</li><li><b>friend functions</b> (not members);</li><li>global functions.</li></ul>
+<div class="note"><code>delete this;</code> is legal but dangerous: the object must have been created with <code>new</code> and must not be used afterwards. Avoid it unless you are sure.</div>`);
+
+add('Unit IV','4. Pointers to Base and Derived Classes',r`
+<h2>The Rule</h2>
+<p>A <b>base class pointer</b> can hold the address of a <b>derived class object</b> (because a derived object <i>is a</i> base object). This is called an <b>upcast</b> and is the foundation of polymorphism. The reverse is not allowed without a cast.</p>
+<div class="tw"><table><tr><th>Assignment</th><th>Allowed?</th></tr><tr><td><code>Base *bp = &amp;derivedObj;</code></td><td>Yes (upcast, implicit)</td></tr><tr><td><code>Derived *dp = &amp;baseObj;</code></td><td>No (error)</td></tr><tr><td><code>Derived *dp = static_cast&lt;Derived*&gt;(bp);</code></td><td>Yes, but you must be sure it really is a Derived (downcast)</td></tr></table></div>
+<p>Through a base pointer you can reach <b>only members declared in the base class</b>, even if the object is a derived one. Members added by the derived class are invisible.</p>
+<h2>Without virtual: the Base Version Runs</h2>
+<p>Which function runs is decided by the <b>pointer's type</b> at compile time (early binding).</p>`+c(r`
+#include <iostream>
+using namespace std;
+class B { public: void show() { cout << "Base "; } };
+class D : public B { public: void show() { cout << "Derived "; } };
+int main() {
+    D d;
+    B *bp = &d;           // base pointer to derived object
+    D *dp = &d;
+    bp->show();           // decided by pointer type B*
+    dp->show();           // decided by pointer type D*
+    return 0;
+}`,'Base Derived ')+r`
+<h2>With virtual: the Derived Version Runs</h2>
+<p>Declare the base function <code>virtual</code>, and the call is decided by the <b>actual object</b> at run time (late binding).</p>`+c(r`
+class B { public: virtual void show() { cout << "Base "; } };
+class D : public B { public: void show() override { cout << "Derived "; } };
+/* same main: bp->show() now prints "Derived", dp->show() prints "Derived" */`,'Derived Derived ')+r`
+<h2>Slicing</h2>
+<p>Assigning a derived object <b>by value</b> to a base variable copies only the base part: <code>B b = d;</code> loses the derived data and behaviour. Use pointers or references to keep the whole object.</p>
+<div class="note">To call a derived-only function through a base pointer, downcast: <code>static_cast&lt;D*&gt;(bp)-&gt;onlyInD();</code>, or use <code>dynamic_cast&lt;D*&gt;(bp)</code> (checked at run time; needs a virtual function in the base and returns <code>nullptr</code> if the object is not a D).</div>`);
+
+add('Unit IV','5. Arrays: Characteristics and Array of Classes',r`
+<h2>Characteristics of Arrays</h2>
+<ul>
+<li>Elements are all of the <b>same type</b>, stored in <b>contiguous memory</b>.</li>
+<li>The <b>size is fixed</b> at compile time (for built-in arrays); indexes start at <b>0</b>.</li>
+<li>The array name is a <b>constant pointer</b> to the first element: <code>a[i]</code> equals <code>*(a + i)</code>.</li>
+<li>There is <b>no bounds checking</b>; going past the end is undefined behaviour.</li>
+<li>Arrays are passed to functions as a pointer; the size must be passed separately. Arrays cannot be assigned to each other with <code>=</code>.</li>
+<li>Safer alternatives: <code>std::array</code> (fixed size) and <code>std::vector</code> (resizable).</li>
+</ul>
+<h2>Array of Class Objects</h2>
+<p>An array whose elements are objects. Each element is built by a <b>constructor</b>: a plain declaration <code>P arr[3];</code> needs a <b>default constructor</b> (callable with no arguments). To use a parameterized constructor, initialise each element explicitly.</p>`+c(r`
+#include <iostream>
+using namespace std;
+class P {
+    int x;
+public:
+    P(int a = 0) : x(a) { }           // works as default and parameterized
+    void show() { cout << x << " "; }
+};
+int main() {
+    P arr[3] = { P(1), P(2), P(3) };
+    for (P &o : arr) o.show();                         // range-for
+    for (P *q = arr; q < arr + 3; q++) q->show();      // pointer traversal
+    return 0;
+}`,'1 2 3 1 2 3 ')+r`
+<h3 class="s">Order of construction and destruction</h3>
+<p>Elements are constructed in order <b>0, 1, 2...</b> and destroyed in <b>reverse</b> order.</p>`+c(r`
+class Id {
+    int i;
+public:
+    Id()  { static int c = 0; i = ++c; cout << "C" << i << " "; }
+    ~Id() { cout << "D" << i << " "; }
+};
+int main() { Id a[3]; return 0; }`,'C1 C2 C3 D3 D2 D1 ')+r`
+<h3 class="s">Array of pointers to objects</h3>
+<p>Useful when objects have different sizes/types (polymorphism) or are created dynamically. Remember to <code>delete</code> each one.</p>`+c(r`
+P *list[2] = { new P(7), new P(8) };
+for (int i = 0; i < 2; i++) list[i]->show();
+for (int i = 0; i < 2; i++) delete list[i];`,'7 8 '));
+
+add('Unit IV','6. Memory Models and new / delete Operators',r`
+<h2>Memory Model of a C++ Program</h2>
+<div class="tw"><table><tr><th>Region</th><th>Holds</th><th>Lifetime</th></tr>
+<tr><td>Code (text)</td><td>Compiled instructions</td><td>Whole program</td></tr>
+<tr><td>Static / global data</td><td>Global and <code>static</code> variables</td><td>Whole program (zero-initialised)</td></tr>
+<tr><td>Stack</td><td>Local variables, function parameters, return addresses</td><td>Automatic: until the block or function ends</td></tr>
+<tr><td>Heap (free store)</td><td>Memory from <code>new</code></td><td>Dynamic: until you <code>delete</code> it</td></tr></table></div>
+<div class="tw"><table><tr><th></th><th>Stack</th><th>Heap</th></tr><tr><td>Allocation</td><td>Automatic, very fast</td><td>Manual with new/delete, slower</td></tr><tr><td>Size</td><td>Small, limited (overflow possible)</td><td>Large, limited by system memory</td></tr><tr><td>Management</td><td>Compiler</td><td>Programmer</td></tr></table></div>
+<h2>The new Operator</h2>
+<p><code>new</code> allocates memory on the heap, <b>calls the constructor</b> for objects, and returns a pointer of the right type (no cast and no <code>sizeof</code> needed). If memory runs out it throws <code>std::bad_alloc</code>; <code>new (nothrow)</code> returns <code>nullptr</code> instead.</p>
+<h2>The delete Operator</h2>
+<p><code>delete p;</code> releases one object (and calls its destructor). <code>delete[] p;</code> releases an array. The forms must match.</p>`+c(r`
+#include <iostream>
+using namespace std;
+int main() {
+    int *p = new int(5);              // one int, initialised to 5
+    *p += 1;
+    int *a = new int[3]{1, 2, 3};     // array of 3 ints
+    cout << *p << " " << a[0] + a[1] + a[2];
+    delete p;                         // single object
+    delete[] a;                       // array
+    p = nullptr; a = nullptr;         // avoid dangling pointers
+    return 0;
+}`,'6 6')+r`
+<h2>new / delete vs malloc / free</h2>
+<div class="tw"><table><tr><th></th><th>new / delete</th><th>malloc / free</th></tr><tr><td>Kind</td><td>Operators</td><td>Library functions (stdlib.h)</td></tr><tr><td>Size</td><td>Computed from the type</td><td>You give bytes</td></tr><tr><td>Return</td><td>Typed pointer</td><td><code>void *</code> (needs cast)</td></tr><tr><td>Constructors / destructors</td><td>Called</td><td>Not called</td></tr><tr><td>On failure</td><td>Throws bad_alloc</td><td>Returns NULL</td></tr></table></div>
+<div class="bad"><b>Memory errors:</b> <b>leak</b> (forgetting <code>delete</code>); <b>dangling pointer</b> (using memory after <code>delete</code>); <b>double delete</b> (deleting twice); mismatching <code>new[]</code> with <code>delete</code>. Modern C++ prefers smart pointers (<code>unique_ptr</code>, <code>shared_ptr</code>) that delete automatically.</div>`);
+
+add('Unit IV','7. Dynamic Objects',r`
+<h2>Creating Objects with new</h2>
+<p>An object created with <code>new</code> lives on the heap until you delete it, <b>not</b> until the end of the scope. This lets an object outlive the function that made it, and lets you choose how many objects to make at run time.</p>`+c(r`
+#include <iostream>
+using namespace std;
+class Res {
+public:
+    Res()  { cout << "acquire "; }
+    ~Res() { cout << "release "; }
+    void use() { cout << "using "; }
+};
+int main() {
+    Res *r = new Res;       // constructor runs
+    r->use();
+    delete r;               // destructor runs
+    return 0;
+}`,'acquire using release ')+r`
+<p>With arguments: <code>Student *s = new Student("Asha", 101);</code> Access members with <code>s-&gt;show();</code> A dynamic object is never destroyed automatically; forgetting <code>delete</code> loses its memory and skips its destructor.</p>
+<h2>Dynamic Array of Objects</h2>
+<p><code>Pt *arr = new Pt[3];</code> builds three objects with the <b>default constructor</b>; free them with <code>delete[] arr;</code> (which runs all three destructors).</p>
+<h2>Classes that Own Dynamic Memory</h2>
+<p>A class often allocates memory in its <b>constructor</b> and releases it in its <b>destructor</b>. This pairing is called RAII (resource acquisition is initialisation).</p>`+c(r`
+#include <iostream>
+using namespace std;
+class Buf {
+    int n;
+    int *d;
+public:
+    Buf(int k) : n(k), d(new int[k]) {
+        for (int i = 0; i < n; i++) d[i] = i * i;
+    }
+    ~Buf() { delete[] d; }                 // frees the array
+    void show() {
+        for (int i = 0; i < n; i++) cout << d[i] << " ";
+    }
+};
+int main() {
+    Buf b(4);                              // memory freed automatically at the end
+    b.show();
+    return 0;
+}`,'0 1 4 9 ')+r`
+<div class="bad"><b>Rule of three:</b> if a class needs its own destructor to free memory, it almost certainly also needs its own <b>copy constructor</b> and <b>copy assignment operator</b> that make a <b>deep copy</b>. The default copy only copies the pointer, so two objects would share (and both delete) the same memory, causing a double delete.</div>
+<p>Modern alternative: <code>unique_ptr&lt;Res&gt; p = make_unique&lt;Res&gt;();</code> from <code>&lt;memory&gt;</code> deletes the object automatically.</p>`);
+
+add('Unit IV','8. Binding, Polymorphism and Virtual Functions',r`
+<h2>Binding</h2>
+<p><b>Binding</b> means connecting a function call to the function's code.</p>
+<div class="tw"><table><tr><th></th><th>Early (static) binding</th><th>Late (dynamic) binding</th></tr><tr><td>When decided</td><td>Compile time</td><td>Run time</td></tr><tr><td>Based on</td><td>Declared type of the pointer / reference</td><td>Actual type of the object</td></tr><tr><td>Used for</td><td>Normal functions, overloaded functions and operators, non-virtual member functions</td><td>Virtual functions called through a base pointer or reference</td></tr><tr><td>Speed</td><td>Faster</td><td>Slightly slower (one extra lookup)</td></tr></table></div>
+<h2>Polymorphism</h2>
+<p><b>Polymorphism</b> means "many forms": one interface, different behaviour.</p>
+<ul><li><b>Compile-time:</b> function overloading, operator overloading, templates.</li><li><b>Run-time:</b> virtual functions and overriding.</li></ul>
+<h2>Virtual Functions</h2>
+<p>A function declared with <code>virtual</code> in the base class can be <b>overridden</b> in derived classes, and a call through a base pointer or reference runs the version of the <b>real object</b>.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+class Animal {
+public:
+    virtual void sound() { cout << "... "; }
+    virtual ~Animal() { }
+};
+class Dog : public Animal { public: void sound() override { cout << "Woof "; } };
+class Cat : public Animal { public: void sound() override { cout << "Meow "; } };
+
+void talk(Animal &a) { a.sound(); }         // works for any animal
+
+int main() {
+    Animal *zoo[3] = { new Animal, new Dog, new Cat };
+    for (int i = 0; i < 3; i++) zoo[i]->sound();    // late binding
+    Dog d;
+    talk(d);
+    for (int i = 0; i < 3; i++) delete zoo[i];
+    return 0;
+}`,'... Woof Meow Woof ')+r`
+<h3 class="s">Rules</h3>
+<ul><li>The overriding function must have the <b>same name, parameters and return type</b> (or a covariant one). Use <code>override</code> (C++11) so the compiler catches mistakes; <code>final</code> stops further overriding.</li><li>Works only through <b>pointers or references</b>, not through objects passed by value.</li><li><b>Constructors cannot</b> be virtual; <b>static</b> functions cannot be virtual; destructors <b>should</b> be.</li><li>Once virtual in the base, a function stays virtual in all derived classes.</li><li>A pure virtual function (<code>= 0</code>) makes the class abstract (Unit III).</li></ul>
+<h2>How It Works: vtable and vptr</h2>
+<p>A class with virtual functions gets a hidden table of function addresses, the <b>vtable</b> (one per class). Each object holds a hidden <b>vptr</b> pointing to its class's vtable. A virtual call follows the vptr to find the right function at run time. That is why such objects are slightly larger.</p>
+<h2>Virtual Destructor</h2>
+<p>Deleting a derived object through a base pointer must run the derived destructor too, which requires the base destructor to be <code>virtual</code>.</p>`+c(r`
+class B { public: virtual ~B() { cout << "~B "; } };
+class D : public B { public: ~D() { cout << "~D "; } };
+int main() {
+    B *p = new D;
+    delete p;               // ~D then ~B (without virtual, only ~B runs: leak)
+}`,'~D ~B ')+'<div class="note"><b>Overloading vs overriding:</b> overloading = same name, <i>different</i> parameters, same scope, compile-time. Overriding = same signature in a derived class, needs <code>virtual</code>, run-time. Redefining a non-virtual function in a derived class only <i>hides</i> it.</div>');
+
+
+
+add('Unit V','1. Files and File Stream Classes',r`
+<h2>Why Files?</h2>
+<p>Variables vanish when a program ends. A <b>file</b> stores data permanently on disk. C++ treats a file as a <b>stream</b> of bytes and uses the same <code>&lt;&lt;</code> and <code>&gt;&gt;</code> operators as <code>cout</code> and <code>cin</code>.</p>
+<h2>File Stream Classes</h2>
+<p>Declared in <code>&lt;fstream&gt;</code> (which includes <code>&lt;iostream&gt;</code>).</p>
+<pre><code>            ios
+             |
+     +-------+-------+
+   istream         ostream
+     |    \         /    |
+ ifstream   iostream   ofstream
+                |
+             fstream</code></pre>
+<div class="tw"><table><tr><th>Class</th><th>Purpose</th><th>Default mode</th></tr><tr><td><code>ofstream</code></td><td>Output: write to a file</td><td>ios::out (truncates)</td></tr><tr><td><code>ifstream</code></td><td>Input: read from a file</td><td>ios::in</td></tr><tr><td><code>fstream</code></td><td>Both reading and writing</td><td>ios::in | ios::out</td></tr><tr><td><code>filebuf</code></td><td>The buffer between the stream and the file</td><td>-</td></tr></table></div>
+<h2>Opening and Closing</h2>
+<p>Two ways to open: pass the name to the constructor, or call <code>open()</code>. <code>close()</code> flushes the buffer and releases the file (the destructor also closes it automatically).</p>`+c(r`
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+int main() {
+    ofstream fout("demo.txt");               // opens (creates) for writing
+    if (!fout) { cerr << "Cannot open file"; return 1; }
+    fout << "Hello file\n";                  // same syntax as cout
+    fout.close();
+
+    ifstream fin;
+    fin.open("demo.txt");                    // open() form
+    if (!fin.is_open()) { cerr << "Cannot read"; return 1; }
+    string line;
+    getline(fin, line);
+    cout << line;
+    fin.close();
+    return 0;
+}`,'Hello file')+r`
+<h2>Checking Stream State</h2>
+<div class="tw"><table><tr><th>Function</th><th>True when</th></tr><tr><td>is_open()</td><td>The file was opened successfully</td></tr><tr><td>good()</td><td>No error flags set</td></tr><tr><td>eof()</td><td>End of file was reached by a read</td></tr><tr><td>fail()</td><td>A read/write failed (also set at end of file after a failed read)</td></tr><tr><td>bad()</td><td>A serious error (hardware, disk)</td></tr><tr><td>clear()</td><td>Resets the error flags</td></tr></table></div>
+<p>A stream converts to <code>false</code> in a condition after a failure, so <code>if (!fout)</code> and <code>while (fin &gt;&gt; x)</code> work.</p>`);
+
+add('Unit V','2. File Modes',r`
+<p>A <b>file mode</b> tells how the file is to be used. It is the second argument of the constructor or of <code>open()</code>: <code>ofstream f("a.txt", ios::app);</code> Combine modes with the bitwise OR operator <code>|</code>.</p>
+<div class="tw"><table><tr><th>Mode</th><th>Meaning</th></tr>
+<tr><td><code>ios::in</code></td><td>Open for reading; the file must exist</td></tr>
+<tr><td><code>ios::out</code></td><td>Open for writing; an existing file is erased (truncated), a missing one is created</td></tr>
+<tr><td><code>ios::app</code></td><td>Append: every write goes to the end of the file</td></tr>
+<tr><td><code>ios::ate</code></td><td>"At end": move to the end when opened, but writing is allowed anywhere</td></tr>
+<tr><td><code>ios::trunc</code></td><td>Erase the existing contents (implied by <code>out</code>)</td></tr>
+<tr><td><code>ios::binary</code></td><td>Binary mode: no character translation</td></tr></table></div>
+<h2>Equivalent C Modes</h2>
+<div class="tw"><table><tr><th>C++ mode</th><th>C mode</th><th>Behaviour</th></tr><tr><td>in</td><td>"r"</td><td>read</td></tr><tr><td>out</td><td>"w"</td><td>write, erase</td></tr><tr><td>out | app</td><td>"a"</td><td>append</td></tr><tr><td>in | out</td><td>"r+"</td><td>read and write, file must exist</td></tr><tr><td>in | out | trunc</td><td>"w+"</td><td>read and write, erase</td></tr><tr><td>in | out | app</td><td>"a+"</td><td>read, append</td></tr></table></div>
+<h2>Example: Writing, then Appending</h2>`+c(r`
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+int main() {
+    ofstream f("a.txt");                    // creates; erases old content
+    f << "one\n";
+    f.close();
+
+    ofstream g("a.txt", ios::app);          // keeps "one", adds at the end
+    g << "two\n";
+    g.close();
+
+    ifstream h("a.txt");
+    string s;
+    while (getline(h, s)) cout << s << " ";
+    return 0;
+}`,'one two ')+'<div class="bad"><b>Common mistake:</b> opening an existing file with plain <code>ofstream</code> erases it. Use <code>ios::app</code> to keep the data. Also, <code>ifstream</code> on a missing file fails silently, so always check <code>is_open()</code>.</div>');
+
+add('Unit V','3. Sequential Read / Write Operations',r`
+<p>In <b>sequential access</b> data is written and read from the beginning to the end, one item after another, like a tape.</p>
+<h2>Formatted Text I/O: &lt;&lt; and &gt;&gt;</h2>
+<p><code>&gt;&gt;</code> skips white space and reads one value of the variable's type; it returns false at the end or on bad data. Test the <b>read itself</b> in the loop condition.</p>`+c(r`
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+int main() {
+    ofstream out("stu.txt");
+    out << 1 << " " << "Asha" << " " << 88.5 << "\n";
+    out << 2 << " " << "Ravi" << " " << 72.5 << "\n";
+    out.close();
+
+    ifstream in("stu.txt");
+    int roll; string name; double marks;
+    while (in >> roll >> name >> marks)              // stops at end of file
+        cout << roll << " " << name << " " << marks << "\n";
+    return 0;
+}`,'1 Asha 88.5\n2 Ravi 72.5')+r`
+<div class="bad"><b>Wrong pattern:</b> <code>while (!in.eof()) { in &gt;&gt; x; ... }</code> processes the last item twice, because <code>eof()</code> becomes true only after a read has failed. Put the read in the condition.</div>
+<h2>Reading Lines and Characters</h2>
+<div class="tw"><table><tr><th>Function</th><th>Use</th></tr><tr><td><code>getline(in, str)</code></td><td>Read a whole line into a <code>string</code> (spaces kept)</td></tr><tr><td><code>in.getline(buf, n)</code></td><td>Read a line into a char array</td></tr><tr><td><code>in.get(ch)</code> / <code>out.put(ch)</code></td><td>Read / write one character (white space included)</td></tr></table></div>`+c(r`
+// copy a file character by character
+ifstream in("stu.txt");
+ofstream out("copy.txt");
+char ch;
+while (in.get(ch)) out.put(ch);
+// count lines
+ifstream f("stu.txt"); string s; int n = 0;
+while (getline(f, s)) n++;
+cout << n << " lines";`,'2 lines')+r`
+<h2>Writing Objects as Text</h2>
+<p>Write each data member, separated by spaces or newlines, and read them back in the same order. A common design is a member function <code>void save(ostream &amp;os)</code> and <code>void load(istream &amp;is)</code>, or overloaded <code>&lt;&lt;</code> and <code>&gt;&gt;</code> (Unit III).</p>
+<div class="note">Using <code>ostream &amp;</code> as the parameter type lets the same function write to the screen (<code>cout</code>) or to a file.</div>`);
+
+add('Unit V','4. Binary and ASCII Files',r`
+<h2>ASCII (Text) Files</h2>
+<p>Everything is stored as <b>readable characters</b>: the number 12345 becomes five characters <code>'1' '2' '3' '4' '5'</code> (5 bytes). On some systems (Windows) the newline <code>'\n'</code> is converted to <code>"\r\n"</code> when writing and back when reading.</p>
+<h2>Binary Files</h2>
+<p>Data is stored exactly as in memory: an <code>int</code> always takes 4 bytes (12345 stored in 4 bytes), a whole object is copied byte for byte. Open with <code>ios::binary</code> and use <code>write()</code> and <code>read()</code>.</p>
+<div class="tw"><table><tr><th></th><th>Text (ASCII)</th><th>Binary</th></tr><tr><td>Readable in an editor</td><td>Yes</td><td>No</td></tr><tr><td>Size</td><td>Larger (digits as characters)</td><td>Compact, fixed per type</td></tr><tr><td>Speed</td><td>Slower (conversion)</td><td>Faster (no conversion)</td></tr><tr><td>Newline handling</td><td>Translated on some systems</td><td>None</td></tr><tr><td>Functions</td><td><code>&lt;&lt; &gt;&gt; get put getline</code></td><td><code>read write</code></td></tr><tr><td>Portable between machines</td><td>Yes</td><td>No (size, byte order, padding differ)</td></tr></table></div>
+<h2>write() and read()</h2>
+<p><code>out.write(const char *address, size_t bytes);</code> and <code>in.read(char *address, size_t bytes);</code> Convert the object address to <code>char *</code> with <code>reinterpret_cast</code>.</p>`+c(r`
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+struct Student {
+    int   roll;
+    char  name[20];          // fixed-size array, NOT std::string
+    float marks;
+};
+
+int main() {
+    Student s1 = {1, "Asha", 88.5f}, s2 = {2, "Ravi", 72.5f};
+
+    ofstream out("stu.dat", ios::binary);
+    out.write(reinterpret_cast<const char *>(&s1), sizeof(Student));
+    out.write(reinterpret_cast<const char *>(&s2), sizeof(Student));
+    out.close();
+
+    ifstream in("stu.dat", ios::binary);
+    Student t;
+    while (in.read(reinterpret_cast<char *>(&t), sizeof(Student)))
+        cout << t.roll << " " << t.name << " " << t.marks << "\n";
+    in.clear();                                // reset the failed-read flag
+    in.seekg(0, ios::end);
+    cout << in.tellg() / sizeof(Student) << " records";
+    return 0;
+}`,'1 Asha 88.5\n2 Ravi 72.5\n2 records')+'<div class="bad"><b>Warning:</b> never write objects that contain <b>pointers</b> or <code>std::string</code>/<code>vector</code> members this way. Only the pointer value would be saved, not the data it points to. Use plain arrays and basic types, or write each member separately.</div>');
+
+add('Unit V','5. Random Access Operations',r`
+<p><b>Random access</b> means jumping straight to any position without reading what comes before, like going to a track on a CD. Every file stream keeps two positions:</p>
+<ul><li>the <b>get pointer</b> (where the next read happens), moved by <code>seekg()</code>, reported by <code>tellg()</code>;</li><li>the <b>put pointer</b> (where the next write happens), moved by <code>seekp()</code>, reported by <code>tellp()</code>.</li></ul>
+<div class="tw"><table><tr><th>Function</th><th>Purpose</th></tr><tr><td><code>seekg(offset, from)</code></td><td>Move the get pointer</td></tr><tr><td><code>seekp(offset, from)</code></td><td>Move the put pointer</td></tr><tr><td><code>tellg() / tellp()</code></td><td>Current position in bytes from the start</td></tr></table></div>
+<p>The reference point <code>from</code> is <code>ios::beg</code> (start, default), <code>ios::cur</code> (current position) or <code>ios::end</code> (end). Offsets can be negative with <code>cur</code> and <code>end</code>.</p>`+c(r`
+#include <iostream>
+#include <fstream>
+using namespace std;
+int main() {
+    ofstream("data.txt") << "Hello World";     // file with 11 characters
+
+    ifstream f("data.txt");
+    f.seekg(6);                                // skip 6 bytes from the start
+    char buf[6];
+    f.read(buf, 5);
+    buf[5] = '\0';
+    cout << buf;
+    f.seekg(0, ios::end);                      // go to the end
+    cout << " size=" << f.tellg();             // position = file size
+    return 0;
+}`,'World size=11')+r`
+<h2>Updating a Record in a Binary File</h2>
+<p>With fixed-size records, record number n (counting from 0) starts at byte <code>n * sizeof(Record)</code>. Open with <code>ios::in | ios::out | ios::binary</code> so the file is not erased.</p>`+c(r`
+#include <iostream>
+#include <fstream>
+using namespace std;
+struct Student { int roll; char name[20]; float marks; };
+
+int main() {
+    Student a = {1, "Asha", 88.5f}, b = {2, "Ravi", 72.5f};
+    ofstream("s.dat", ios::binary).write((char *)&a, sizeof a);   // create file
+    ofstream("s.dat", ios::binary | ios::app).write((char *)&b, sizeof b);
+
+    fstream f("s.dat", ios::in | ios::out | ios::binary);
+    Student t;
+    f.seekg(1 * sizeof(Student));              // record #1 (the 2nd one)
+    f.read((char *)&t, sizeof t);
+    t.marks = 90;                              // modify in memory
+    f.seekp(1 * sizeof(Student));              // go back to the same spot
+    f.write((char *)&t, sizeof t);             // overwrite in place
+
+    f.seekg(1 * sizeof(Student));
+    f.read((char *)&t, sizeof t);
+    cout << t.name << " " << t.marks;
+    return 0;
+}`,'Ravi 90')+'<div class="note">When one <code>fstream</code> switches between reading and writing, call <code>seekg</code>/<code>seekp</code> in between (as above). Records can be deleted by copying the wanted ones to a new file, then renaming it.</div>');
+
+add('Unit V','6. Templates: Function and Class Templates',r`
+<h2>Generic Programming</h2>
+<p>Without templates, a function like "larger of two" must be rewritten for <code>int</code>, <code>double</code>, <code>char</code>. A <b>template</b> is a blueprint written once with a <b>type parameter</b>; the compiler generates real functions or classes for each type used (<b>instantiation</b>). It is compile-time polymorphism and the basis of the STL (<code>vector</code>, <code>map</code>...).</p>
+<h2>Function Templates</h2>
+<p>Syntax: <code>template &lt;typename T&gt;</code> (or <code>class T</code>, identical) before the function. The compiler <b>deduces</b> T from the arguments.</p>`+c(r`
+#include <iostream>
+using namespace std;
+
+template <typename T>
+T maxOf(T a, T b) { return (a > b) ? a : b; }
+
+template <class T>
+void mySwap(T &a, T &b) { T t = a; a = b; b = t; }
+
+template <class A, class B>                       // two type parameters
+void show(A x, B y) { cout << x << "," << y << " "; }
+
+int main() {
+    cout << maxOf(3, 7) << " " << maxOf(2.5, 1.5) << " " << maxOf<char>('a', 'z') << "\n";
+    string s1 = "x", s2 = "y";
+    mySwap(s1, s2);
+    cout << s1 << s2 << " ";
+    show(1, "one");
+    return 0;
+}`,'7 2.5 z\nyx 1,one ')+r`
+<ul><li><code>maxOf(3, 4.5)</code> is an <b>error</b> (T would be both int and double); write <code>maxOf&lt;double&gt;(3, 4.5)</code> or use two type parameters.</li><li>A plain (non-template) function with the same name is preferred over the template when it matches exactly (<b>template overloading</b>).</li><li>The type must support the operations used (<code>&gt;</code> here).</li></ul>
+<h2>Class Templates</h2>
+<p>A class whose data and functions use a type parameter. Objects are created by naming the type: <code>Stack&lt;int&gt; s;</code></p>`+c(r`
+#include <iostream>
+#include <string>
+using namespace std;
+
+template <class T, int N = 10>               // N: non-type parameter (a constant)
+class Stack {
+    T data[N];
+    int top = -1;
+public:
+    void push(T v) { if (top < N - 1) data[++top] = v; }
+    T pop()        { return data[top--]; }
+    bool empty() const { return top < 0; }
+};
+
+int main() {
+    Stack<int> s;                            // int stack, size 10
+    s.push(1); s.push(2); s.push(3);
+    cout << s.pop() << " " << s.pop() << " ";
+    Stack<string, 5> t;                      // string stack, size 5
+    t.push("hi");
+    cout << t.pop();
+    return 0;
+}`,'3 2 hi')+r`
+<p>Member functions defined <b>outside</b> the class repeat the template header: <code>template &lt;class T&gt; void Stack&lt;T&gt;::push(T v) { ... }</code></p>
+<h2>Specialization</h2>
+<p>You can give a different implementation for one particular type: <code>template &lt;&gt; const char *maxOf&lt;const char *&gt;(const char *a, const char *b) { ... }</code> (to compare strings instead of pointers).</p>
+<div class="tw"><table><tr><th></th><th>Function template</th><th>Class template</th></tr><tr><td>Creates</td><td>A family of functions</td><td>A family of classes</td></tr><tr><td>Type chosen</td><td>Deduced from arguments</td><td>Written in <code>&lt;&gt;</code>: <code>Stack&lt;int&gt;</code></td></tr></table></div>
+<div class="note">Template definitions are normally placed completely in the <b>header file</b>, because the compiler needs the full code to instantiate them.</div>`);
+
+add('Unit V','7. Exception Handling',r`
+<h2>What is an Exception?</h2>
+<p>An <b>exception</b> is a run-time problem (divide by zero, file not found, out of memory) that interrupts normal flow. C++ <b>exception handling</b> separates the code that detects an error from the code that deals with it, using three keywords:</p>
+<ul><li><b>try</b>: a block containing code that might fail;</li><li><b>throw</b>: signals the error by throwing a value or object;</li><li><b>catch</b>: handler that receives the thrown value, chosen by its <b>type</b>.</li></ul>`+c(r`
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+
+double divide(int a, int b) {
+    if (b == 0) throw runtime_error("divide by zero");   // raise the exception
+    return (double) a / b;
+}
+
+int main() {
+    try {
+        cout << divide(10, 4) << " ";
+        cout << divide(1, 0) << " ";            // throws: rest of try is skipped
+        cout << "never printed ";
+    }
+    catch (const exception &e) {
+        cout << "Error: " << e.what();
+    }
+    cout << " done";
+    return 0;
+}`,'2.5 Error: divide by zero done')+r`
+<h2>Multiple Catch Blocks and catch(...)</h2>
+<p>Several handlers can follow one <code>try</code>. The first whose type matches is used (no conversions except to base classes). <code>catch (...)</code> catches <b>anything</b>; put it last.</p>`+c(r`
+void test(int k) {
+    if (k == 1) throw 10;           // int
+    if (k == 2) throw 2.5;          // double
+    if (k == 3) throw 'c';          // char
+}
+int main() {
+    for (int k = 1; k <= 3; k++) {
+        try { test(k); }
+        catch (int i)    { cout << "int " << i << " "; }
+        catch (double d) { cout << "double " << d << " "; }
+        catch (...)      { cout << "other "; }
+    }
+}`,'int 10 double 2.5 other ')+r`
+<h2>Stack Unwinding</h2>
+<p>When an exception is thrown, C++ leaves each function until a matching handler is found, <b>destroying local objects</b> on the way (so their destructors run).</p>`+c(r`
+struct R { ~R() { cout << "cleanup "; } };
+void f() { R r; throw 1; }
+int main() {
+    try { f(); }
+    catch (int) { cout << "caught"; }
+}`,'cleanup caught')+r`
+<h2>Rethrowing and Custom Exceptions</h2>
+<p><code>throw;</code> inside a catch block passes the same exception to an outer handler. Define your own exception by deriving from <code>std::exception</code>:</p>`+c(r`
+class MyError : public exception {
+public:
+    const char *what() const noexcept override { return "my error"; }
+};
+try { throw MyError(); }
+catch (const exception &e) { cout << e.what(); }       // base reference catches derived`,'my error')+r`
+<h2>Standard Exceptions (stdexcept, new)</h2>
+<div class="tw"><table><tr><th>Class</th><th>Thrown when</th></tr><tr><td>bad_alloc</td><td><code>new</code> fails</td></tr><tr><td>out_of_range</td><td><code>string::at()</code>, <code>vector::at()</code> with a bad index</td></tr><tr><td>invalid_argument</td><td>e.g. <code>stoi("abc")</code></td></tr><tr><td>runtime_error / logic_error</td><td>General run-time / programming errors</td></tr><tr><td>bad_cast</td><td>Failed <code>dynamic_cast</code> to a reference</td></tr></table></div>
+<div class="bad"><b>Rules:</b> catch handlers for <b>derived</b> classes must come <b>before</b> those for their base class; catch objects by <b>const reference</b>; never throw from a destructor; an uncaught exception calls <code>terminate()</code> and ends the program. Mark functions that never throw with <code>noexcept</code>.</div>`);
+
+add('Unit V','8. Strings: Declaring and Initializing String Objects',r`
+<h2>The string Class</h2>
+<p>C stores text in <code>char</code> arrays ending with <code>'\0'</code>, with fixed size and library functions (<code>strcpy</code>, <code>strcat</code>). C++ provides the <b>string class</b> (<code>#include &lt;string&gt;</code>) which <b>manages memory automatically</b>, grows as needed, and supports ordinary operators.</p>
+<div class="tw"><table><tr><th></th><th>char array (C-string)</th><th>std::string</th></tr><tr><td>Size</td><td>Fixed</td><td>Grows and shrinks</td></tr><tr><td>Copy</td><td><code>strcpy(a, b)</code></td><td><code>a = b;</code></td></tr><tr><td>Join</td><td><code>strcat(a, b)</code></td><td><code>a + b</code>, <code>a += b</code></td></tr><tr><td>Compare</td><td><code>strcmp(a, b)</code></td><td><code>a == b</code>, <code>a &lt; b</code></td></tr><tr><td>Length</td><td><code>strlen(a)</code> (scans)</td><td><code>a.length()</code></td></tr><tr><td>Overflow risk</td><td>Yes</td><td>No</td></tr></table></div>
+<h2>Declaring and Initializing</h2>`+c(r`
+#include <iostream>
+#include <string>
+using namespace std;
+int main() {
+    string s1;                        // empty string ""
+    string s2 = "Hello";              // from a string literal
+    string s3("World");               // constructor form
+    string s4(5, 'x');                // 5 copies of 'x'  -> xxxxx
+    string s5 = s2;                   // copy of another string
+    string s6(s2, 1, 3);              // 3 chars of s2 from index 1 -> ell
+    string s7{"Brace"};               // C++11 brace initialization
+    char arr[] = "C-string";
+    string s8 = arr;                  // from a char array
+    cout << "[" << s1 << "] " << s4 << " " << s5 << " " << s6 << " " << s8;
+    return 0;
+}`,'[] xxxxx Hello ell C-string')+r`
+<h2>Input and Output</h2>
+<p><code>cout &lt;&lt; s</code> prints; <code>cin &gt;&gt; s</code> reads one <b>word</b>; <code>getline(cin, s)</code> reads a <b>whole line</b>, including spaces (call <code>cin.ignore()</code> first if a number was read just before).</p>
+<h2>Basic Operations</h2>`+c(r`
+string a = "Good", b = "Day";
+string c = a + " " + b;               // concatenation
+c += "!";                             // append
+cout << c << " " << c.length() << " " << (a < b) << " " << c[0] << " " << c.at(1);
+a = "Bye";                            // assignment copies
+cout << " " << (a == "Bye");`,'Good Day! 9 0 G o 1')+r`
+<ul><li>Comparison <code>&lt;</code>, <code>==</code> is <b>lexicographic</b> (dictionary order by character codes), so <code>"Good" &lt; "Day"</code> is false ('G' comes after 'D').</li><li><code>s[i]</code> does no checking; <code>s.at(i)</code> throws <code>out_of_range</code> for a bad index.</li><li>Loop with <code>for (char ch : s)</code> or with <code>s.begin()</code> and <code>s.end()</code> iterators.</li></ul>`);
+
+add('Unit V','9. String Attributes and Miscellaneous Functions',r`
+<h2>String Attributes</h2>
+<div class="tw"><table><tr><th>Function</th><th>Returns</th></tr><tr><td><code>size()</code> / <code>length()</code></td><td>Number of characters (the same)</td></tr><tr><td><code>capacity()</code></td><td>How many characters fit before reallocation is needed</td></tr><tr><td><code>max_size()</code></td><td>Largest possible string</td></tr><tr><td><code>empty()</code></td><td>true if length is 0</td></tr><tr><td><code>string::npos</code></td><td>"Not found" value returned by search functions</td></tr></table></div>`+c(r`
+string t = "abc";
+cout << t.size() << " " << (t.capacity() >= 3) << " ";
+t.reserve(100);                       // ask for room in advance
+cout << (t.capacity() >= 100) << " ";
+t.clear();                            // make it empty
+cout << t.empty();`,'3 1 1 1')+r`
+<h2>Searching and Extracting</h2>
+<div class="tw"><table><tr><th>Function</th><th>Purpose</th></tr><tr><td><code>find(x)</code> / <code>rfind(x)</code></td><td>First / last position of a character or substring, or <code>npos</code></td></tr><tr><td><code>find_first_of(set)</code></td><td>First character that is any of the given set</td></tr><tr><td><code>substr(pos, len)</code></td><td>Copy of part of the string</td></tr><tr><td><code>front()</code> / <code>back()</code></td><td>First / last character</td></tr><tr><td><code>compare(s)</code></td><td>0 if equal, negative or positive otherwise</td></tr></table></div>`+c(r`
+string s = "Hello World";
+cout << s.find("World") << " " << s.rfind('o') << " " << (s.find('z') == string::npos) << "\n";
+cout << s.substr(6, 5) << " " << s.substr(6) << " " << s.front() << s.back();`,'6 7 1\nWorld World Hd')+r`
+<h2>Modifying</h2>
+<div class="tw"><table><tr><th>Function</th><th>Purpose</th></tr><tr><td><code>append(x)</code>, <code>push_back(c)</code>, <code>+=</code></td><td>Add to the end</td></tr><tr><td><code>insert(pos, x)</code></td><td>Insert before position pos</td></tr><tr><td><code>erase(pos, len)</code></td><td>Remove len characters from pos</td></tr><tr><td><code>replace(pos, len, x)</code></td><td>Replace a part with x</td></tr><tr><td><code>resize(n)</code></td><td>Cut or pad to length n</td></tr><tr><td><code>swap(other)</code></td><td>Exchange contents</td></tr><tr><td><code>clear()</code></td><td>Remove everything</td></tr></table></div>`+c(r`
+string s = "Hello World";
+s.replace(6, 5, "C++");  cout << s << "\n";     // Hello C++
+s.insert(5, ",");        cout << s << "\n";     // Hello, C++
+s.erase(5, 1);           s += '!';              // Hello C++!
+cout << s << "\n";
+s.resize(5);             cout << s;             // Hello`,'Hello C++\nHello, C++\nHello C++!\nHello')+r`
+<h2>Conversions and Other Helpers</h2>
+<div class="tw"><table><tr><th>Function</th><th>Purpose</th></tr><tr><td><code>c_str()</code></td><td>Get a <code>const char *</code> to pass to C functions</td></tr><tr><td><code>to_string(n)</code></td><td>Number to string</td></tr><tr><td><code>stoi(s)</code>, <code>stod(s)</code></td><td>String to int / double (throws on bad input)</td></tr><tr><td><code>getline(in, s)</code></td><td>Read a line</td></tr><tr><td><code>reverse</code>, <code>sort</code>, <code>transform</code></td><td>From <code>&lt;algorithm&gt;</code>, work on <code>s.begin()</code>, <code>s.end()</code></td></tr></table></div>`+c(r`
+#include <algorithm>
+#include <cctype>
+string n = to_string(42) + "!";
+int k = stoi("123") + 1;
+double d = stod("3.5") * 2;
+string w = "stressed";
+reverse(w.begin(), w.end());
+transform(w.begin(), w.end(), w.begin(), ::toupper);
+cout << n << " " << k << " " << d << " " << w;`,'42! 124 7 DESSERTS')+'<div class="note"><b>Exam tip:</b> <code>size()</code> and <code>length()</code> are identical; <code>find</code> returns <code>string::npos</code> (not -1 or 0) when nothing is found, so always compare with <code>npos</code>.</div>');
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='',last='';
+T.forEach((t,i)=>{if(t.u!==last){html+='<h3>'+t.u+'</h3>';last=t.u}html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t.replace(/^\d+\.\s*/,'')+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+'</div>'+t.h+
+   '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>{const on=+a.dataset.i===i;a.classList.toggle('on',on);if(on&&window.innerWidth>800)a.scrollIntoView({block:'nearest'})});
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t.replace(/^\d+\.\s*/,'')+' - C++ Programming Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
